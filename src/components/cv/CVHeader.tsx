@@ -4,11 +4,17 @@ interface CVHeaderProps {
   cv: CVData;
   labels: CVLabels;
   isVi: boolean;
+  centered?: boolean;
 }
 
-export default function CVHeader({ cv, labels, isVi }: CVHeaderProps) {
+export default function CVHeader({
+  cv,
+  labels,
+  isVi,
+  centered = false,
+}: CVHeaderProps) {
   const contacts = [
-    { label: isVi ? "Email" : "Email", value: cv.email },
+    { label: "Email", value: cv.email },
     { label: isVi ? "Điện thoại" : "Phone", value: cv.phone },
     { label: isVi ? "Địa chỉ" : "Address", value: cv.address },
   ].filter((item) => item.value?.trim());
@@ -18,37 +24,67 @@ export default function CVHeader({ cv, labels, isVi }: CVHeaderProps) {
     { label: "GitHub", url: cv.github },
   ].filter((item) => item.url?.trim());
 
+  const contactItems = [
+    ...contacts.map((item) => ({
+      label: item.label,
+      value: item.value,
+      url: undefined,
+    })),
+    ...links.map((item) => ({
+      label: item.label,
+      value: item.url,
+      url: item.url,
+    })),
+  ];
+
   return (
-    <header className="cv-header">
-      <h1>{cv.fullName || (isVi ? "Họ và tên" : "Your Name")}</h1>
+    <header
+      className={`pb-[14px] border-b-2 border-[#355b43] ${
+        centered ? "text-center" : ""
+      }`}
+    >
+      <h1 className="m-0 text-[25pt] font-bold leading-[1.2] break-words uppercase">
+        {cv.fullName || (isVi ? "Họ và tên" : "Your Name")}
+      </h1>
 
-      {(contacts.length > 0 || links.length > 0) && (
-        <div className="cv-contact-group">
-          <p className="cv-contact-label">{labels.contact}</p>
+      {contactItems.length > 0 && (
+        <div className="mt-2">
+          <p className="mb-1 text-[8pt] font-bold uppercase tracking-[0.08em] text-[#52745b]">
+            {labels.contact}
+          </p>
 
-          <div className="cv-contact-list">
-            {contacts.map((item) => (
-              <div className="cv-contact-item" key={item.label}>
-                <span className="cv-contact-item-label">{item.label}</span>
-                <span className="cv-contact-item-value">{item.value}</span>
-              </div>
-            ))}
-
-            {links.map((item) => (
-              <div className="cv-contact-item" key={item.label}>
-                <span className="cv-contact-item-label">{item.label}</span>
-                <a
-                  className="cv-contact-item-value"
-                  href={
-                    item.url!.startsWith("http")
-                      ? item.url!
-                      : `https://${item.url}`
-                  }
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {item.url!.replace(/^https?:\/\//, "")}
-                </a>
+          <div
+            className={
+              centered
+                ? "grid grid-cols-[repeat(3,max-content)] justify-center justify-items-center gap-x-5 gap-y-2"
+                : "flex flex-wrap gap-x-0 gap-y-1"
+            }
+          >
+            {contactItems.map((item, index) => (
+              <div
+                key={item.label}
+                className={`flex min-w-0 items-baseline break-words ${
+                  !centered && index > 0
+                    ? "before:content-['•'] before:mx-2 before:text-slate-500"
+                    : ""
+                }`}
+              >
+                {item.url ? (
+                  <a
+                    className="break-all text-inherit no-underline"
+                    href={
+                      item.url.startsWith("http")
+                        ? item.url
+                        : `https://${item.url}`
+                    }
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {item.url.replace(/^https?:\/\//, "")}
+                  </a>
+                ) : (
+                  <span className="break-words">{item.value}</span>
+                )}
               </div>
             ))}
           </div>

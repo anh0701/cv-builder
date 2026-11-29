@@ -1,4 +1,4 @@
-import { Plus, Trash2, Upload, UserRound} from "lucide-react";
+import { Plus, Trash2, Upload, UserRound } from "lucide-react";
 
 import type {
   CVData,

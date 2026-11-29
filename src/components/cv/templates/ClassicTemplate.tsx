@@ -11,7 +11,7 @@ interface CVTemplateProps {
 export default function ClassicTemplate({ cv, labels, isVi }: CVTemplateProps) {
   return (
     <article className="cv-paper cv-classic">
-      <CVHeader cv={cv} labels={labels} isVi={isVi} />
+      <CVHeader cv={cv} labels={labels} isVi={isVi} centered />
       <CVContent cv={cv} labels={labels} isVi={isVi} />
     </article>
   );

@@ -52,7 +52,6 @@ export default function CVPreview({
         </div>
       </div>
 
-      
       <div className="preview-scroll-area">
         <Template cv={cv} labels={labels} isVi={isVi} />
 

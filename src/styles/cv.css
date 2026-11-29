@@ -78,19 +78,6 @@
   box-sizing: border-box;
 }
 
-.cv-header {
-  padding-bottom: 14px;
-  border-bottom: 2px solid #355b43;
-}
-
-.cv-header h1 {
-  margin: 0;
-  font-size: 25pt;
-  font-weight: 700;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-
 .cv-contact-label {
   margin-top: 8px;
   color: #52745b;
@@ -245,16 +232,6 @@
 }
 
 /* Modern template */
-.cv-modern .cv-header {
-  padding: 18px;
-  border: 0;
-  border-left: 5px solid #52745b;
-  background: #f1f5ef;
-}
-
-.cv-modern .cv-header h1 {
-  color: #294b35;
-}
 
 .cv-modern .cv-section-title {
   padding: 2px 0 2px 9px;
