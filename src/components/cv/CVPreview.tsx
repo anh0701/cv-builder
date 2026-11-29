@@ -27,7 +27,7 @@ export default function CVPreview({
         : ClassicTemplate;
 
   return (
-    <section className="preview-shell min-w-0">
+    <section className="h-full min-h-0 flex flex-col overflow-hidden preview-shell min-w-0">
       {/* Thanh điều khiển luôn ở phía trên */}
       <div className="preview-toolbar no-print mb-4 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-semibold">{labels.preview}</h2>
@@ -52,15 +52,15 @@ export default function CVPreview({
         </div>
       </div>
 
-      {/* Chỉ vùng này cuộn */}
+      
       <div className="preview-scroll-area">
         <Template cv={cv} labels={labels} isVi={isVi} />
 
-        <p className="no-print mt-4 text-sm text-gray-500">
+        {/* <p className="no-print mt-4 text-sm text-gray-500">
           {isVi
             ? "Khi xuất PDF, chọn “Save to PDF” trong hộp thoại in của trình duyệt."
             : "When exporting, choose “Save to PDF” in the browser print dialog."}
-        </p>
+        </p> */}
       </div>
     </section>
   );

@@ -313,7 +313,7 @@ export default function App() {
           />
         </div>
 
-        <div className="min-h-0 min-w-0 lg:overflow-y-auto">
+        <div className="min-h-0 min-w-0 ">
           <CVPreview
             cv={cv}
             labels={labels}
