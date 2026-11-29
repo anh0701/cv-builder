@@ -5,6 +5,7 @@ interface CVHeaderProps {
   labels: CVLabels;
   isVi: boolean;
   centered?: boolean;
+  compact?: boolean;
 }
 
 export default function CVHeader({
@@ -12,6 +13,7 @@ export default function CVHeader({
   labels,
   isVi,
   centered = false,
+  compact = false,
 }: CVHeaderProps) {
   const contacts = [
     { label: "Email", value: cv.email },
@@ -43,7 +45,13 @@ export default function CVHeader({
         centered ? "text-center" : ""
       }`}
     >
-      <h1 className="m-0 text-[25pt] font-bold leading-[1.2] break-words uppercase">
+      <h1
+        className={`m-0 font-bold leading-tight uppercase ${
+          compact
+            ? "text-[13pt] tracking-[-0.3px] whitespace-nowrap"
+            : "text-[25pt] break-words"
+        }`}
+      >
         {cv.fullName || (isVi ? "Họ và tên" : "Your Name")}
       </h1>
 
