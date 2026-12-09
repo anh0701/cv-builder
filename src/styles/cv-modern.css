@@ -2,7 +2,7 @@
 
 .cv-modern {
   padding: 0;
-  overflow: hidden;
+  /* overflow: hidden; */
 }
 
 .cv-modern > .cv-template-header {

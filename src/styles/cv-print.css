@@ -1,6 +1,6 @@
 @page {
   size: A4;
-  margin: 15mm 17mm;
+  margin: 0;
 }
 
 @media print {
@@ -16,7 +16,7 @@
   html,
   body,
   #root {
-    width: 100% !important;
+    width: 210mm !important;
     min-height: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -34,7 +34,7 @@
 
     display: block !important;
 
-    width: 100% !important;
+    width: 210mm !important;
     max-width: none !important;
 
     margin: 0 !important;
@@ -45,46 +45,47 @@
   }
 
   .cv-paper {
-    width: 100% !important;
+    width: 210mm !important;
 
-    min-height: 0 !important;
     height: auto !important;
+    min-height: 0 !important;
 
     margin: 0 !important;
-    padding: 0 !important;
 
     overflow: visible !important;
 
     box-shadow: none !important;
 
-    box-sizing: border-box !important;
+    box-decoration-break: clone !important;
+    -webkit-box-decoration-break: clone !important;
 
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
 
   .cv-template {
-    min-height: 0 !important;
     height: auto !important;
+    min-height: 0 !important;
     overflow: visible !important;
   }
 
-  .cv-template-header {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
+  /* =======================================
+     PAGE BREAK RULES
+  ======================================= */
 
   .cv-paper section {
     break-inside: auto;
     page-break-inside: auto;
   }
 
-  /* Individual content items */
+  /* Keep individual items together */
 
   .cv-paper section > div {
     break-inside: avoid;
     page-break-inside: avoid;
   }
+
+  /* Keep headings with following content */
 
   .cv-paper h1,
   .cv-paper h2,
@@ -101,6 +102,11 @@
   /*  Classic template */
 
   .cv-paper.cv-classic {
+    height: auto !important;
+    min-height: 0 !important;
+
+    overflow: visible !important;
+
     background: #fff !important;
   }
 
@@ -112,6 +118,11 @@
   /* Professional template */
 
   .cv-paper.cv-professional {
+    height: auto !important;
+    min-height: 0 !important;
+
+    overflow: visible !important;
+
     background: #fff !important;
   }
 
@@ -123,48 +134,73 @@
   /* Modern template*/
 
   .cv-paper.cv-modern {
-    width: 100% !important;
+    position: relative !important;
+    isolation: isolate !important;
 
-    min-height: 0 !important;
+    width: 210mm !important;
+
     height: auto !important;
+    min-height: 0 !important;
 
     margin: 0 !important;
     padding: 0 !important;
 
     overflow: visible !important;
 
-    /*
-      Sidebar background:
-      62mm left column, remaining area white.
-      Repeat for every A4 page.
-    */
+    background: transparent !important;
+  }
 
-    background-color: #fff !important;
+  /*
+    IMPORTANT:
+    Fixed sidebar background.
 
-    background-image: repeating-linear-gradient(
-      to right,
-      #f1f5f9 0,
-      #f1f5f9 62mm,
-      #fff 62mm,
-      #fff 100%
-    ) !important;
+    This stripe is repeated on every printed page.
+    It does not depend on the sidebar height.
+  */
 
-    background-size: 100% 267mm !important;
-    background-position: top left !important;
-    background-repeat: repeat-y !important;
+  .cv-modern::before {
+    content: "";
+
+    position: fixed !important;
+
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+
+    width: 62mm !important;
+
+    display: block !important;
+
+    background: #f1f5f9 !important;
+
+    z-index: 0 !important;
+
+    pointer-events: none !important;
 
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
 
-  /* Modern header */
+  /* Keep Modern content above sidebar background */
 
-  .cv-modern > .cv-template-header {
-    break-inside: avoid;
-    page-break-inside: avoid;
+  .cv-modern > * {
+    position: relative !important;
+    z-index: 1 !important;
   }
 
-  /* Modern columns */
+  /* Header */
+
+  .cv-modern > .cv-template-header {
+    position: relative !important;
+    z-index: 2 !important;
+
+    break-inside: avoid;
+    page-break-inside: avoid;
+
+    background: var(--cv-accent) !important;
+  }
+
+  /* Two columns */
 
   .cv-modern .modern-layout {
     display: grid !important;
@@ -174,17 +210,23 @@
     align-items: start !important;
 
     width: 100% !important;
+
     height: auto !important;
     min-height: 0 !important;
 
     margin: 0 !important;
+
     overflow: visible !important;
+
+    break-inside: auto !important;
+    page-break-inside: auto !important;
   }
 
   /* Sidebar */
 
   .cv-modern .modern-sidebar {
     position: relative !important;
+    z-index: 1 !important;
 
     min-width: 0 !important;
     height: auto !important;
@@ -192,15 +234,22 @@
     background: transparent !important;
 
     box-sizing: border-box !important;
+
+    break-inside: auto !important;
+    page-break-inside: auto !important;
   }
 
   .cv-modern .modern-sidebar::before {
     display: none !important;
+    content: none !important;
   }
 
-  /* Main content */
+  /* Main */
 
   .cv-modern .modern-main {
+    position: relative !important;
+    z-index: 1 !important;
+
     min-width: 0 !important;
 
     height: auto !important;
@@ -208,17 +257,29 @@
 
     padding: 12mm 12mm 18mm !important;
 
+    box-sizing: border-box !important;
+
+    /*
+      Repeat padding when content continues
+      onto the next printed page.
+    */
+
+    box-decoration-break: clone !important;
+    -webkit-box-decoration-break: clone !important;
+
     overflow: visible !important;
 
-    box-sizing: border-box !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
   }
 
-  /* Modern content sections */
+  /* Modern content */
 
   .cv-modern .cv-content-modern {
     display: block !important;
 
     width: 100% !important;
+
     height: auto !important;
 
     overflow: visible !important;
@@ -229,11 +290,6 @@
 
     break-inside: auto !important;
     page-break-inside: auto !important;
-  }
-
-  .cv-modern .cv-content-modern > section > div {
-    break-inside: auto;
-    page-break-inside: auto;
   }
 
   .cv-modern .cv-content-modern h2 {
