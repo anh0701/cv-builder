@@ -1,0 +1,19 @@
+/* Professional template */
+
+.cv-professional {
+  padding-top: 22mm;
+}
+
+.cv-professional .professional-top-line {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 7px;
+  background: var(--cv-accent);
+}
+
+.cv-professional .cv-template-header {
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--cv-accent);
+}

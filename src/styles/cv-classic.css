@@ -1,0 +1,9 @@
+/* Classic template */
+
+.cv-classic {
+  background: #fff;
+}
+
+.cv-classic .cv-template-header {
+  border-bottom: 1px solid #334155;
+}

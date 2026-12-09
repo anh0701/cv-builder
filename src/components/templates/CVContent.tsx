@@ -52,7 +52,7 @@ function normalizeUrl(url: string) {
 
 export default function CVContent({ cv, layout = "classic" }: CVContentProps) {
   return (
-    <div className={`flex flex-col cv-content-${layout}`}>
+    <div className={`cv-content-${layout}`}>
       {cv.personalInfo.summary && (
         <section className={sectionClass}>
           <h2 className={headingClass}>GIỚI THIỆU</h2>
