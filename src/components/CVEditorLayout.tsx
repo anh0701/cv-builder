@@ -15,7 +15,14 @@ export type CVSectionId =
   | "references"
   | "interests";
 
+export type CVEditorTab = "content" | "layout";
+
 interface CVEditorContextValue {
+  // Tab hiện tại
+  activeTab: CVEditorTab;
+  setActiveTab: (tab: CVEditorTab) => void;
+
+  // Accordion đang mở
   openSection: CVSectionId | null;
   toggleSection: (section: CVSectionId) => void;
   openSectionById: (section: CVSectionId) => void;
@@ -34,6 +41,8 @@ export function useCVEditor() {
 }
 
 export default function CVEditorLayout({ children }: { children: ReactNode }) {
+  const [activeTab, setActiveTab] = useState<CVEditorTab>("content");
+
   const [openSection, setOpenSection] = useState<CVSectionId | null>(
     "personal",
   );
@@ -49,12 +58,14 @@ export default function CVEditorLayout({ children }: { children: ReactNode }) {
   return (
     <CVEditorContext.Provider
       value={{
+        activeTab,
+        setActiveTab,
         openSection,
         toggleSection,
         openSectionById,
       }}
     >
-      <div className="flex flex-col">{children}</div>
+      <div className="flex h-full min-h-0 min-w-0 flex-col">{children}</div>
     </CVEditorContext.Provider>
   );
 }

@@ -1,12 +1,62 @@
-import { FileText, Printer } from "lucide-react";
+import { FileText, Printer, FileEdit, LayoutList } from "lucide-react";
 
 import { useCV } from "./context/CVContext";
 import CVEditor from "./components/CVEditor";
 import CVPreview from "./components/CVPreview";
 import CVSections from "./components/CVSections";
 import CVFileActions from "./components/CVFileActions";
+import CVSectionManager from "./components/CVSectionManager";
 import { CV_TEMPLATES } from "./components/templates";
-import CVEditorLayout from "./components/CVEditorLayout";
+import CVEditorLayout, { useCVEditor } from "./components/CVEditorLayout";
+
+function EditorPanel() {
+  const { activeTab, setActiveTab } = useCVEditor();
+
+  return (
+    <section className="no-print flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white sm:rounded-2xl">
+      {/* EDITOR TABS */}
+      <div className="flex shrink-0 border-b border-slate-200 px-4 pt-3 sm:px-6">
+        <button
+          type="button"
+          onClick={() => setActiveTab("content")}
+          className={`inline-flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-semibold transition ${
+            activeTab === "content"
+              ? "border-blue-600 text-blue-600"
+              : "border-transparent text-slate-500 hover:text-slate-800"
+          }`}
+        >
+          <FileEdit size={17} />
+          Nội dung
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab("layout")}
+          className={`inline-flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-semibold transition ${
+            activeTab === "layout"
+              ? "border-blue-600 text-blue-600"
+              : "border-transparent text-slate-500 hover:text-slate-800"
+          }`}
+        >
+          <LayoutList size={17} />
+          Bố cục
+        </button>
+      </div>
+
+      {/* TAB CONTENT */}
+      <div className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-y-contain p-4 sm:p-6">
+        {activeTab === "content" ? (
+          <div className="flex flex-col gap-4">
+            <CVEditor />
+            <CVSections />
+          </div>
+        ) : (
+          <CVSectionManager />
+        )}
+      </div>
+    </section>
+  );
+}
 
 export default function App() {
   const { cv, updateCV } = useCV();
@@ -36,13 +86,11 @@ export default function App() {
 
           <div className="min-w-0">
             <h1 className="text-lg font-bold text-slate-800">CV Builder</h1>
-
             <p className="text-xs text-slate-500">Tạo CV chuyên nghiệp</p>
           </div>
         </div>
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          {/* Chọn mẫu CV */}
           <label className="flex items-center gap-2 text-xs text-slate-500">
             <span className="hidden sm:inline">Mẫu CV</span>
 
@@ -59,10 +107,8 @@ export default function App() {
             </select>
           </label>
 
-          {/* Mở và tải CV JSON */}
           <CVFileActions />
 
-          {/* Xuất PDF */}
           <button
             onClick={handleExportPDF}
             type="button"
@@ -77,14 +123,9 @@ export default function App() {
       {/* MAIN CONTENT */}
       <div className="mx-auto grid min-h-[calc(100dvh-76px)] grid-cols-1 gap-5 p-3 sm:p-7 min-[1001px]:h-[calc(100dvh-76px)] min-[1001px]:min-h-0 min-[1001px]:grid-cols-[minmax(340px,440px)_minmax(0,1fr)] min-[1001px]:overflow-hidden">
         {/* EDITOR */}
-        <section className="no-print flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white sm:rounded-2xl">
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
-            <CVEditorLayout>
-              <CVEditor />
-              <CVSections />
-            </CVEditorLayout>
-          </div>
-        </section>
+        <CVEditorLayout>
+          <EditorPanel />
+        </CVEditorLayout>
 
         {/* PREVIEW */}
         <section className="preview-panel flex min-h-0 min-w-0 flex-col">
@@ -93,7 +134,6 @@ export default function App() {
               <h2 className="text-base font-bold text-slate-800">
                 Xem trước CV
               </h2>
-
               <p className="mt-1 text-xs text-slate-500">
                 Bản xem trước được cập nhật tự động
               </p>
