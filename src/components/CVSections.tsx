@@ -427,8 +427,8 @@ export default function CVSections() {
         onAdd={() => {
           addItem<CVSkill>("skills", {
             id: createId(),
-            name: "",
-            level: "",
+            category: "",
+            items: "",
           });
           openSectionById("skills");
         }}
@@ -442,28 +442,28 @@ export default function CVSections() {
             cv.skills.map((item, index) => (
               <ItemCard
                 key={item.id}
-                title={`Kỹ năng ${index + 1}`}
+                title={`Nhóm kỹ năng ${index + 1}`}
                 onRemove={() => removeItem("skills", item.id)}
               >
-                <div className={formGridClass}>
+                <div className="flex flex-col gap-4">
                   <Field
-                    label="Tên kỹ năng"
-                    value={item.name}
-                    placeholder="React, TypeScript, Giao tiếp..."
+                    label="Tên nhóm kỹ năng"
+                    value={item.category}
+                    placeholder="Frontend, Backend, Công cụ..."
                     onChange={(value) =>
                       updateItem<CVSkill>("skills", item.id, {
-                        name: value,
+                        category: value,
                       })
                     }
                   />
 
-                  <Field
-                    label="Trình độ"
-                    value={item.level}
-                    placeholder="Tốt, Thành thạo..."
+                  <TextArea
+                    label="Danh sách kỹ năng"
+                    value={item.items}
+                    placeholder="React, TypeScript, JavaScript, Tailwind CSS..."
                     onChange={(value) =>
                       updateItem<CVSkill>("skills", item.id, {
-                        level: value,
+                        items: value,
                       })
                     }
                   />

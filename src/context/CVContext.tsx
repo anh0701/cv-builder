@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from "react";
 
-import type { CVData } from "../types/cv";
+import type { CVData, CVSkill } from "../types/cv";
 import { createEmptyCV } from "../data/initialCV";
 
 const STORAGE_KEY = "cv-builder-data";
@@ -58,6 +58,47 @@ function isCVData(value: unknown): value is CVData {
   );
 }
 
+/**
+ * Chuyển đổi dữ liệu Skills từ phiên bản cũ sang cấu trúc mới.
+ *
+ * Cũ: { id, name, level }
+ * Mới: { id, category, items }
+ */
+function migrateSkills(skills: unknown[]): CVSkill[] {
+  return skills.map((skill, index) => {
+    if (!skill || typeof skill !== "object") {
+      return {
+        id: `skill-${index}`,
+        category: "",
+        items: "",
+      };
+    }
+
+    const item = skill as Record<string, unknown>;
+
+    return {
+      id: typeof item.id === "string" ? item.id : `skill-${index}`,
+      category: typeof item.category === "string" ? item.category : "",
+      items:
+        typeof item.items === "string"
+          ? item.items
+          : typeof item.name === "string"
+            ? item.name
+            : "",
+    };
+  });
+}
+
+/**
+ * Chuẩn hóa dữ liệu CV sau khi đọc từ localStorage.
+ */
+function normalizeCVData(data: CVData): CVData {
+  return {
+    ...data,
+    skills: migrateSkills(data.skills as unknown[]),
+  };
+}
+
 function loadInitialCV(): CVData {
   if (typeof window === "undefined") {
     return createEmptyCV();
@@ -73,7 +114,7 @@ function loadInitialCV(): CVData {
     const parsedData: unknown = JSON.parse(savedData);
 
     if (isCVData(parsedData)) {
-      return parsedData;
+      return normalizeCVData(parsedData);
     }
   } catch (error) {
     console.error("Không thể đọc dữ liệu CV đã lưu:", error);
@@ -124,7 +165,10 @@ export function CVProvider({ children }: CVProviderProps) {
   }, []);
 
   const replaceCV = useCallback((newCV: CVData) => {
-    dispatch({ type: "REPLACE", cv: newCV });
+    dispatch({
+      type: "REPLACE",
+      cv: normalizeCVData(newCV),
+    });
   }, []);
 
   const resetCV = useCallback(() => {

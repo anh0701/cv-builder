@@ -34,8 +34,8 @@ export interface CVEducation {
 
 export interface CVSkill {
   id: string;
-  name: string;
-  level: string;
+  category: string;
+  items: string;
 }
 
 export interface CVProject {

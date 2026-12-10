@@ -1,16 +1,17 @@
 import type { CVData } from "../types/cv";
+import { CV_FIELDS } from "./cvFields";
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function hasStringFields(value: unknown, fields: string[]): boolean {
+function hasStringFields(value: unknown, fields: readonly string[]): boolean {
   if (!isObject(value)) return false;
 
   return fields.every((field) => typeof value[field] === "string");
 }
 
-function isArrayOfItems(value: unknown, fields: string[]): boolean {
+function isArrayOfItems(value: unknown, fields: readonly string[]): boolean {
   return (
     Array.isArray(value) &&
     value.every((item: unknown) => hasStringFields(item, fields))
@@ -18,102 +19,41 @@ function isArrayOfItems(value: unknown, fields: string[]): boolean {
 }
 
 export function isCVData(value: unknown): value is CVData {
-  if (!isObject(value)) return false;
-
-  const personalInfoFields = [
-    "fullName",
-    "jobTitle",
-    "email",
-    "phone",
-    "address",
-    "website",
-    "linkedIn",
-    "avatar",
-    "summary",
-  ];
-
-  const settingsFields = ["templateId", "accentColor", "fontFamily"];
-
-  const experienceFields = [
-    "id",
-    "company",
-    "position",
-    "location",
-    "startDate",
-    "endDate",
-    "description",
-  ];
-
-  const educationFields = [
-    "id",
-    "school",
-    "degree",
-    "fieldOfStudy",
-    "location",
-    "startDate",
-    "endDate",
-    "description",
-  ];
-
-  const skillFields = ["id", "name", "level"];
-
-  const projectFields = [
-    "id",
-    "name",
-    "role",
-    "url",
-    "startDate",
-    "endDate",
-    "description",
-  ];
-
-  const languageFields = ["id", "name", "level"];
-
-  const certificationFields = ["id", "name", "issuer", "issueDate", "url"];
-
-  if (
-    value.schemaVersion !== 1 ||
-    typeof value.id !== "string" ||
-    typeof value.updatedAt !== "string" ||
-    !hasStringFields(value.personalInfo, personalInfoFields) ||
-    !hasStringFields(value.settings, settingsFields)
-  ) {
+  if (!isObject(value)) {
+    console.error("CV JSON lỗi: dữ liệu gốc không phải object");
     return false;
   }
 
-  const settings = value.settings;
+  const checks = {
+    schemaVersion: value.schemaVersion === 1,
+    id: typeof value.id === "string",
+    updatedAt: typeof value.updatedAt === "string",
+    personalInfo: hasStringFields(value.personalInfo, CV_FIELDS.personalInfo),
+    settings: hasStringFields(value.settings, CV_FIELDS.settings),
+    experiences:
+      Array.isArray(value.experiences) &&
+      value.experiences.every(
+        (item: unknown) =>
+          hasStringFields(item, CV_FIELDS.experiences) &&
+          isObject(item) &&
+          typeof item.isCurrent === "boolean",
+      ),
+    educations: isArrayOfItems(value.educations, CV_FIELDS.educations),
+    skills: isArrayOfItems(value.skills, CV_FIELDS.skills),
+    projects: isArrayOfItems(value.projects, CV_FIELDS.projects),
+    languages: isArrayOfItems(value.languages, CV_FIELDS.languages),
+    certifications: isArrayOfItems(
+      value.certifications,
+      CV_FIELDS.certifications,
+    ),
+    language:
+      isObject(value.settings) &&
+      (value.settings.language === "vi" || value.settings.language === "en"),
+  };
 
-  if (
-    !isObject(settings) ||
-    (settings.language !== "vi" && settings.language !== "en")
-  ) {
-    return false;
-  }
+  //   console.table(checks);
 
-  // Kiểm tra experiences riêng vì có thêm trường isCurrent kiểu boolean.
-  if (
-    !Array.isArray(value.experiences) ||
-    !value.experiences.every(
-      (item: unknown) =>
-        hasStringFields(item, experienceFields) &&
-        isObject(item) &&
-        typeof item.isCurrent === "boolean",
-    )
-  ) {
-    return false;
-  }
-
-  if (
-    !isArrayOfItems(value.educations, educationFields) ||
-    !isArrayOfItems(value.skills, skillFields) ||
-    !isArrayOfItems(value.projects, projectFields) ||
-    !isArrayOfItems(value.languages, languageFields) ||
-    !isArrayOfItems(value.certifications, certificationFields)
-  ) {
-    return false;
-  }
-
-  return true;
+  return Object.values(checks).every(Boolean);
 }
 
 export function createCVFileName(name: string): string {

@@ -116,22 +116,41 @@ export default function CVContent({ cv, layout = "classic" }: CVContentProps) {
         </section>
       )}
 
-      {cv.skills.some((item) => item.name) && (
+      {cv.skills.some((item) => item.items?.trim()) && (
         <section className={sectionClass}>
           <h2 className={headingClass}>KỸ NĂNG</h2>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-col gap-2">
             {cv.skills
-              .filter((item) => item.name)
-              .map((item) => (
-                <span
-                  key={item.id}
-                  className="rounded-sm bg-blue-50 px-2.5 py-1 text-[9pt] text-blue-900"
-                >
-                  {item.name}
-                  {item.level ? ` · ${item.level}` : ""}
-                </span>
-              ))}
+              .filter((item) => item.items?.trim())
+              .map((item) => {
+                const skills = item.items
+                  .split(/[,\n]/)
+                  .map((skill) => skill.trim())
+                  .filter(Boolean);
+
+                return (
+                  <div key={item.id} className="break-inside-avoid">
+                    {item.category.trim() ? (
+                      <div className="flex flex-wrap gap-x-2 text-[10pt] leading-relaxed">
+                        <strong className="font-bold text-slate-900">
+                          {item.category}:
+                        </strong>
+
+                        <span className="text-slate-700">
+                          {skills.join(", ")}
+                        </span>
+                      </div>
+                    ) : (
+                      <ul className="list-disc space-y-1 pl-5 text-[10pt] leading-relaxed text-slate-700">
+                        {skills.map((skill, index) => (
+                          <li key={`${item.id}-${index}`}>{skill}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                );
+              })}
           </div>
         </section>
       )}
