@@ -1,5 +1,4 @@
 import {
-  Plus,
   Trash2,
   BriefcaseBusiness,
   GraduationCap,
