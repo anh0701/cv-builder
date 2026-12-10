@@ -1,94 +1,176 @@
-export type CVLanguage = "vi" | "en";
-export type CVTemplateId =
-  "classic" | "modern" | "ats" | "sidebar" | "professional";
+export interface CVPersonalInfo {
+  fullName: string;
+  jobTitle: string;
+  email: string;
+  phone: string;
+  address: string;
+  website: string;
+  linkedIn: string;
+  avatar: string;
+  summary: string;
+
+  // Optional information
+  dateOfBirth?: string;
+  nationality?: string;
+}
 
 export interface CVExperience {
   id: string;
   company: string;
   position: string;
+  location: string;
   startDate: string;
   endDate: string;
-  description: string[];
-}
+  isCurrent: boolean;
+  description: string;
 
-export interface CVProject {
-  id: string;
-  name: string;
-  role: string;
-  startDate: string;
-  endDate: string;
-  description: string[];
-  technologies: string[];
+  employmentType?: string;
+  achievements?: string[];
 }
 
 export interface CVEducation {
   id: string;
   school: string;
   degree: string;
+  fieldOfStudy: string;
+  location: string;
   startDate: string;
   endDate: string;
   description: string;
+
+  grade?: string;
+  activities?: string;
+}
+
+export interface CVSkill {
+  id: string;
+  category: string;
+  items: string;
+
+  level?: string;
+}
+
+export interface CVProject {
+  id: string;
+  name: string;
+  role: string;
+  url: string;
+  startDate: string;
+  endDate: string;
+  description: string;
+
+  technologies?: string[];
+  teamSize?: number;
+}
+
+export interface CVLanguage {
+  id: string;
+  name: string;
+  level: string;
+}
+
+export interface CVCertification {
+  id: string;
+  name: string;
+  issuer: string;
+  issueDate: string;
+  url: string;
+
+  expiryDate?: string;
+  credentialId?: string;
+}
+
+export interface CVAchievement {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string;
+  description: string;
+}
+
+export interface CVVolunteer {
+  id: string;
+  organization: string;
+  position: string;
+  startDate: string;
+  endDate: string;
+  description: string;
+}
+
+export interface CVPublication {
+  id: string;
+  title: string;
+  publisher: string;
+  publishDate: string;
+  url: string;
+  description: string;
+}
+
+export interface CVReference {
+  id: string;
+  name: string;
+  position: string;
+  company: string;
+  email: string;
+  phone: string;
+}
+
+export interface CVInterest {
+  id: string;
+  name: string;
+}
+
+export type CVSectionType =
+  | "experience"
+  | "education"
+  | "skills"
+  | "projects"
+  | "languages"
+  | "certifications"
+  | "achievements"
+  | "volunteerExperiences"
+  | "publications"
+  | "references"
+  | "interests";
+
+export interface CVSection {
+  id: string;
+  type: CVSectionType;
+  title: string;
+  visible: boolean;
+  order: number;
+}
+
+export interface CVSettings {
+  templateId: string;
+  accentColor: string;
+  fontFamily: string;
+  language: "vi" | "en";
 }
 
 export interface CVData {
-  language: CVLanguage;
-  fullName: string;
-  email: string;
-  phone: string;
-  address: string;
-  linkedin: string;
-  github: string;
-  summary: string;
-  skills: string[];
+  id: string;
+  schemaVersion: 2;
+  updatedAt: string;
+
+  personalInfo: CVPersonalInfo;
+
   experiences: CVExperience[];
+  educations: CVEducation[];
+  skills: CVSkill[];
   projects: CVProject[];
-  education: CVEducation[];
-  avatar?: string;
-}
+  languages: CVLanguage[];
+  certifications: CVCertification[];
 
-export interface CVBuilderState {
-  templateId: CVTemplateId;
-  cv: CVData;
-}
+  // Additional sections
+  achievements: CVAchievement[];
+  volunteerExperiences: CVVolunteer[];
+  publications: CVPublication[];
+  references: CVReference[];
+  interests: CVInterest[];
 
-export interface CVLabels {
-  subtitle: string;
-  personal: string;
-  name: string;
-  email: string;
-  phone: string;
-  address: string;
-  linkedin: string;
-  github: string;
-  summary: string;
-  skills: string;
-  skillsHint: string;
-  experiences: string;
-  projects: string;
-  education: string;
-  company: string;
-  position: string;
-  projectName: string;
-  role: string;
-  school: string;
-  degree: string;
-  startDate: string;
-  endDate: string;
-  description: string;
-  descriptionHint: string;
-  technologies: string;
-  technologiesHint: string;
-  add: string;
-  remove: string;
-  preview: string;
-  download: string;
-  classic: string;
-  modern: string;
-  current: string;
-  objective: string;
-  contact: string;
-  empty: string;
-  template: string;
-  importJSON: string;
-  exportJSON: string;
+  // Section visibility and ordering
+  sections: CVSection[];
+
+  settings: CVSettings;
 }

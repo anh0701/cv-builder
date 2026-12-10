@@ -1,0 +1,92 @@
+.cv-paper {
+  --cv-accent: #2563eb;
+
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 18mm 17mm;
+  overflow-wrap: anywhere;
+  background: #fff;
+  color: #1e293b;
+  font-size: 10pt;
+  line-height: 1.55;
+  box-shadow: 0 4px 20px rgb(15 23 42 / 10%);
+}
+
+.cv-template {
+  position: relative;
+  min-height: 297mm;
+}
+
+.cv-template-header {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--cv-accent);
+}
+
+.cv-template-header .cv-heading {
+  min-width: 0;
+}
+
+.cv-template-header .cv-heading h1 {
+  overflow-wrap: anywhere;
+}
+
+.cv-template-header .cv-avatar {
+  flex-shrink: 0;
+}
+
+.cv-avatar {
+  width: 94px;
+  height: 110px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.cv-heading h1 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 25pt;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cv-job-title {
+  margin: 8px 0 0;
+  color: var(--cv-accent);
+  font-size: 12pt;
+  font-weight: 600;
+}
+
+.cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.cv-contact a,
+.cv-contact span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #475569;
+  font-size: 8.5pt;
+  text-decoration: none;
+}
+
+.cv-contact a {
+  cursor: pointer;
+}
+
+.cv-contact a:hover {
+  color: var(--cv-accent);
+  text-decoration: underline;
+}
+
+.cv-content {
+  min-width: 0;
+}
