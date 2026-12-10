@@ -1,4 +1,5 @@
-import type { CVData } from "../../types/cv";
+import type { ReactNode } from "react";
+import type { CVData, CVSection } from "../../types/cv";
 import MarkdownRenderer from "../editor/MarkdownRenderer";
 
 interface CVContentProps {
@@ -26,6 +27,10 @@ function period(start: string, end: string, current = false) {
   return `${from} — ${to}`;
 }
 
+function normalizeUrl(url: string) {
+  return /^https?:\/\//i.test(url) ? url : `https://${url}`;
+}
+
 const sectionClass = "mt-6 break-inside-auto first:mt-0";
 
 const headingClass =
@@ -47,14 +52,439 @@ const paragraphClass =
 const linkClass =
   "mt-1 inline-block break-all text-[8.5pt] text-[var(--cv-accent)] no-underline hover:underline";
 
-function normalizeUrl(url: string) {
-  return /^https?:\/\//i.test(url) ? url : `https://${url}`;
+function renderDescription(description: string) {
+  if (!description?.trim()) return null;
+
+  return <MarkdownRenderer content={description} className={paragraphClass} />;
+}
+
+function renderSection(section: CVSection, cv: CVData): ReactNode {
+  const heading = <h2 className={headingClass}>{section.title}</h2>;
+
+  switch (section.type) {
+    case "experience": {
+      const items = cv.experiences.filter(
+        (item) => item.company || item.position,
+      );
+
+      if (!items.length) return null;
+
+      return (
+        <section key={section.id} className={sectionClass}>
+          {heading}
+
+          {items.map((item) => (
+            <div className={itemClass} key={item.id}>
+              <div className={itemHeadingClass}>
+                <strong className={itemTitleClass}>{item.position}</strong>
+
+                <span className={dateClass}>
+                  {period(item.startDate, item.endDate, item.isCurrent)}
+                </span>
+              </div>
+
+              <p className={subtitleClass}>
+                {[item.company, item.location, item.employmentType]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+
+              {renderDescription(item.description)}
+
+              {item.achievements && item.achievements.length > 0 && (
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-[10pt] leading-relaxed text-slate-700">
+                  {item.achievements
+                    .filter(Boolean)
+                    .map((achievement, index) => (
+                      <li key={`${item.id}-achievement-${index}`}>
+                        {achievement}
+                      </li>
+                    ))}
+                </ul>
+              )}
+            </div>
+          ))}
+        </section>
+      );
+    }
+
+    case "education": {
+      const items = cv.educations.filter((item) => item.school || item.degree);
+
+      if (!items.length) return null;
+
+      return (
+        <section key={section.id} className={sectionClass}>
+          {heading}
+
+          {items.map((item) => (
+            <div className={itemClass} key={item.id}>
+              <div className={itemHeadingClass}>
+                <strong className={itemTitleClass}>{item.school}</strong>
+
+                <span className={dateClass}>
+                  {period(item.startDate, item.endDate)}
+                </span>
+              </div>
+
+              <p className={subtitleClass}>
+                {[item.degree, item.fieldOfStudy, item.location]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+
+              {item.grade && (
+                <p className={paragraphClass}>Điểm: {item.grade}</p>
+              )}
+
+              {renderDescription(item.description)}
+
+              {item.activities && (
+                <p className={paragraphClass}>Hoạt động: {item.activities}</p>
+              )}
+            </div>
+          ))}
+        </section>
+      );
+    }
+
+    case "skills": {
+      const items = cv.skills.filter((item) => item.items?.trim());
+
+      if (!items.length) return null;
+
+      return (
+        <section key={section.id} className={sectionClass}>
+          {heading}
+
+          <div className="flex flex-col gap-2">
+            {items.map((item) => {
+              const skills = item.items
+                .split(/[,\n]/)
+                .map((skill) => skill.trim())
+                .filter(Boolean);
+
+              return (
+                <div key={item.id} className="break-inside-avoid">
+                  {item.category.trim() ? (
+                    <div className="flex flex-wrap gap-x-2 text-[10pt] leading-relaxed">
+                      <strong className="font-bold text-slate-900">
+                        {item.category}:
+                      </strong>
+
+                      <span className="text-slate-700">
+                        {skills.join(", ")}
+                      </span>
+                    </div>
+                  ) : (
+                    <ul className="list-disc space-y-1 pl-5 text-[10pt] leading-relaxed text-slate-700">
+                      {skills.map((skill, index) => (
+                        <li key={`${item.id}-${index}`}>{skill}</li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {item.level && (
+                    <p className="text-[8.5pt] text-slate-500">{item.level}</p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      );
+    }
+
+    case "projects": {
+      const items = cv.projects.filter((item) => item.name);
+
+      if (!items.length) return null;
+
+      return (
+        <section key={section.id} className={sectionClass}>
+          {heading}
+
+          {items.map((item) => (
+            <div className={itemClass} key={item.id}>
+              <div className={itemHeadingClass}>
+                <strong className={itemTitleClass}>{item.name}</strong>
+
+                <span className={dateClass}>
+                  {period(item.startDate, item.endDate)}
+                </span>
+              </div>
+
+              {item.role && <p className={subtitleClass}>{item.role}</p>}
+
+              {item.teamSize !== undefined && (
+                <p className={subtitleClass}>
+                  Quy mô nhóm: {item.teamSize} người
+                </p>
+              )}
+
+              {item.url && (
+                <a
+                  className={linkClass}
+                  href={normalizeUrl(item.url)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {item.url}
+                </a>
+              )}
+
+              {item.technologies && item.technologies.length > 0 && (
+                <p className={paragraphClass}>
+                  <strong className="text-slate-900">Công nghệ:</strong>{" "}
+                  {item.technologies.join(", ")}
+                </p>
+              )}
+
+              {renderDescription(item.description)}
+            </div>
+          ))}
+        </section>
+      );
+    }
+
+    case "languages": {
+      const items = cv.languages.filter((item) => item.name);
+
+      if (!items.length) return null;
+
+      return (
+        <section key={section.id} className={sectionClass}>
+          {heading}
+
+          {items.map((item) => (
+            <p className={paragraphClass} key={item.id}>
+              <strong className="font-semibold text-slate-900">
+                {item.name}
+              </strong>
+              {item.level ? ` — ${item.level}` : ""}
+            </p>
+          ))}
+        </section>
+      );
+    }
+
+    case "certifications": {
+      const items = cv.certifications.filter((item) => item.name);
+
+      if (!items.length) return null;
+
+      return (
+        <section key={section.id} className={sectionClass}>
+          {heading}
+
+          {items.map((item) => (
+            <div className={itemClass} key={item.id}>
+              <div className={itemHeadingClass}>
+                <strong className={itemTitleClass}>{item.name}</strong>
+
+                <span className={dateClass}>{formatDate(item.issueDate)}</span>
+              </div>
+
+              {item.issuer && <p className={subtitleClass}>{item.issuer}</p>}
+
+              {item.credentialId && (
+                <p className={paragraphClass}>
+                  Mã chứng chỉ: {item.credentialId}
+                </p>
+              )}
+
+              {item.expiryDate && (
+                <p className={paragraphClass}>
+                  Hết hạn: {formatDate(item.expiryDate)}
+                </p>
+              )}
+
+              {item.url && (
+                <a
+                  className={linkClass}
+                  href={normalizeUrl(item.url)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Xem chứng chỉ
+                </a>
+              )}
+            </div>
+          ))}
+        </section>
+      );
+    }
+
+    case "achievements": {
+      const items = cv.achievements.filter((item) => item.title);
+
+      if (!items.length) return null;
+
+      return (
+        <section key={section.id} className={sectionClass}>
+          {heading}
+
+          {items.map((item) => (
+            <div className={itemClass} key={item.id}>
+              <div className={itemHeadingClass}>
+                <strong className={itemTitleClass}>{item.title}</strong>
+
+                <span className={dateClass}>{formatDate(item.date)}</span>
+              </div>
+
+              {item.issuer && <p className={subtitleClass}>{item.issuer}</p>}
+
+              {renderDescription(item.description)}
+            </div>
+          ))}
+        </section>
+      );
+    }
+
+    case "volunteerExperiences": {
+      const items = cv.volunteerExperiences.filter(
+        (item) => item.organization || item.position,
+      );
+
+      if (!items.length) return null;
+
+      return (
+        <section key={section.id} className={sectionClass}>
+          {heading}
+
+          {items.map((item) => (
+            <div className={itemClass} key={item.id}>
+              <div className={itemHeadingClass}>
+                <strong className={itemTitleClass}>{item.position}</strong>
+
+                <span className={dateClass}>
+                  {period(item.startDate, item.endDate)}
+                </span>
+              </div>
+
+              {item.organization && (
+                <p className={subtitleClass}>{item.organization}</p>
+              )}
+
+              {renderDescription(item.description)}
+            </div>
+          ))}
+        </section>
+      );
+    }
+
+    case "publications": {
+      const items = cv.publications.filter((item) => item.title);
+
+      if (!items.length) return null;
+
+      return (
+        <section key={section.id} className={sectionClass}>
+          {heading}
+
+          {items.map((item) => (
+            <div className={itemClass} key={item.id}>
+              <div className={itemHeadingClass}>
+                <strong className={itemTitleClass}>{item.title}</strong>
+
+                <span className={dateClass}>
+                  {formatDate(item.publishDate)}
+                </span>
+              </div>
+
+              {item.publisher && (
+                <p className={subtitleClass}>{item.publisher}</p>
+              )}
+
+              {item.url && (
+                <a
+                  className={linkClass}
+                  href={normalizeUrl(item.url)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Xem bài viết
+                </a>
+              )}
+
+              {renderDescription(item.description)}
+            </div>
+          ))}
+        </section>
+      );
+    }
+
+    case "references": {
+      const items = cv.references.filter((item) => item.name);
+
+      if (!items.length) return null;
+
+      return (
+        <section key={section.id} className={sectionClass}>
+          {heading}
+
+          {items.map((item) => (
+            <div className={itemClass} key={item.id}>
+              <strong className={itemTitleClass}>{item.name}</strong>
+
+              <p className={subtitleClass}>
+                {[item.position, item.company].filter(Boolean).join(" · ")}
+              </p>
+
+              <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[9pt] text-slate-700">
+                {item.email && (
+                  <a
+                    href={`mailto:${item.email}`}
+                    className="break-all text-[var(--cv-accent)] no-underline hover:underline"
+                  >
+                    {item.email}
+                  </a>
+                )}
+
+                {item.phone && (
+                  <a
+                    href={`tel:${item.phone}`}
+                    className="text-[var(--cv-accent)] no-underline hover:underline"
+                  >
+                    {item.phone}
+                  </a>
+                )}
+              </div>
+            </div>
+          ))}
+        </section>
+      );
+    }
+
+    case "interests": {
+      const items = cv.interests.filter((item) => item.name);
+
+      if (!items.length) return null;
+
+      return (
+        <section key={section.id} className={sectionClass}>
+          {heading}
+
+          <p className={paragraphClass}>
+            {items.map((item) => item.name).join(" · ")}
+          </p>
+        </section>
+      );
+    }
+
+    default:
+      return null;
+  }
 }
 
 export default function CVContent({ cv, layout = "classic" }: CVContentProps) {
+  const sortedSections = [...cv.sections]
+    .filter((section) => section.visible)
+    .sort((a, b) => a.order - b.order);
+
   return (
     <div className={`cv-content-${layout}`}>
-      {cv.personalInfo.summary && (
+      {cv.personalInfo.summary?.trim() && (
         <section className={sectionClass}>
           <h2 className={headingClass}>GIỚI THIỆU</h2>
 
@@ -65,194 +495,7 @@ export default function CVContent({ cv, layout = "classic" }: CVContentProps) {
         </section>
       )}
 
-      {cv.experiences.some((item) => item.company || item.position) && (
-        <section className={sectionClass}>
-          <h2 className={headingClass}>KINH NGHIỆM LÀM VIỆC</h2>
-
-          {cv.experiences
-            .filter((item) => item.company || item.position)
-            .map((item) => (
-              <div className={itemClass} key={item.id}>
-                <div className={itemHeadingClass}>
-                  <strong className={itemTitleClass}>{item.position}</strong>
-                  <span className={dateClass}>
-                    {period(item.startDate, item.endDate, item.isCurrent)}
-                  </span>
-                </div>
-
-                <p className={subtitleClass}>
-                  {[item.company, item.location].filter(Boolean).join(" · ")}
-                </p>
-
-                {item.description && (
-                  <MarkdownRenderer
-                    content={item.description}
-                    className={paragraphClass}
-                  />
-                )}
-              </div>
-            ))}
-        </section>
-      )}
-
-      {cv.educations.some((item) => item.school || item.degree) && (
-        <section className={sectionClass}>
-          <h2 className={headingClass}>HỌC VẤN</h2>
-
-          {cv.educations
-            .filter((item) => item.school || item.degree)
-            .map((item) => (
-              <div className={itemClass} key={item.id}>
-                <div className={itemHeadingClass}>
-                  <strong className={itemTitleClass}>{item.school}</strong>
-                  <span className={dateClass}>
-                    {period(item.startDate, item.endDate)}
-                  </span>
-                </div>
-
-                <p className={subtitleClass}>
-                  {[item.degree, item.fieldOfStudy, item.location]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </p>
-
-                {item.description && (
-                  <MarkdownRenderer
-                    content={item.description}
-                    className={paragraphClass}
-                  />
-                )}
-              </div>
-            ))}
-        </section>
-      )}
-
-      {cv.skills.some((item) => item.items?.trim()) && (
-        <section className={sectionClass}>
-          <h2 className={headingClass}>KỸ NĂNG</h2>
-
-          <div className="flex flex-col gap-2">
-            {cv.skills
-              .filter((item) => item.items?.trim())
-              .map((item) => {
-                const skills = item.items
-                  .split(/[,\n]/)
-                  .map((skill) => skill.trim())
-                  .filter(Boolean);
-
-                return (
-                  <div key={item.id} className="break-inside-avoid">
-                    {item.category.trim() ? (
-                      <div className="flex flex-wrap gap-x-2 text-[10pt] leading-relaxed">
-                        <strong className="font-bold text-slate-900">
-                          {item.category}:
-                        </strong>
-
-                        <span className="text-slate-700">
-                          {skills.join(", ")}
-                        </span>
-                      </div>
-                    ) : (
-                      <ul className="list-disc space-y-1 pl-5 text-[10pt] leading-relaxed text-slate-700">
-                        {skills.map((skill, index) => (
-                          <li key={`${item.id}-${index}`}>{skill}</li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                );
-              })}
-          </div>
-        </section>
-      )}
-
-      {cv.projects.some((item) => item.name) && (
-        <section className={sectionClass}>
-          <h2 className={headingClass}>DỰ ÁN</h2>
-
-          {cv.projects
-            .filter((item) => item.name)
-            .map((item) => (
-              <div className={itemClass} key={item.id}>
-                <div className={itemHeadingClass}>
-                  <strong className={itemTitleClass}>{item.name}</strong>
-                  <span className={dateClass}>
-                    {period(item.startDate, item.endDate)}
-                  </span>
-                </div>
-
-                {item.role && <p className={subtitleClass}>{item.role}</p>}
-
-                {item.url && (
-                  <a
-                    className={linkClass}
-                    href={normalizeUrl(item.url)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {item.url}
-                  </a>
-                )}
-
-                {item.description && (
-                  <MarkdownRenderer
-                    content={item.description}
-                    className={paragraphClass}
-                  />
-                )}
-              </div>
-            ))}
-        </section>
-      )}
-
-      {cv.languages.some((item) => item.name) && (
-        <section className={sectionClass}>
-          <h2 className={headingClass}>NGÔN NGỮ</h2>
-
-          {cv.languages
-            .filter((item) => item.name)
-            .map((item) => (
-              <p className={paragraphClass} key={item.id}>
-                <strong className="font-semibold text-slate-900">
-                  {item.name}
-                </strong>
-                {item.level ? ` — ${item.level}` : ""}
-              </p>
-            ))}
-        </section>
-      )}
-
-      {cv.certifications.some((item) => item.name) && (
-        <section className={sectionClass}>
-          <h2 className={headingClass}>CHỨNG CHỈ</h2>
-
-          {cv.certifications
-            .filter((item) => item.name)
-            .map((item) => (
-              <div className={itemClass} key={item.id}>
-                <div className={itemHeadingClass}>
-                  <strong className={itemTitleClass}>{item.name}</strong>
-                  <span className={dateClass}>
-                    {formatDate(item.issueDate)}
-                  </span>
-                </div>
-
-                {item.issuer && <p className={subtitleClass}>{item.issuer}</p>}
-
-                {item.url && (
-                  <a
-                    className={linkClass}
-                    href={normalizeUrl(item.url)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Xem chứng chỉ
-                  </a>
-                )}
-              </div>
-            ))}
-        </section>
-      )}
+      {sortedSections.map((section) => renderSection(section, cv))}
     </div>
   );
 }

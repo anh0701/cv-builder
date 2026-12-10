@@ -8,7 +8,12 @@ export type CVSectionId =
   | "skills"
   | "projects"
   | "languages"
-  | "certifications";
+  | "certifications"
+  | "achievements"
+  | "volunteerExperiences"
+  | "publications"
+  | "references"
+  | "interests";
 
 interface CVEditorContextValue {
   openSection: CVSectionId | null;

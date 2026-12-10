@@ -110,6 +110,20 @@ export default function CVEditor() {
           />
 
           <FormField
+            label="Ngày sinh"
+            value={info.dateOfBirth ?? ""}
+            type="date"
+            onChange={(value) => updateField("dateOfBirth", value)}
+          />
+
+          <FormField
+            label="Quốc tịch"
+            value={info.nationality ?? ""}
+            placeholder="Việt Nam"
+            onChange={(value) => updateField("nationality", value)}
+          />
+
+          <FormField
             label="Website"
             value={info.website}
             placeholder="https://example.com"

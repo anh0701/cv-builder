@@ -6,13 +6,17 @@ import {
   FolderKanban,
   Languages,
   Award,
+  Trophy,
+  HeartHandshake,
+  BookOpen,
+  Users,
+  Heart,
 } from "lucide-react";
+
+import type { ReactNode } from "react";
 
 import { useCV } from "../context/CVContext";
 import { createId } from "../data/initialCV";
-import CVAccordion from "./CVAccordion";
-import { useCVEditor } from "./CVEditorLayout";
-
 import type {
   CVExperience,
   CVEducation,
@@ -20,9 +24,15 @@ import type {
   CVProject,
   CVLanguage,
   CVCertification,
+  CVAchievement,
+  CVVolunteer,
+  CVPublication,
+  CVReference,
+  CVInterest,
 } from "../types/cv";
 
-import type { ReactNode } from "react";
+import CVAccordion from "./CVAccordion";
+import { useCVEditor } from "./CVEditorLayout";
 import MarkdownEditor from "./editor/MarkdownEditor";
 
 type ListKey =
@@ -31,7 +41,12 @@ type ListKey =
   | "skills"
   | "projects"
   | "languages"
-  | "certifications";
+  | "certifications"
+  | "achievements"
+  | "volunteerExperiences"
+  | "publications"
+  | "references"
+  | "interests";
 
 interface FieldProps {
   label: string;
@@ -130,6 +145,8 @@ function ItemCard({ title, onRemove, children }: ItemCardProps) {
   );
 }
 
+const formGridClass = "grid grid-cols-1 gap-x-3 gap-y-4 sm:grid-cols-2";
+
 export default function CVSections() {
   const { cv, updateCV } = useCV();
 
@@ -154,7 +171,7 @@ export default function CVSections() {
 
   function removeItem(key: ListKey, id: string) {
     updateCV((current) => {
-      const items = current[key] as unknown as { id: string }[];
+      const items = current[key] as { id: string }[];
 
       return {
         ...current,
@@ -173,8 +190,6 @@ export default function CVSections() {
       };
     });
   }
-
-  const formGridClass = "grid grid-cols-1 gap-x-3 gap-y-4 sm:grid-cols-2";
 
   return (
     <div className="flex flex-col">
@@ -196,6 +211,8 @@ export default function CVSections() {
             endDate: "",
             isCurrent: false,
             description: "",
+            employmentType: "",
+            achievements: [],
           });
           openSectionById("experiences");
         }}
@@ -247,6 +264,17 @@ export default function CVSections() {
                   />
 
                   <Field
+                    label="Hình thức làm việc"
+                    value={item.employmentType ?? ""}
+                    placeholder="Full-time, Part-time, Remote..."
+                    onChange={(value) =>
+                      updateItem<CVExperience>("experiences", item.id, {
+                        employmentType: value,
+                      })
+                    }
+                  />
+
+                  <Field
                     label="Ngày bắt đầu"
                     type="month"
                     value={item.startDate}
@@ -285,7 +313,7 @@ export default function CVSections() {
 
                 <div className="flex flex-col gap-2">
                   <span className="text-xs font-semibold text-slate-600">
-                    Mô tả công việc và thành tích
+                    Mô tả công việc
                   </span>
 
                   <MarkdownEditor
@@ -293,11 +321,7 @@ export default function CVSections() {
                     rows={6}
                     placeholder={`**Trách nhiệm:**
 - Phát triển giao diện bằng React.
-- Tích hợp RESTful API.
-
-**Thành tích:**
-- Tối ưu hiệu suất ứng dụng.
-- Cải thiện trải nghiệm người dùng.`}
+- Tích hợp RESTful API.`}
                     onChange={(value) =>
                       updateItem<CVExperience>("experiences", item.id, {
                         description: value,
@@ -305,6 +329,21 @@ export default function CVSections() {
                     }
                   />
                 </div>
+
+                <TextArea
+                  label="Thành tích nổi bật (mỗi dòng một thành tích)"
+                  value={(item.achievements ?? []).join("\n")}
+                  placeholder={`Tối ưu hiệu suất ứng dụng 30%.
+Cải thiện trải nghiệm người dùng.`}
+                  onChange={(value) =>
+                    updateItem<CVExperience>("experiences", item.id, {
+                      achievements: value
+                        .split("\n")
+                        .map((line) => line.trim())
+                        .filter(Boolean),
+                    })
+                  }
+                />
               </ItemCard>
             ))
           )}
@@ -329,6 +368,8 @@ export default function CVSections() {
             startDate: "",
             endDate: "",
             description: "",
+            grade: "",
+            activities: "",
           });
           openSectionById("educations");
         }}
@@ -391,6 +432,17 @@ export default function CVSections() {
                   />
 
                   <Field
+                    label="GPA / Xếp loại"
+                    value={item.grade ?? ""}
+                    placeholder="3.5/4.0 - Giỏi"
+                    onChange={(value) =>
+                      updateItem<CVEducation>("educations", item.id, {
+                        grade: value,
+                      })
+                    }
+                  />
+
+                  <Field
                     label="Ngày bắt đầu"
                     type="month"
                     value={item.startDate}
@@ -413,27 +465,27 @@ export default function CVSections() {
                   />
                 </div>
 
-                <div className="flex flex-col gap-2">
-                  <span className="text-xs font-semibold text-slate-600">
-                    Mô tả
-                  </span>
+                <MarkdownEditor
+                  value={item.description}
+                  rows={5}
+                  placeholder="Mô tả quá trình học tập..."
+                  onChange={(value) =>
+                    updateItem<CVEducation>("educations", item.id, {
+                      description: value,
+                    })
+                  }
+                />
 
-                  <MarkdownEditor
-                    value={item.description}
-                    rows={5}
-                    placeholder={`**Thành tích học tập:**
-- GPA: 3.5/4.0.
-- Đạt học bổng khuyến khích học tập.
-
-**Hoạt động:**
-- Thành viên câu lạc bộ công nghệ.`}
-                    onChange={(value) =>
-                      updateItem<CVEducation>("educations", item.id, {
-                        description: value,
-                      })
-                    }
-                  />
-                </div>
+                <TextArea
+                  label="Hoạt động ngoại khóa"
+                  value={item.activities ?? ""}
+                  placeholder="Câu lạc bộ, hoạt động tình nguyện..."
+                  onChange={(value) =>
+                    updateItem<CVEducation>("educations", item.id, {
+                      activities: value,
+                    })
+                  }
+                />
               </ItemCard>
             ))
           )}
@@ -453,6 +505,7 @@ export default function CVSections() {
             id: createId(),
             category: "",
             items: "",
+            level: "",
           });
           openSectionById("skills");
         }}
@@ -484,10 +537,21 @@ export default function CVSections() {
                   <TextArea
                     label="Danh sách kỹ năng"
                     value={item.items}
-                    placeholder="React, TypeScript, JavaScript, Tailwind CSS..."
+                    placeholder="React, TypeScript, JavaScript..."
                     onChange={(value) =>
                       updateItem<CVSkill>("skills", item.id, {
                         items: value,
+                      })
+                    }
+                  />
+
+                  <Field
+                    label="Trình độ (không bắt buộc)"
+                    value={item.level ?? ""}
+                    placeholder="Thành thạo, Nâng cao..."
+                    onChange={(value) =>
+                      updateItem<CVSkill>("skills", item.id, {
+                        level: value,
                       })
                     }
                   />
@@ -515,6 +579,8 @@ export default function CVSections() {
             startDate: "",
             endDate: "",
             description: "",
+            technologies: [],
+            teamSize: undefined,
           });
           openSectionById("projects");
         }}
@@ -564,6 +630,18 @@ export default function CVSections() {
                   />
 
                   <Field
+                    label="Số thành viên"
+                    type="number"
+                    value={item.teamSize?.toString() ?? ""}
+                    placeholder="5"
+                    onChange={(value) =>
+                      updateItem<CVProject>("projects", item.id, {
+                        teamSize: value === "" ? undefined : Number(value),
+                      })
+                    }
+                  />
+
+                  <Field
                     label="Ngày bắt đầu"
                     type="month"
                     value={item.startDate}
@@ -586,29 +664,30 @@ export default function CVSections() {
                   />
                 </div>
 
-                <div className="flex flex-col gap-2">
-                  <span className="text-xs font-semibold text-slate-600">
-                    Mô tả dự án
-                  </span>
+                <TextArea
+                  label="Công nghệ sử dụng (mỗi dòng một công nghệ)"
+                  value={(item.technologies ?? []).join("\n")}
+                  placeholder="React\nTypeScript\nTailwind CSS"
+                  onChange={(value) =>
+                    updateItem<CVProject>("projects", item.id, {
+                      technologies: value
+                        .split("\n")
+                        .map((line) => line.trim())
+                        .filter(Boolean),
+                    })
+                  }
+                />
 
-                  <MarkdownEditor
-                    value={item.description}
-                    rows={6}
-                    placeholder={`**Mục tiêu:** Xây dựng ứng dụng quản lý công việc.
-
-**Công nghệ:**
-- React
-- TypeScript
-- Tailwind CSS
-
-**Kết quả:** Hoàn thiện các chức năng quản lý công việc.`}
-                    onChange={(value) =>
-                      updateItem<CVProject>("projects", item.id, {
-                        description: value,
-                      })
-                    }
-                  />
-                </div>
+                <MarkdownEditor
+                  value={item.description}
+                  rows={6}
+                  placeholder="Mô tả dự án, trách nhiệm và kết quả..."
+                  onChange={(value) =>
+                    updateItem<CVProject>("projects", item.id, {
+                      description: value,
+                    })
+                  }
+                />
               </ItemCard>
             ))
           )}
@@ -688,6 +767,8 @@ export default function CVSections() {
             issuer: "",
             issueDate: "",
             url: "",
+            expiryDate: "",
+            credentialId: "",
           });
           openSectionById("certifications");
         }}
@@ -739,6 +820,28 @@ export default function CVSections() {
                   />
 
                   <Field
+                    label="Ngày hết hạn"
+                    type="month"
+                    value={item.expiryDate ?? ""}
+                    onChange={(value) =>
+                      updateItem<CVCertification>("certifications", item.id, {
+                        expiryDate: value,
+                      })
+                    }
+                  />
+
+                  <Field
+                    label="Mã chứng chỉ"
+                    value={item.credentialId ?? ""}
+                    placeholder="Credential ID"
+                    onChange={(value) =>
+                      updateItem<CVCertification>("certifications", item.id, {
+                        credentialId: value,
+                      })
+                    }
+                  />
+
+                  <Field
                     label="Đường dẫn chứng chỉ"
                     value={item.url}
                     placeholder="https://example.com/certificate"
@@ -749,6 +852,378 @@ export default function CVSections() {
                     }
                   />
                 </div>
+              </ItemCard>
+            ))
+          )}
+        </div>
+      </CVAccordion>
+
+      {/* THÀNH TÍCH */}
+      <CVAccordion
+        title="Thành tích và giải thưởng"
+        description="Các giải thưởng và thành tích nổi bật"
+        icon={<Trophy size={18} />}
+        count={cv.achievements.length}
+        isOpen={openSection === "achievements"}
+        onToggle={() => toggleSection("achievements")}
+        onAdd={() => {
+          addItem<CVAchievement>("achievements", {
+            id: createId(),
+            title: "",
+            issuer: "",
+            date: "",
+            description: "",
+          });
+          openSectionById("achievements");
+        }}
+      >
+        <div className="flex flex-col gap-4">
+          {cv.achievements.length === 0 ? (
+            <EmptySection>Chưa có thành tích.</EmptySection>
+          ) : (
+            cv.achievements.map((item, index) => (
+              <ItemCard
+                key={item.id}
+                title={`Thành tích ${index + 1}`}
+                onRemove={() => removeItem("achievements", item.id)}
+              >
+                <div className={formGridClass}>
+                  <Field
+                    label="Tên thành tích"
+                    value={item.title}
+                    onChange={(value) =>
+                      updateItem<CVAchievement>("achievements", item.id, {
+                        title: value,
+                      })
+                    }
+                  />
+                  <Field
+                    label="Đơn vị trao tặng"
+                    value={item.issuer}
+                    onChange={(value) =>
+                      updateItem<CVAchievement>("achievements", item.id, {
+                        issuer: value,
+                      })
+                    }
+                  />
+                  <Field
+                    label="Thời gian"
+                    type="month"
+                    value={item.date}
+                    onChange={(value) =>
+                      updateItem<CVAchievement>("achievements", item.id, {
+                        date: value,
+                      })
+                    }
+                  />
+                </div>
+                <MarkdownEditor
+                  value={item.description}
+                  rows={4}
+                  placeholder="Mô tả thành tích..."
+                  onChange={(value) =>
+                    updateItem<CVAchievement>("achievements", item.id, {
+                      description: value,
+                    })
+                  }
+                />
+              </ItemCard>
+            ))
+          )}
+        </div>
+      </CVAccordion>
+
+      {/* TÌNH NGUYỆN */}
+      <CVAccordion
+        title="Hoạt động tình nguyện"
+        description="Kinh nghiệm hoạt động cộng đồng"
+        icon={<HeartHandshake size={18} />}
+        count={cv.volunteerExperiences.length}
+        isOpen={openSection === "volunteerExperiences"}
+        onToggle={() => toggleSection("volunteerExperiences")}
+        onAdd={() => {
+          addItem<CVVolunteer>("volunteerExperiences", {
+            id: createId(),
+            organization: "",
+            position: "",
+            startDate: "",
+            endDate: "",
+            description: "",
+          });
+          openSectionById("volunteerExperiences");
+        }}
+      >
+        <div className="flex flex-col gap-4">
+          {cv.volunteerExperiences.length === 0 ? (
+            <EmptySection>Chưa có hoạt động tình nguyện.</EmptySection>
+          ) : (
+            cv.volunteerExperiences.map((item, index) => (
+              <ItemCard
+                key={item.id}
+                title={`Hoạt động ${index + 1}`}
+                onRemove={() => removeItem("volunteerExperiences", item.id)}
+              >
+                <div className={formGridClass}>
+                  <Field
+                    label="Tổ chức"
+                    value={item.organization}
+                    onChange={(value) =>
+                      updateItem<CVVolunteer>("volunteerExperiences", item.id, {
+                        organization: value,
+                      })
+                    }
+                  />
+                  <Field
+                    label="Vai trò"
+                    value={item.position}
+                    onChange={(value) =>
+                      updateItem<CVVolunteer>("volunteerExperiences", item.id, {
+                        position: value,
+                      })
+                    }
+                  />
+                  <Field
+                    label="Ngày bắt đầu"
+                    type="month"
+                    value={item.startDate}
+                    onChange={(value) =>
+                      updateItem<CVVolunteer>("volunteerExperiences", item.id, {
+                        startDate: value,
+                      })
+                    }
+                  />
+                  <Field
+                    label="Ngày kết thúc"
+                    type="month"
+                    value={item.endDate}
+                    onChange={(value) =>
+                      updateItem<CVVolunteer>("volunteerExperiences", item.id, {
+                        endDate: value,
+                      })
+                    }
+                  />
+                </div>
+                <MarkdownEditor
+                  value={item.description}
+                  rows={4}
+                  placeholder="Mô tả hoạt động và đóng góp..."
+                  onChange={(value) =>
+                    updateItem<CVVolunteer>("volunteerExperiences", item.id, {
+                      description: value,
+                    })
+                  }
+                />
+              </ItemCard>
+            ))
+          )}
+        </div>
+      </CVAccordion>
+
+      {/* CÔNG BỐ */}
+      <CVAccordion
+        title="Ấn phẩm và công bố"
+        description="Bài viết, nghiên cứu và công trình đã công bố"
+        icon={<BookOpen size={18} />}
+        count={cv.publications.length}
+        isOpen={openSection === "publications"}
+        onToggle={() => toggleSection("publications")}
+        onAdd={() => {
+          addItem<CVPublication>("publications", {
+            id: createId(),
+            title: "",
+            publisher: "",
+            publishDate: "",
+            url: "",
+            description: "",
+          });
+          openSectionById("publications");
+        }}
+      >
+        <div className="flex flex-col gap-4">
+          {cv.publications.length === 0 ? (
+            <EmptySection>Chưa có ấn phẩm hoặc công bố.</EmptySection>
+          ) : (
+            cv.publications.map((item, index) => (
+              <ItemCard
+                key={item.id}
+                title={`Ấn phẩm ${index + 1}`}
+                onRemove={() => removeItem("publications", item.id)}
+              >
+                <div className={formGridClass}>
+                  <Field
+                    label="Tiêu đề"
+                    value={item.title}
+                    onChange={(value) =>
+                      updateItem<CVPublication>("publications", item.id, {
+                        title: value,
+                      })
+                    }
+                  />
+                  <Field
+                    label="Nhà xuất bản"
+                    value={item.publisher}
+                    onChange={(value) =>
+                      updateItem<CVPublication>("publications", item.id, {
+                        publisher: value,
+                      })
+                    }
+                  />
+                  <Field
+                    label="Ngày xuất bản"
+                    type="month"
+                    value={item.publishDate}
+                    onChange={(value) =>
+                      updateItem<CVPublication>("publications", item.id, {
+                        publishDate: value,
+                      })
+                    }
+                  />
+                  <Field
+                    label="Đường dẫn"
+                    value={item.url}
+                    onChange={(value) =>
+                      updateItem<CVPublication>("publications", item.id, {
+                        url: value,
+                      })
+                    }
+                  />
+                </div>
+                <MarkdownEditor
+                  value={item.description}
+                  rows={4}
+                  placeholder="Mô tả nội dung công bố..."
+                  onChange={(value) =>
+                    updateItem<CVPublication>("publications", item.id, {
+                      description: value,
+                    })
+                  }
+                />
+              </ItemCard>
+            ))
+          )}
+        </div>
+      </CVAccordion>
+
+      {/* NGƯỜI THAM CHIẾU */}
+      <CVAccordion
+        title="Người tham chiếu"
+        description="Thông tin người có thể xác nhận năng lực của bạn"
+        icon={<Users size={18} />}
+        count={cv.references.length}
+        isOpen={openSection === "references"}
+        onToggle={() => toggleSection("references")}
+        onAdd={() => {
+          addItem<CVReference>("references", {
+            id: createId(),
+            name: "",
+            position: "",
+            company: "",
+            email: "",
+            phone: "",
+          });
+          openSectionById("references");
+        }}
+      >
+        <div className="flex flex-col gap-4">
+          {cv.references.length === 0 ? (
+            <EmptySection>Chưa có người tham chiếu.</EmptySection>
+          ) : (
+            cv.references.map((item, index) => (
+              <ItemCard
+                key={item.id}
+                title={`Người tham chiếu ${index + 1}`}
+                onRemove={() => removeItem("references", item.id)}
+              >
+                <div className={formGridClass}>
+                  <Field
+                    label="Họ và tên"
+                    value={item.name}
+                    onChange={(value) =>
+                      updateItem<CVReference>("references", item.id, {
+                        name: value,
+                      })
+                    }
+                  />
+                  <Field
+                    label="Chức vụ"
+                    value={item.position}
+                    onChange={(value) =>
+                      updateItem<CVReference>("references", item.id, {
+                        position: value,
+                      })
+                    }
+                  />
+                  <Field
+                    label="Công ty"
+                    value={item.company}
+                    onChange={(value) =>
+                      updateItem<CVReference>("references", item.id, {
+                        company: value,
+                      })
+                    }
+                  />
+                  <Field
+                    label="Email"
+                    type="email"
+                    value={item.email}
+                    onChange={(value) =>
+                      updateItem<CVReference>("references", item.id, {
+                        email: value,
+                      })
+                    }
+                  />
+                  <Field
+                    label="Số điện thoại"
+                    value={item.phone}
+                    onChange={(value) =>
+                      updateItem<CVReference>("references", item.id, {
+                        phone: value,
+                      })
+                    }
+                  />
+                </div>
+              </ItemCard>
+            ))
+          )}
+        </div>
+      </CVAccordion>
+
+      {/* SỞ THÍCH */}
+      <CVAccordion
+        title="Sở thích"
+        description="Sở thích và mối quan tâm cá nhân"
+        icon={<Heart size={18} />}
+        count={cv.interests.length}
+        isOpen={openSection === "interests"}
+        onToggle={() => toggleSection("interests")}
+        onAdd={() => {
+          addItem<CVInterest>("interests", {
+            id: createId(),
+            name: "",
+          });
+          openSectionById("interests");
+        }}
+      >
+        <div className="flex flex-col gap-4">
+          {cv.interests.length === 0 ? (
+            <EmptySection>Chưa có sở thích.</EmptySection>
+          ) : (
+            cv.interests.map((item, index) => (
+              <ItemCard
+                key={item.id}
+                title={`Sở thích ${index + 1}`}
+                onRemove={() => removeItem("interests", item.id)}
+              >
+                <Field
+                  label="Tên sở thích"
+                  value={item.name}
+                  placeholder="Đọc sách, thể thao..."
+                  onChange={(value) =>
+                    updateItem<CVInterest>("interests", item.id, {
+                      name: value,
+                    })
+                  }
+                />
               </ItemCard>
             ))
           )}

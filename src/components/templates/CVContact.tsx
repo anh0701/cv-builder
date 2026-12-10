@@ -1,4 +1,12 @@
-import { Mail, Phone, MapPin, Globe, Link } from "lucide-react";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Globe,
+  Link,
+  CalendarDays,
+  Globe2,
+} from "lucide-react";
 
 import type { CVPersonalInfo } from "../../types/cv";
 
@@ -9,6 +17,16 @@ interface CVContactProps {
 
 function normalizeUrl(value: string) {
   return /^https?:\/\//i.test(value) ? value : `https://${value}`;
+}
+
+function formatDate(value: string) {
+  if (!value) return "";
+
+  const date = new Date(`${value}T00:00:00`);
+
+  if (Number.isNaN(date.getTime())) return value;
+
+  return new Intl.DateTimeFormat("vi-VN").format(date);
 }
 
 export default function CVContact({
@@ -58,6 +76,20 @@ export default function CVContact({
           <Link size={13} />
           <span>{info.linkedIn}</span>
         </a>
+      )}
+
+      {info.dateOfBirth && (
+        <span>
+          <CalendarDays size={13} />
+          <span>{formatDate(info.dateOfBirth)}</span>
+        </span>
+      )}
+
+      {info.nationality && (
+        <span>
+          <Globe2 size={13} />
+          <span>{info.nationality}</span>
+        </span>
       )}
     </div>
   );
