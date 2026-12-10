@@ -23,6 +23,7 @@ import type {
 } from "../types/cv";
 
 import type { ReactNode } from "react";
+import MarkdownEditor from "./editor/MarkdownEditor";
 
 type ListKey =
   | "experiences"
@@ -282,16 +283,28 @@ export default function CVSections() {
                   Tôi hiện đang làm việc tại đây
                 </label>
 
-                <TextArea
-                  label="Mô tả công việc và thành tích"
-                  value={item.description}
-                  placeholder="Mô tả trách nhiệm, công việc đã thực hiện và thành tích đạt được..."
-                  onChange={(value) =>
-                    updateItem<CVExperience>("experiences", item.id, {
-                      description: value,
-                    })
-                  }
-                />
+                <div className="flex flex-col gap-2">
+                  <span className="text-xs font-semibold text-slate-600">
+                    Mô tả công việc và thành tích
+                  </span>
+
+                  <MarkdownEditor
+                    value={item.description}
+                    rows={6}
+                    placeholder={`**Trách nhiệm:**
+- Phát triển giao diện bằng React.
+- Tích hợp RESTful API.
+
+**Thành tích:**
+- Tối ưu hiệu suất ứng dụng.
+- Cải thiện trải nghiệm người dùng.`}
+                    onChange={(value) =>
+                      updateItem<CVExperience>("experiences", item.id, {
+                        description: value,
+                      })
+                    }
+                  />
+                </div>
               </ItemCard>
             ))
           )}
@@ -400,16 +413,27 @@ export default function CVSections() {
                   />
                 </div>
 
-                <TextArea
-                  label="Mô tả"
-                  value={item.description}
-                  placeholder="Thành tích học tập, hoạt động hoặc nội dung liên quan..."
-                  onChange={(value) =>
-                    updateItem<CVEducation>("educations", item.id, {
-                      description: value,
-                    })
-                  }
-                />
+                <div className="flex flex-col gap-2">
+                  <span className="text-xs font-semibold text-slate-600">
+                    Mô tả
+                  </span>
+
+                  <MarkdownEditor
+                    value={item.description}
+                    rows={5}
+                    placeholder={`**Thành tích học tập:**
+- GPA: 3.5/4.0.
+- Đạt học bổng khuyến khích học tập.
+
+**Hoạt động:**
+- Thành viên câu lạc bộ công nghệ.`}
+                    onChange={(value) =>
+                      updateItem<CVEducation>("educations", item.id, {
+                        description: value,
+                      })
+                    }
+                  />
+                </div>
               </ItemCard>
             ))
           )}
@@ -562,16 +586,29 @@ export default function CVSections() {
                   />
                 </div>
 
-                <TextArea
-                  label="Mô tả dự án"
-                  value={item.description}
-                  placeholder="Mục tiêu, công nghệ sử dụng, vai trò và kết quả..."
-                  onChange={(value) =>
-                    updateItem<CVProject>("projects", item.id, {
-                      description: value,
-                    })
-                  }
-                />
+                <div className="flex flex-col gap-2">
+                  <span className="text-xs font-semibold text-slate-600">
+                    Mô tả dự án
+                  </span>
+
+                  <MarkdownEditor
+                    value={item.description}
+                    rows={6}
+                    placeholder={`**Mục tiêu:** Xây dựng ứng dụng quản lý công việc.
+
+**Công nghệ:**
+- React
+- TypeScript
+- Tailwind CSS
+
+**Kết quả:** Hoàn thiện các chức năng quản lý công việc.`}
+                    onChange={(value) =>
+                      updateItem<CVProject>("projects", item.id, {
+                        description: value,
+                      })
+                    }
+                  />
+                </div>
               </ItemCard>
             ))
           )}

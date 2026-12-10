@@ -1,4 +1,5 @@
 import type { CVData } from "../../types/cv";
+import MarkdownRenderer from "../editor/MarkdownRenderer";
 
 interface CVContentProps {
   cv: CVData;
@@ -56,7 +57,11 @@ export default function CVContent({ cv, layout = "classic" }: CVContentProps) {
       {cv.personalInfo.summary && (
         <section className={sectionClass}>
           <h2 className={headingClass}>GIỚI THIỆU</h2>
-          <p className={paragraphClass}>{cv.personalInfo.summary}</p>
+
+          <MarkdownRenderer
+            content={cv.personalInfo.summary}
+            className={paragraphClass}
+          />
         </section>
       )}
 
@@ -80,7 +85,10 @@ export default function CVContent({ cv, layout = "classic" }: CVContentProps) {
                 </p>
 
                 {item.description && (
-                  <p className={paragraphClass}>{item.description}</p>
+                  <MarkdownRenderer
+                    content={item.description}
+                    className={paragraphClass}
+                  />
                 )}
               </div>
             ))}
@@ -109,7 +117,10 @@ export default function CVContent({ cv, layout = "classic" }: CVContentProps) {
                 </p>
 
                 {item.description && (
-                  <p className={paragraphClass}>{item.description}</p>
+                  <MarkdownRenderer
+                    content={item.description}
+                    className={paragraphClass}
+                  />
                 )}
               </div>
             ))}
@@ -184,7 +195,10 @@ export default function CVContent({ cv, layout = "classic" }: CVContentProps) {
                 )}
 
                 {item.description && (
-                  <p className={paragraphClass}>{item.description}</p>
+                  <MarkdownRenderer
+                    content={item.description}
+                    className={paragraphClass}
+                  />
                 )}
               </div>
             ))}

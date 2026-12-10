@@ -4,6 +4,7 @@ import type { CVPersonalInfo } from "../types/cv";
 import AvatarUpload from "./AvatarUpload";
 import CVAccordion from "./CVAccordion";
 import { useCVEditor } from "./CVEditorLayout";
+import MarkdownEditor from "./editor/MarkdownEditor";
 
 interface FieldProps {
   label: string;
@@ -123,19 +124,22 @@ export default function CVEditor() {
           />
         </div>
 
-        <label className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2">
           <span className="text-xs font-semibold text-slate-600">
             Giới thiệu bản thân
           </span>
 
-          <textarea
-            rows={5}
+          <MarkdownEditor
             value={info.summary}
-            placeholder="Viết một đoạn giới thiệu ngắn về bản thân, kinh nghiệm và mục tiêu nghề nghiệp..."
-            onChange={(event) => updateField("summary", event.target.value)}
-            className="w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-[13px] leading-relaxed text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-3 focus:ring-blue-500/10"
+            onChange={(value) => updateField("summary", value)}
+            rows={7}
+            placeholder={`Tôi là **Frontend Developer** có kinh nghiệm xây dựng ứng dụng web.
+
+- Thành thạo React và TypeScript.
+- Có kinh nghiệm làm việc với RESTful API.
+- Quan tâm đến hiệu suất và trải nghiệm người dùng.`}
           />
-        </label>
+        </div>
       </div>
     </CVAccordion>
   );
