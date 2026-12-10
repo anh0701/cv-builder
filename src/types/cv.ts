@@ -8,6 +8,10 @@ export interface CVPersonalInfo {
   linkedIn: string;
   avatar: string;
   summary: string;
+
+  // Optional information
+  dateOfBirth?: string;
+  nationality?: string;
 }
 
 export interface CVExperience {
@@ -19,6 +23,9 @@ export interface CVExperience {
   endDate: string;
   isCurrent: boolean;
   description: string;
+
+  employmentType?: string;
+  achievements?: string[];
 }
 
 export interface CVEducation {
@@ -30,12 +37,17 @@ export interface CVEducation {
   startDate: string;
   endDate: string;
   description: string;
+
+  grade?: string;
+  activities?: string;
 }
 
 export interface CVSkill {
   id: string;
   category: string;
   items: string;
+
+  level?: string;
 }
 
 export interface CVProject {
@@ -46,6 +58,9 @@ export interface CVProject {
   startDate: string;
   endDate: string;
   description: string;
+
+  technologies?: string[];
+  teamSize?: number;
 }
 
 export interface CVLanguage {
@@ -60,6 +75,70 @@ export interface CVCertification {
   issuer: string;
   issueDate: string;
   url: string;
+
+  expiryDate?: string;
+  credentialId?: string;
+}
+
+export interface CVAchievement {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string;
+  description: string;
+}
+
+export interface CVVolunteer {
+  id: string;
+  organization: string;
+  position: string;
+  startDate: string;
+  endDate: string;
+  description: string;
+}
+
+export interface CVPublication {
+  id: string;
+  title: string;
+  publisher: string;
+  publishDate: string;
+  url: string;
+  description: string;
+}
+
+export interface CVReference {
+  id: string;
+  name: string;
+  position: string;
+  company: string;
+  email: string;
+  phone: string;
+}
+
+export interface CVInterest {
+  id: string;
+  name: string;
+}
+
+export type CVSectionType =
+  | "experience"
+  | "education"
+  | "skills"
+  | "projects"
+  | "languages"
+  | "certifications"
+  | "achievements"
+  | "volunteerExperiences"
+  | "publications"
+  | "references"
+  | "interests";
+
+export interface CVSection {
+  id: string;
+  type: CVSectionType;
+  title: string;
+  visible: boolean;
+  order: number;
 }
 
 export interface CVSettings {
@@ -71,16 +150,27 @@ export interface CVSettings {
 
 export interface CVData {
   id: string;
-  schemaVersion: 1;
+  schemaVersion: 2;
   updatedAt: string;
 
   personalInfo: CVPersonalInfo;
+
   experiences: CVExperience[];
   educations: CVEducation[];
   skills: CVSkill[];
   projects: CVProject[];
   languages: CVLanguage[];
   certifications: CVCertification[];
+
+  // Additional sections
+  achievements: CVAchievement[];
+  volunteerExperiences: CVVolunteer[];
+  publications: CVPublication[];
+  references: CVReference[];
+  interests: CVInterest[];
+
+  // Section visibility and ordering
+  sections: CVSection[];
 
   settings: CVSettings;
 }

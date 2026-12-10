@@ -1,4 +1,4 @@
-import type { CVData } from "../types/cv";
+import type { CVData, CVSection } from "../types/cv";
 
 export function createId(): string {
   if (
@@ -11,10 +11,40 @@ export function createId(): string {
   return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
+export function createDefaultSections(): CVSection[] {
+  const defaultSections: {
+    type: CVSection["type"];
+    title: string;
+  }[] = [
+    { type: "experience", title: "Work Experience" },
+    { type: "education", title: "Education" },
+    { type: "skills", title: "Skills" },
+    { type: "projects", title: "Projects" },
+    { type: "languages", title: "Languages" },
+    { type: "certifications", title: "Certifications" },
+    { type: "achievements", title: "Achievements" },
+    {
+      type: "volunteerExperiences",
+      title: "Volunteer Experience",
+    },
+    { type: "publications", title: "Publications" },
+    { type: "references", title: "References" },
+    { type: "interests", title: "Interests" },
+  ];
+
+  return defaultSections.map((section, index) => ({
+    id: createId(),
+    type: section.type,
+    title: section.title,
+    visible: true,
+    order: index,
+  }));
+}
+
 export function createEmptyCV(): CVData {
   return {
     id: createId(),
-    schemaVersion: 1,
+    schemaVersion: 2,
     updatedAt: new Date().toISOString(),
 
     personalInfo: {
@@ -27,6 +57,9 @@ export function createEmptyCV(): CVData {
       linkedIn: "",
       avatar: "",
       summary: "",
+
+      dateOfBirth: "",
+      nationality: "",
     },
 
     experiences: [],
@@ -35,6 +68,14 @@ export function createEmptyCV(): CVData {
     projects: [],
     languages: [],
     certifications: [],
+
+    achievements: [],
+    volunteerExperiences: [],
+    publications: [],
+    references: [],
+    interests: [],
+
+    sections: createDefaultSections(),
 
     settings: {
       templateId: "classic",

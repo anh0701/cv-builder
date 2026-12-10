@@ -7,8 +7,9 @@ import {
   type ReactNode,
 } from "react";
 
-import type { CVData, CVSkill } from "../types/cv";
-import { createEmptyCV } from "../data/initialCV";
+import type { CVData, CVSection, CVSectionType, CVSkill } from "../types/cv";
+
+import { createDefaultSections, createEmptyCV } from "../data/initialCV";
 
 const STORAGE_KEY = "cv-builder-data";
 
@@ -34,39 +35,63 @@ interface CVContextValue {
 
 const CVContext = createContext<CVContextValue | null>(null);
 
-function isCVData(value: unknown): value is CVData {
-  if (!value || typeof value !== "object") {
-    return false;
-  }
+function isObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
 
-  const data = value as Partial<CVData>;
+const VALID_SECTION_TYPES: CVSectionType[] = [
+  "experience",
+  "education",
+  "skills",
+  "projects",
+  "languages",
+  "certifications",
+  "achievements",
+  "volunteerExperiences",
+  "publications",
+  "references",
+  "interests",
+];
 
+function isCVSectionType(value: unknown): value is CVSectionType {
   return (
-    data.schemaVersion === 1 &&
-    typeof data.id === "string" &&
-    typeof data.updatedAt === "string" &&
-    typeof data.personalInfo === "object" &&
-    data.personalInfo !== null &&
-    Array.isArray(data.experiences) &&
-    Array.isArray(data.educations) &&
-    Array.isArray(data.skills) &&
-    Array.isArray(data.projects) &&
-    Array.isArray(data.languages) &&
-    Array.isArray(data.certifications) &&
-    typeof data.settings === "object" &&
-    data.settings !== null
+    typeof value === "string" &&
+    VALID_SECTION_TYPES.includes(value as CVSectionType)
   );
 }
 
 /**
- * Chuyển đổi dữ liệu Skills từ phiên bản cũ sang cấu trúc mới.
- *
- * Cũ: { id, name, level }
- * Mới: { id, category, items }
+ * Kiểm tra dữ liệu CV cơ bản.
+ * Chấp nhận cả schemaVersion 1 và 2.
  */
-function migrateSkills(skills: unknown[]): CVSkill[] {
+function isCVData(value: unknown): value is Record<string, unknown> {
+  if (!isObject(value)) {
+    return false;
+  }
+
+  return (
+    (value.schemaVersion === 1 || value.schemaVersion === 2) &&
+    typeof value.id === "string" &&
+    typeof value.updatedAt === "string" &&
+    isObject(value.personalInfo) &&
+    isObject(value.settings)
+  );
+}
+
+/**
+ * Cấu trúc cũ:
+ * { id, name, level }
+ *
+ * Cấu trúc mới:
+ * { id, category, items, level? }
+ */
+function migrateSkills(skills: unknown): CVSkill[] {
+  if (!Array.isArray(skills)) {
+    return [];
+  }
+
   return skills.map((skill, index) => {
-    if (!skill || typeof skill !== "object") {
+    if (!isObject(skill)) {
       return {
         id: `skill-${index}`,
         category: "",
@@ -74,28 +99,164 @@ function migrateSkills(skills: unknown[]): CVSkill[] {
       };
     }
 
-    const item = skill as Record<string, unknown>;
-
     return {
-      id: typeof item.id === "string" ? item.id : `skill-${index}`,
-      category: typeof item.category === "string" ? item.category : "",
+      id: typeof skill.id === "string" ? skill.id : `skill-${index}`,
+
+      category: typeof skill.category === "string" ? skill.category : "",
+
       items:
-        typeof item.items === "string"
-          ? item.items
-          : typeof item.name === "string"
-            ? item.name
+        typeof skill.items === "string"
+          ? skill.items
+          : typeof skill.name === "string"
+            ? skill.name
             : "",
+
+      ...(typeof skill.level === "string" ? { level: skill.level } : {}),
     };
   });
 }
 
 /**
- * Chuẩn hóa dữ liệu CV sau khi đọc từ localStorage.
+ * Chuẩn hóa danh sách section.
+ *
+ * - Giữ nguyên section đã tồn tại.
+ * - Giữ trạng thái visible và order.
+ * - Bổ sung section mới nếu chưa có.
+ * - Tạo mặc định nếu chưa có sections.
  */
-function normalizeCVData(data: CVData): CVData {
+function normalizeSections(value: unknown): CVSection[] {
+  const defaults = createDefaultSections();
+
+  if (!Array.isArray(value) || value.length === 0) {
+    return defaults;
+  }
+
+  const sections: CVSection[] = [];
+  const usedTypes = new Set<CVSectionType>();
+
+  value.forEach((item) => {
+    if (
+      !isObject(item) ||
+      !isCVSectionType(item.type) ||
+      usedTypes.has(item.type)
+    ) {
+      return;
+    }
+
+    const defaultSection = defaults.find(
+      (section) => section.type === item.type,
+    );
+
+    usedTypes.add(item.type);
+
+    sections.push({
+      id:
+        typeof item.id === "string"
+          ? item.id
+          : (defaultSection?.id ?? `${item.type}-${sections.length}`),
+
+      type: item.type,
+
+      title:
+        typeof item.title === "string"
+          ? item.title
+          : (defaultSection?.title ?? item.type),
+
+      visible: typeof item.visible === "boolean" ? item.visible : true,
+
+      order:
+        typeof item.order === "number" && Number.isFinite(item.order)
+          ? item.order
+          : sections.length,
+    });
+  });
+
+  // Bổ sung những section chưa tồn tại.
+  defaults.forEach((section) => {
+    if (!usedTypes.has(section.type)) {
+      sections.push({
+        ...section,
+        order: sections.length,
+      });
+    }
+  });
+
+  return sections;
+}
+
+/**
+ * Chuyển đổi CV từ version 1 hoặc chuẩn hóa version 2.
+ */
+function normalizeCVData(data: Record<string, unknown>): CVData {
+  const emptyCV = createEmptyCV();
+
+  const personalInfo = isObject(data.personalInfo) ? data.personalInfo : {};
+
+  const settings = isObject(data.settings) ? data.settings : {};
+
   return {
-    ...data,
-    skills: migrateSkills(data.skills as unknown[]),
+    id: typeof data.id === "string" ? data.id : emptyCV.id,
+
+    schemaVersion: 2,
+
+    updatedAt:
+      typeof data.updatedAt === "string"
+        ? data.updatedAt
+        : new Date().toISOString(),
+
+    personalInfo: {
+      ...emptyCV.personalInfo,
+      ...personalInfo,
+    },
+
+    experiences: Array.isArray(data.experiences)
+      ? (data.experiences as CVData["experiences"])
+      : [],
+
+    educations: Array.isArray(data.educations)
+      ? (data.educations as CVData["educations"])
+      : [],
+
+    skills: migrateSkills(data.skills),
+
+    projects: Array.isArray(data.projects)
+      ? (data.projects as CVData["projects"])
+      : [],
+
+    languages: Array.isArray(data.languages)
+      ? (data.languages as CVData["languages"])
+      : [],
+
+    certifications: Array.isArray(data.certifications)
+      ? (data.certifications as CVData["certifications"])
+      : [],
+
+    achievements: Array.isArray(data.achievements)
+      ? (data.achievements as CVData["achievements"])
+      : [],
+
+    volunteerExperiences: Array.isArray(data.volunteerExperiences)
+      ? (data.volunteerExperiences as CVData["volunteerExperiences"])
+      : [],
+
+    publications: Array.isArray(data.publications)
+      ? (data.publications as CVData["publications"])
+      : [],
+
+    references: Array.isArray(data.references)
+      ? (data.references as CVData["references"])
+      : [],
+
+    interests: Array.isArray(data.interests)
+      ? (data.interests as CVData["interests"])
+      : [],
+
+    sections: normalizeSections(data.sections),
+
+    settings: {
+      ...emptyCV.settings,
+      ...settings,
+    },
   };
 }
 
@@ -132,10 +293,10 @@ function cvReducer(state: CVData, action: CVAction): CVData {
       };
 
     case "REPLACE":
-      return {
+      return normalizeCVData({
         ...action.cv,
         updatedAt: new Date().toISOString(),
-      };
+      });
 
     case "RESET":
       return createEmptyCV();
@@ -144,6 +305,10 @@ function cvReducer(state: CVData, action: CVAction): CVData {
       return state;
   }
 }
+
+// ============================================
+// Provider
+// ============================================
 
 interface CVProviderProps {
   children: ReactNode;
@@ -167,7 +332,7 @@ export function CVProvider({ children }: CVProviderProps) {
   const replaceCV = useCallback((newCV: CVData) => {
     dispatch({
       type: "REPLACE",
-      cv: normalizeCVData(newCV),
+      cv: newCV,
     });
   }, []);
 
