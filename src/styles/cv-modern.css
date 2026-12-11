@@ -20,3 +20,8 @@
   border: 3px solid #fff;
   border-radius: 10px;
 }
+
+.cv-modern .cv-contact .cv-contact-dob,
+.cv-modern .cv-contact .cv-contact-nationality {
+  flex-basis: 100%;
+}
