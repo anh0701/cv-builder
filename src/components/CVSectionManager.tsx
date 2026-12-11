@@ -3,20 +3,36 @@ import type { DragEvent } from "react";
 import { Eye, EyeOff, GripVertical, LayoutList, ArrowDown } from "lucide-react";
 
 import { useCV } from "../context/CVContext";
+import { useLanguage } from "../context/LanguageContext";
 import type { CVSection, CVSectionType } from "../types/cv";
 
-const SECTION_LABELS: Record<CVSectionType, string> = {
-  experience: "Kinh nghiệm làm việc",
-  education: "Học vấn",
-  skills: "Kỹ năng",
-  projects: "Dự án",
-  languages: "Ngôn ngữ",
-  certifications: "Chứng chỉ",
-  achievements: "Thành tích và giải thưởng",
-  volunteerExperiences: "Hoạt động tình nguyện",
-  publications: "Ấn phẩm và công bố",
-  references: "Người tham chiếu",
-  interests: "Sở thích",
+const SECTION_LABELS = {
+  vi: {
+    experience: "Kinh nghiệm làm việc",
+    education: "Học vấn",
+    skills: "Kỹ năng",
+    projects: "Dự án",
+    languages: "Ngôn ngữ",
+    certifications: "Chứng chỉ",
+    achievements: "Thành tích và giải thưởng",
+    volunteerExperiences: "Hoạt động tình nguyện",
+    publications: "Ấn phẩm và công bố",
+    references: "Người tham chiếu",
+    interests: "Sở thích",
+  },
+  en: {
+    experience: "Work Experience",
+    education: "Education",
+    skills: "Skills",
+    projects: "Projects",
+    languages: "Languages",
+    certifications: "Certifications",
+    achievements: "Achievements and Awards",
+    volunteerExperiences: "Volunteer Experience",
+    publications: "Publications",
+    references: "References",
+    interests: "Interests",
+  },
 };
 
 type DropGroup = "visible" | "hidden";
@@ -24,6 +40,49 @@ type DropPosition = "before" | "after";
 
 export default function CVSectionManager() {
   const { cv, updateCV } = useCV();
+  const { language } = useLanguage();
+
+  const labels = {
+    vi: {
+      title: "Bố cục CV",
+      description:
+        "Quản lý các mục xuất hiện trên CV. Kéo các mục giữa hai khu vực để bật hoặc ẩn, hoặc kéo lên xuống để thay đổi thứ tự.",
+      visible: "Đang hiển thị",
+      hidden: "Chưa hiển thị",
+      items: "mục",
+      dropVisible: "Kéo mục vào đây để hiển thị.",
+      dropHidden: "Kéo mục vào đây để ẩn.",
+      dragTitle: "Giữ và kéo để sắp xếp",
+      dragAriaLabel: "Kéo",
+      instructionsTitle: "Hướng dẫn kéo thả",
+      instruction1: "Giữ biểu tượng kéo để di chuyển mục.",
+      instruction2: "Kéo mục giữa hai khu vực để bật hoặc ẩn trên CV.",
+      instruction3:
+        "Thả vào nửa trên hoặc nửa dưới một mục để chèn trước hoặc sau mục đó.",
+      instruction4: "Thứ tự của hai khu vực được lưu độc lập.",
+    },
+    en: {
+      title: "CV Layout",
+      description:
+        "Manage the sections displayed on your CV. Drag sections between the two areas to show or hide them, or drag up and down to change their order.",
+      visible: "Visible",
+      hidden: "Hidden",
+      items: "items",
+      dropVisible: "Drop a section here to show it.",
+      dropHidden: "Drop a section here to hide it.",
+      dragTitle: "Drag to reorder",
+      dragAriaLabel: "Drag",
+      instructionsTitle: "Drag and Drop Instructions",
+      instruction1: "Hold the drag handle to move a section.",
+      instruction2:
+        "Move sections between the two areas to show or hide them on your CV.",
+      instruction3:
+        "Drop on the upper or lower half of a section to insert before or after it.",
+      instruction4: "The order of the two areas is saved independently.",
+    },
+  }[language];
+
+  const sectionLabels = SECTION_LABELS[language];
 
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [overId, setOverId] = useState<string | null>(null);
@@ -192,6 +251,14 @@ export default function CVSectionManager() {
     const showBefore = isOver && overPosition === "before";
     const showAfter = isOver && overPosition === "after";
 
+    // Nếu tiêu đề đang là tên mặc định tiếng Việt,
+    // hiển thị tên tương ứng theo ngôn ngữ hiện tại.
+    const defaultVietnameseTitle = SECTION_LABELS.vi[section.type];
+    const displayTitle =
+      section.title === defaultVietnameseTitle
+        ? sectionLabels[section.type]
+        : section.title;
+
     return (
       <div
         key={section.id}
@@ -224,8 +291,8 @@ export default function CVSectionManager() {
             draggable
             onDragStart={(event) => startDrag(event, section)}
             onDragEnd={endDrag}
-            title="Giữ và kéo để sắp xếp"
-            aria-label={`Kéo ${section.title}`}
+            title={labels.dragTitle}
+            aria-label={`${labels.dragAriaLabel} ${displayTitle}`}
             className="
               flex size-9 shrink-0 cursor-grab items-center
               justify-center rounded-lg text-slate-400
@@ -240,9 +307,9 @@ export default function CVSectionManager() {
           <div className="min-w-0 flex-1">
             <input
               type="text"
-              value={section.title}
+              value={displayTitle}
               onChange={(event) => updateTitle(section.id, event.target.value)}
-              placeholder={SECTION_LABELS[section.type]}
+              placeholder={sectionLabels[section.type]}
               className="
                 block w-full min-w-0 border-0 bg-transparent
                 px-1 py-1 text-sm font-semibold text-slate-700
@@ -252,7 +319,7 @@ export default function CVSectionManager() {
             />
 
             <p className="break-words px-1 text-xs leading-relaxed text-slate-400">
-              {SECTION_LABELS[section.type]}
+              {sectionLabels[section.type]}
             </p>
           </div>
 
@@ -290,12 +357,12 @@ export default function CVSectionManager() {
             )}
 
             <h4 className="text-sm font-bold text-slate-700">
-              {isVisibleGroup ? "Đang hiển thị" : "Chưa hiển thị"}
+              {isVisibleGroup ? labels.visible : labels.hidden}
             </h4>
           </div>
 
           <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-500">
-            {sections.length} mục
+            {sections.length} {labels.items}
           </span>
         </div>
 
@@ -321,8 +388,7 @@ export default function CVSectionManager() {
               <ArrowDown size={20} className="text-slate-300" />
 
               <p className="text-xs leading-relaxed text-slate-400">
-                Kéo mục vào đây để
-                {isVisibleGroup ? " hiển thị" : " ẩn"}.
+                {isVisibleGroup ? labels.dropVisible : labels.dropHidden}
               </p>
             </div>
           )}
@@ -340,11 +406,10 @@ export default function CVSectionManager() {
         </div>
 
         <div className="min-w-0 flex-1">
-          <h3 className="text-sm font-bold text-slate-800">Bố cục CV</h3>
+          <h3 className="text-sm font-bold text-slate-800">{labels.title}</h3>
 
           <p className="mt-1 text-xs leading-relaxed text-slate-500">
-            Quản lý các mục xuất hiện trên CV. Kéo các mục giữa hai khu vực để
-            bật hoặc ẩn, hoặc kéo lên xuống để thay đổi thứ tự.
+            {labels.description}
           </p>
         </div>
       </div>
@@ -357,19 +422,18 @@ export default function CVSectionManager() {
 
       {/* Instructions */}
       <div className="rounded-xl border border-blue-100 bg-blue-50/70 px-3 py-3 sm:px-4">
-        <p className="text-xs font-semibold text-blue-800">Hướng dẫn kéo thả</p>
+        <p className="text-xs font-semibold text-blue-800">
+          {labels.instructionsTitle}
+        </p>
 
         <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-blue-700">
           <li>
             <GripVertical size={13} className="mr-1 inline" />
-            Giữ biểu tượng kéo để di chuyển mục.
+            {labels.instruction1}
           </li>
-          <li>Kéo mục giữa hai khu vực để bật hoặc ẩn trên CV.</li>
-          <li>
-            Thả vào nửa trên hoặc nửa dưới một mục để chèn trước hoặc sau mục
-            đó.
-          </li>
-          <li>Thứ tự của hai khu vực được lưu độc lập.</li>
+          <li>{labels.instruction2}</li>
+          <li>{labels.instruction3}</li>
+          <li>{labels.instruction4}</li>
         </ul>
       </div>
     </div>

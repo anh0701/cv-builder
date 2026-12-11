@@ -1,6 +1,7 @@
 import { Code2 } from "lucide-react";
 
 import { useCV } from "../../context/CVContext";
+import { useLanguage } from "../../context/LanguageContext";
 import { createId } from "../../data/initialCV";
 import type { CVSkill } from "../../types/cv";
 
@@ -22,14 +23,40 @@ interface Props {
 
 export default function SkillsSection({ title }: Props) {
   const { cv } = useCV();
+  const { language, t } = useLanguage();
   const { openSection, toggleSection, openSectionById } = useCVEditor();
 
   const { addItem, updateItem, removeItem } = useCVSectionActions();
 
+  const labels = {
+    vi: {
+      description: "Các kỹ năng chuyên môn và kỹ năng mềm",
+      empty: 'Chưa có kỹ năng. Nhấn "Thêm" để bổ sung.',
+      item: "Nhóm kỹ năng",
+      category: "Tên nhóm kỹ năng",
+      categoryPlaceholder: "Frontend, Backend, Công cụ...",
+      items: "Danh sách kỹ năng",
+      itemsPlaceholder: "React, TypeScript, JavaScript...",
+      level: "Trình độ (không bắt buộc)",
+      levelPlaceholder: "Thành thạo, Nâng cao...",
+    },
+    en: {
+      description: "Technical skills and soft skills",
+      empty: 'No skills added yet. Click "Add" to include one.',
+      item: "Skill Group",
+      category: "Skill Group Name",
+      categoryPlaceholder: "Frontend, Backend, Tools...",
+      items: "Skills List",
+      itemsPlaceholder: "React, TypeScript, JavaScript...",
+      level: "Proficiency Level (optional)",
+      levelPlaceholder: "Proficient, Advanced...",
+    },
+  }[language];
+
   return (
     <CVAccordion
-      title={title || "Kỹ năng"}
-      description="Các kỹ năng chuyên môn và kỹ năng mềm"
+      title={title || t("skills")}
+      description={labels.description}
       icon={<Code2 size={18} />}
       count={cv.skills.length}
       isOpen={openSection === "skills"}
@@ -47,19 +74,19 @@ export default function SkillsSection({ title }: Props) {
     >
       <div className="flex flex-col gap-4">
         {cv.skills.length === 0 ? (
-          <EmptySection>Chưa có kỹ năng. Nhấn "Thêm" để bổ sung.</EmptySection>
+          <EmptySection>{labels.empty}</EmptySection>
         ) : (
           cv.skills.map((item, index) => (
             <ItemCard
               key={item.id}
-              title={`Nhóm kỹ năng ${index + 1}`}
+              title={`${labels.item} ${index + 1}`}
               onRemove={() => removeItem("skills", item.id)}
             >
               <div className="flex flex-col gap-4">
                 <Field
-                  label="Tên nhóm kỹ năng"
+                  label={labels.category}
                   value={item.category}
-                  placeholder="Frontend, Backend, Công cụ..."
+                  placeholder={labels.categoryPlaceholder}
                   onChange={(value) =>
                     updateItem<CVSkill>("skills", item.id, {
                       category: value,
@@ -68,9 +95,9 @@ export default function SkillsSection({ title }: Props) {
                 />
 
                 <TextArea
-                  label="Danh sách kỹ năng"
+                  label={labels.items}
                   value={item.items}
-                  placeholder="React, TypeScript, JavaScript..."
+                  placeholder={labels.itemsPlaceholder}
                   onChange={(value) =>
                     updateItem<CVSkill>("skills", item.id, {
                       items: value,
@@ -79,9 +106,9 @@ export default function SkillsSection({ title }: Props) {
                 />
 
                 <Field
-                  label="Trình độ (không bắt buộc)"
+                  label={labels.level}
                   value={item.level ?? ""}
-                  placeholder="Thành thạo, Nâng cao..."
+                  placeholder={labels.levelPlaceholder}
                   onChange={(value) =>
                     updateItem<CVSkill>("skills", item.id, {
                       level: value,

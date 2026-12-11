@@ -1,6 +1,7 @@
 import { Award } from "lucide-react";
 
 import { useCV } from "../../context/CVContext";
+import { useLanguage } from "../../context/LanguageContext";
 import { createId } from "../../data/initialCV";
 import type { CVCertification } from "../../types/cv";
 
@@ -17,14 +18,42 @@ interface Props {
 
 export default function CertificationsSection({ title }: Props) {
   const { cv } = useCV();
+  const { t, language } = useLanguage();
   const { openSection, toggleSection, openSectionById } = useCVEditor();
 
   const { addItem, updateItem, removeItem } = useCVSectionActions();
 
+  const labels = {
+    vi: {
+      description: "Chứng chỉ nghề nghiệp và các khóa học",
+      empty: 'Chưa có chứng chỉ. Nhấn "Thêm" để bổ sung.',
+      item: "Chứng chỉ",
+      name: "Tên chứng chỉ",
+      issuer: "Đơn vị cấp",
+      issuerPlaceholder: "Coursera, Google...",
+      issueDate: "Ngày cấp",
+      expiryDate: "Ngày hết hạn",
+      credentialId: "Mã chứng chỉ",
+      url: "Đường dẫn chứng chỉ",
+    },
+    en: {
+      description: "Professional certifications and courses",
+      empty: 'No certifications yet. Click "Add" to include one.',
+      item: "Certification",
+      name: "Certification Name",
+      issuer: "Issuing Organization",
+      issuerPlaceholder: "Coursera, Google...",
+      issueDate: "Issue Date",
+      expiryDate: "Expiration Date",
+      credentialId: "Credential ID",
+      url: "Certificate URL",
+    },
+  }[language];
+
   return (
     <CVAccordion
-      title={title || "Chứng chỉ"}
-      description="Chứng chỉ nghề nghiệp và các khóa học"
+      title={title || t("certifications")}
+      description={labels.description}
       icon={<Award size={18} />}
       count={cv.certifications.length}
       isOpen={openSection === "certifications"}
@@ -45,21 +74,19 @@ export default function CertificationsSection({ title }: Props) {
     >
       <div className="flex flex-col gap-4">
         {cv.certifications.length === 0 ? (
-          <EmptySection>
-            Chưa có chứng chỉ. Nhấn "Thêm" để bổ sung.
-          </EmptySection>
+          <EmptySection>{labels.empty}</EmptySection>
         ) : (
           cv.certifications.map((item, index) => (
             <ItemCard
               key={item.id}
-              title={`Chứng chỉ ${index + 1}`}
+              title={`${labels.item} ${index + 1}`}
               onRemove={() => removeItem("certifications", item.id)}
             >
               <div className="grid grid-cols-1 gap-x-3 gap-y-4 sm:grid-cols-2">
                 <Field
-                  label="Tên chứng chỉ"
+                  label={labels.name}
                   value={item.name}
-                  placeholder="Tên chứng chỉ"
+                  placeholder={labels.name}
                   onChange={(value) =>
                     updateItem<CVCertification>("certifications", item.id, {
                       name: value,
@@ -68,9 +95,9 @@ export default function CertificationsSection({ title }: Props) {
                 />
 
                 <Field
-                  label="Đơn vị cấp"
+                  label={labels.issuer}
                   value={item.issuer}
-                  placeholder="Coursera, Google..."
+                  placeholder={labels.issuerPlaceholder}
                   onChange={(value) =>
                     updateItem<CVCertification>("certifications", item.id, {
                       issuer: value,
@@ -79,7 +106,7 @@ export default function CertificationsSection({ title }: Props) {
                 />
 
                 <Field
-                  label="Ngày cấp"
+                  label={labels.issueDate}
                   type="month"
                   value={item.issueDate}
                   onChange={(value) =>
@@ -90,7 +117,7 @@ export default function CertificationsSection({ title }: Props) {
                 />
 
                 <Field
-                  label="Ngày hết hạn"
+                  label={labels.expiryDate}
                   type="month"
                   value={item.expiryDate ?? ""}
                   onChange={(value) =>
@@ -101,7 +128,7 @@ export default function CertificationsSection({ title }: Props) {
                 />
 
                 <Field
-                  label="Mã chứng chỉ"
+                  label={labels.credentialId}
                   value={item.credentialId ?? ""}
                   placeholder="Credential ID"
                   onChange={(value) =>
@@ -112,7 +139,7 @@ export default function CertificationsSection({ title }: Props) {
                 />
 
                 <Field
-                  label="Đường dẫn chứng chỉ"
+                  label={labels.url}
                   value={item.url}
                   placeholder="https://example.com/certificate"
                   onChange={(value) =>

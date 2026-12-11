@@ -1,6 +1,7 @@
 import { GraduationCap } from "lucide-react";
 
 import { useCV } from "../../context/CVContext";
+import { useLanguage } from "../../context/LanguageContext";
 import { createId } from "../../data/initialCV";
 import type { CVEducation } from "../../types/cv";
 
@@ -23,14 +24,58 @@ interface Props {
 
 export default function EducationSection({ title }: Props) {
   const { cv } = useCV();
+  const { t, language } = useLanguage();
   const { openSection, toggleSection, openSectionById } = useCVEditor();
 
   const { addItem, updateItem, removeItem } = useCVSectionActions();
 
+  const labels = {
+    vi: {
+      description: "Trường học, bằng cấp và chuyên ngành",
+      empty: 'Chưa có thông tin học vấn. Nhấn "Thêm" để bổ sung.',
+      item: "Học vấn",
+      school: "Trường học",
+      schoolPlaceholder: "Tên trường",
+      degree: "Bằng cấp",
+      degreePlaceholder: "Cử nhân",
+      fieldOfStudy: "Chuyên ngành",
+      fieldOfStudyPlaceholder: "Công nghệ thông tin",
+      location: "Địa điểm",
+      locationPlaceholder: "Hà Nội",
+      grade: "GPA / Xếp loại",
+      gradePlaceholder: "3.5/4.0 - Giỏi",
+      startDate: "Ngày bắt đầu",
+      endDate: "Ngày kết thúc",
+      descriptionPlaceholder: "Mô tả quá trình học tập...",
+      activities: "Hoạt động ngoại khóa",
+      activitiesPlaceholder: "Câu lạc bộ, hoạt động tình nguyện...",
+    },
+    en: {
+      description: "Schools, degrees and fields of study",
+      empty: 'No education information yet. Click "Add" to include one.',
+      item: "Education",
+      school: "School",
+      schoolPlaceholder: "School name",
+      degree: "Degree",
+      degreePlaceholder: "Bachelor's Degree",
+      fieldOfStudy: "Field of Study",
+      fieldOfStudyPlaceholder: "Computer Science",
+      location: "Location",
+      locationPlaceholder: "New York",
+      grade: "GPA / Grade",
+      gradePlaceholder: "3.5/4.0 - Excellent",
+      startDate: "Start Date",
+      endDate: "End Date",
+      descriptionPlaceholder: "Describe your educational experience...",
+      activities: "Extracurricular Activities",
+      activitiesPlaceholder: "Clubs, volunteer activities...",
+    },
+  }[language];
+
   return (
     <CVAccordion
-      title={title || "Học vấn"}
-      description="Trường học, bằng cấp và chuyên ngành"
+      title={title || t("education")}
+      description={labels.description}
       icon={<GraduationCap size={19} />}
       count={cv.educations.length}
       isOpen={openSection === "educations"}
@@ -54,21 +99,19 @@ export default function EducationSection({ title }: Props) {
     >
       <div className="flex flex-col gap-4">
         {cv.educations.length === 0 ? (
-          <EmptySection>
-            Chưa có thông tin học vấn. Nhấn "Thêm" để bổ sung.
-          </EmptySection>
+          <EmptySection>{labels.empty}</EmptySection>
         ) : (
           cv.educations.map((item, index) => (
             <ItemCard
               key={item.id}
-              title={`Học vấn ${index + 1}`}
+              title={`${labels.item} ${index + 1}`}
               onRemove={() => removeItem("educations", item.id)}
             >
               <div className="grid grid-cols-1 gap-x-3 gap-y-4 sm:grid-cols-2">
                 <Field
-                  label="Trường học"
+                  label={labels.school}
                   value={item.school}
-                  placeholder="Tên trường"
+                  placeholder={labels.schoolPlaceholder}
                   onChange={(value) =>
                     updateItem<CVEducation>("educations", item.id, {
                       school: value,
@@ -77,9 +120,9 @@ export default function EducationSection({ title }: Props) {
                 />
 
                 <Field
-                  label="Bằng cấp"
+                  label={labels.degree}
                   value={item.degree}
-                  placeholder="Cử nhân"
+                  placeholder={labels.degreePlaceholder}
                   onChange={(value) =>
                     updateItem<CVEducation>("educations", item.id, {
                       degree: value,
@@ -88,9 +131,9 @@ export default function EducationSection({ title }: Props) {
                 />
 
                 <Field
-                  label="Chuyên ngành"
+                  label={labels.fieldOfStudy}
                   value={item.fieldOfStudy}
-                  placeholder="Công nghệ thông tin"
+                  placeholder={labels.fieldOfStudyPlaceholder}
                   onChange={(value) =>
                     updateItem<CVEducation>("educations", item.id, {
                       fieldOfStudy: value,
@@ -99,9 +142,9 @@ export default function EducationSection({ title }: Props) {
                 />
 
                 <Field
-                  label="Địa điểm"
+                  label={labels.location}
                   value={item.location}
-                  placeholder="Hà Nội"
+                  placeholder={labels.locationPlaceholder}
                   onChange={(value) =>
                     updateItem<CVEducation>("educations", item.id, {
                       location: value,
@@ -110,9 +153,9 @@ export default function EducationSection({ title }: Props) {
                 />
 
                 <Field
-                  label="GPA / Xếp loại"
+                  label={labels.grade}
                   value={item.grade ?? ""}
-                  placeholder="3.5/4.0 - Giỏi"
+                  placeholder={labels.gradePlaceholder}
                   onChange={(value) =>
                     updateItem<CVEducation>("educations", item.id, {
                       grade: value,
@@ -121,7 +164,7 @@ export default function EducationSection({ title }: Props) {
                 />
 
                 <Field
-                  label="Ngày bắt đầu"
+                  label={labels.startDate}
                   type="month"
                   value={item.startDate}
                   onChange={(value) =>
@@ -132,7 +175,7 @@ export default function EducationSection({ title }: Props) {
                 />
 
                 <Field
-                  label="Ngày kết thúc"
+                  label={labels.endDate}
                   type="month"
                   value={item.endDate}
                   onChange={(value) =>
@@ -146,7 +189,7 @@ export default function EducationSection({ title }: Props) {
               <MarkdownEditor
                 value={item.description}
                 rows={5}
-                placeholder="Mô tả quá trình học tập..."
+                placeholder={labels.descriptionPlaceholder}
                 onChange={(value) =>
                   updateItem<CVEducation>("educations", item.id, {
                     description: value,
@@ -155,9 +198,9 @@ export default function EducationSection({ title }: Props) {
               />
 
               <TextArea
-                label="Hoạt động ngoại khóa"
+                label={labels.activities}
                 value={item.activities ?? ""}
-                placeholder="Câu lạc bộ, hoạt động tình nguyện..."
+                placeholder={labels.activitiesPlaceholder}
                 onChange={(value) =>
                   updateItem<CVEducation>("educations", item.id, {
                     activities: value,

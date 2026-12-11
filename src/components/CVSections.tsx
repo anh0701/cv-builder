@@ -1,4 +1,6 @@
 import { useCV } from "../context/CVContext";
+import { useLanguage } from "../context/LanguageContext";
+
 import type { CVSectionType } from "../types/cv";
 
 import ExperienceSection from "./sections/ExperienceSection";
@@ -17,70 +19,73 @@ interface SectionProps {
   title?: string;
 }
 
-const SECTION_COMPONENTS: {
+interface SectionConfig {
   type: CVSectionType;
   Component: React.ComponentType<SectionProps>;
-  fallbackTitle: string;
-}[] = [
+  translationKey: string;
+}
+
+const SECTION_COMPONENTS: SectionConfig[] = [
   {
     type: "experience",
     Component: ExperienceSection,
-    fallbackTitle: "Kinh nghiệm làm việc",
+    translationKey: "experience",
   },
   {
     type: "education",
     Component: EducationSection,
-    fallbackTitle: "Học vấn",
+    translationKey: "education",
   },
   {
     type: "skills",
     Component: SkillsSection,
-    fallbackTitle: "Kỹ năng",
+    translationKey: "skills",
   },
   {
     type: "projects",
     Component: ProjectsSection,
-    fallbackTitle: "Dự án",
+    translationKey: "projects",
   },
   {
     type: "languages",
     Component: LanguagesSection,
-    fallbackTitle: "Ngôn ngữ",
+    translationKey: "languages",
   },
   {
     type: "certifications",
     Component: CertificationsSection,
-    fallbackTitle: "Chứng chỉ",
+    translationKey: "certifications",
   },
   {
     type: "achievements",
     Component: AchievementsSection,
-    fallbackTitle: "Thành tích và giải thưởng",
+    translationKey: "achievements",
   },
   {
     type: "volunteerExperiences",
     Component: VolunteerSection,
-    fallbackTitle: "Hoạt động tình nguyện",
+    translationKey: "volunteer",
   },
   {
     type: "publications",
     Component: PublicationsSection,
-    fallbackTitle: "Ấn phẩm và công bố",
+    translationKey: "publications",
   },
   {
     type: "references",
     Component: ReferencesSection,
-    fallbackTitle: "Người tham chiếu",
+    translationKey: "references",
   },
   {
     type: "interests",
     Component: InterestsSection,
-    fallbackTitle: "Sở thích",
+    translationKey: "interests",
   },
 ];
 
 export default function CVSections() {
   const { cv } = useCV();
+  const { t } = useLanguage();
 
   const sections = [...SECTION_COMPONENTS]
     .map((config) => {
@@ -91,7 +96,13 @@ export default function CVSections() {
       return {
         ...config,
         visible: setting?.visible ?? true,
-        title: setting?.title?.trim() || config.fallbackTitle,
+
+        // Tên mặc định dịch theo ngôn ngữ hiện tại.
+        // Nếu người dùng đã tùy chỉnh tên thì giữ nguyên.
+        title:
+          setting?.title?.trim() ||
+          t(config.translationKey as Parameters<typeof t>[0]),
+
         order: setting?.order ?? 999,
       };
     })

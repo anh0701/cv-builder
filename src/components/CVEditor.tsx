@@ -1,6 +1,10 @@
 import { UserRound } from "lucide-react";
+
 import { useCV } from "../context/CVContext";
+import { useLanguage } from "../context/LanguageContext";
+
 import type { CVPersonalInfo } from "../types/cv";
+
 import AvatarUpload from "./AvatarUpload";
 import CVAccordion from "./CVAccordion";
 import { useCVEditor } from "./CVEditorLayout";
@@ -39,6 +43,7 @@ function FormField({
 export default function CVEditor() {
   const { cv, updateCV } = useCV();
   const { openSection, toggleSection } = useCVEditor();
+  const { t, language } = useLanguage();
 
   const info = cv.personalInfo;
 
@@ -52,18 +57,32 @@ export default function CVEditor() {
     }));
   };
 
+  const summaryPlaceholder =
+    language === "vi"
+      ? `Tôi là **Frontend Developer** có kinh nghiệm xây dựng ứng dụng web.
+
+- Thành thạo React và TypeScript.
+- Có kinh nghiệm làm việc với RESTful API.
+- Quan tâm đến hiệu suất và trải nghiệm người dùng.`
+      : `I am a **Frontend Developer** with experience in building web applications.
+
+- Proficient in React and TypeScript.
+- Experienced in working with RESTful APIs.
+- Passionate about performance and user experience.`;
+
   return (
     <CVAccordion
-      title="Thông tin cá nhân"
-      description="Ảnh đại diện và thông tin liên hệ"
+      title={t("personalInfo")}
+      description={t("personalInfoDescription")}
       icon={<UserRound size={18} />}
       isOpen={openSection === "personal"}
       onToggle={() => toggleSection("personal")}
     >
       <div className="flex flex-col gap-5">
+        {/* AVATAR */}
         <div className="flex flex-col gap-2">
           <span className="text-xs font-semibold text-slate-600">
-            Ảnh đại diện
+            {t("avatar")}
           </span>
 
           <AvatarUpload
@@ -72,16 +91,17 @@ export default function CVEditor() {
           />
         </div>
 
+        {/* PERSONAL FIELDS */}
         <div className="grid grid-cols-1 gap-x-3 gap-y-4 sm:grid-cols-2">
           <FormField
-            label="Họ và tên"
+            label={t("fullName")}
             value={info.fullName}
-            placeholder="Nguyễn Văn A"
+            placeholder={language === "vi" ? "Nguyễn Văn A" : "John Smith"}
             onChange={(value) => updateField("fullName", value)}
           />
 
           <FormField
-            label="Vị trí ứng tuyển"
+            label={t("jobTitle")}
             value={info.jobTitle}
             placeholder="Frontend Developer"
             onChange={(value) => updateField("jobTitle", value)}
@@ -96,30 +116,32 @@ export default function CVEditor() {
           />
 
           <FormField
-            label="Số điện thoại"
+            label={t("phone")}
             value={info.phone}
             placeholder="0123 456 789"
             onChange={(value) => updateField("phone", value)}
           />
 
           <FormField
-            label="Địa chỉ"
+            label={t("address")}
             value={info.address}
-            placeholder="Hà Nội, Việt Nam"
+            placeholder={
+              language === "vi" ? "Hà Nội, Việt Nam" : "New York, United States"
+            }
             onChange={(value) => updateField("address", value)}
           />
 
           <FormField
-            label="Ngày sinh"
+            label={t("dateOfBirth")}
             value={info.dateOfBirth ?? ""}
             type="date"
             onChange={(value) => updateField("dateOfBirth", value)}
           />
 
           <FormField
-            label="Quốc tịch"
+            label={t("nationality")}
             value={info.nationality ?? ""}
-            placeholder="Việt Nam"
+            placeholder={language === "vi" ? "Việt Nam" : "Vietnamese"}
             onChange={(value) => updateField("nationality", value)}
           />
 
@@ -138,20 +160,17 @@ export default function CVEditor() {
           />
         </div>
 
+        {/* SUMMARY */}
         <div className="flex flex-col gap-2">
           <span className="text-xs font-semibold text-slate-600">
-            Giới thiệu bản thân
+            {t("summary")}
           </span>
 
           <MarkdownEditor
             value={info.summary}
             onChange={(value) => updateField("summary", value)}
             rows={7}
-            placeholder={`Tôi là **Frontend Developer** có kinh nghiệm xây dựng ứng dụng web.
-
-- Thành thạo React và TypeScript.
-- Có kinh nghiệm làm việc với RESTful API.
-- Quan tâm đến hiệu suất và trải nghiệm người dùng.`}
+            placeholder={summaryPlaceholder}
           />
         </div>
       </div>

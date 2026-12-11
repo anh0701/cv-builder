@@ -1,5 +1,6 @@
 import { Trash2 } from "lucide-react";
 import type { ReactNode } from "react";
+import { useLanguage } from "../../../context/LanguageContext";
 
 interface FieldProps {
   label: string;
@@ -74,6 +75,8 @@ interface ItemCardProps {
 }
 
 export function ItemCard({ title, onRemove, children }: ItemCardProps) {
+  const { t } = useLanguage();
+
   return (
     <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-4">
       <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-3">
@@ -84,11 +87,11 @@ export function ItemCard({ title, onRemove, children }: ItemCardProps) {
         <button
           type="button"
           onClick={onRemove}
-          aria-label="Xóa mục này"
+          aria-label={t("deleteItem")}
           className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium text-red-500 transition hover:bg-red-50 hover:text-red-600"
         >
           <Trash2 size={14} />
-          Xóa
+          {t("delete")}
         </button>
       </div>
 
