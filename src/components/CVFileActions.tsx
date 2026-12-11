@@ -4,6 +4,7 @@ import { AlertCircle, CheckCircle2, Download, Upload, X } from "lucide-react";
 import { useCV } from "../context/CVContext";
 import { useLanguage } from "../context/LanguageContext";
 import { createCVFileName, isCVData } from "../types/cvFile";
+import { headerButtonClass } from "./shared/buttonStyles";
 
 type ToastType = "success" | "error";
 
@@ -118,7 +119,7 @@ export default function CVFileActions() {
         onClick={handleOpenCV}
         type="button"
         title={t("openCVTooltip")}
-        className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600"
+        className={headerButtonClass}
       >
         <Upload size={16} />
         <span className="hidden sm:inline">{t("openCV")}</span>
@@ -129,7 +130,7 @@ export default function CVFileActions() {
         onClick={handleDownloadCV}
         type="button"
         title={t("downloadCVTooltip")}
-        className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600"
+        className={headerButtonClass}
       >
         <Download size={16} />
         <span className="hidden sm:inline">{t("downloadCV")}</span>

@@ -1,10 +1,3 @@
-/* Modern template */
-
-.cv-modern {
-  padding: 0;
-  /* overflow: hidden; */
-}
-
 .cv-modern > .cv-template-header {
   min-height: 180px;
   padding: 24mm 18mm 18mm;
@@ -28,82 +21,7 @@
   border-radius: 10px;
 }
 
-.cv-modern .modern-layout {
-  display: grid;
-  grid-template-columns: 62mm minmax(0, 1fr);
-  align-items: stretch;
-  min-height: 250mm;
-}
-
-.cv-modern .modern-sidebar {
-  position: relative;
-  isolation: isolate;
-  min-width: 0;
-  padding: 18mm 10mm;
-  background: transparent;
-}
-
-.cv-modern .modern-sidebar::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: #f1f5f9;
-}
-
-.cv-modern .modern-sidebar > h2 {
-  margin: 0 0 16px;
-  color: var(--cv-accent);
-  font-size: 10pt;
-  letter-spacing: 0.7px;
-}
-
-.cv-modern .modern-sidebar .cv-contact {
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-  padding: 0;
-  border: 0;
-}
-
-.cv-modern .modern-sidebar .cv-contact a,
-.cv-modern .modern-sidebar .cv-contact > span {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  min-width: 0;
-  font-size: 8pt;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.cv-modern .modern-sidebar .cv-contact svg {
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-.cv-modern .modern-main {
-  min-width: 0;
-  padding: 12mm 12mm 18mm;
-}
-
-/* Responsive */
-
-@media (max-width: 600px) {
-  .cv-modern .modern-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .cv-modern .modern-sidebar {
-    padding: 20px;
-  }
-
-  .cv-modern .modern-sidebar .cv-contact {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .cv-modern .modern-main {
-    padding: 20px;
-  }
+.cv-modern .cv-contact .cv-contact-dob,
+.cv-modern .cv-contact .cv-contact-nationality {
+  flex-basis: 100%;
 }

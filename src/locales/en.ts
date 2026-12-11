@@ -88,6 +88,7 @@ const en: Record<keyof typeof vi, string> = {
   success: "Success",
   errorOccurred: "An error occurred",
   closeNotification: "Close notification",
+  contact: "contact",
 };
 
 export default en;

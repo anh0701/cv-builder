@@ -79,14 +79,14 @@ export default function CVContact({
       )}
 
       {info.dateOfBirth && (
-        <span>
+        <span className="cv-contact-dob">
           <CalendarDays size={13} />
           <span>{formatDate(info.dateOfBirth)}</span>
         </span>
       )}
 
       {info.nationality && (
-        <span>
+        <span className="cv-contact-nationality">
           <Globe2 size={13} />
           <span>{info.nationality}</span>
         </span>

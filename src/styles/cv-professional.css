@@ -4,16 +4,47 @@
   padding-top: 22mm;
 }
 
-.cv-professional .professional-top-line {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 7px;
-  background: var(--cv-accent);
+/* Header */
+.cv-professional .cv-template-header {
+  padding-bottom: 10px;
+  border-bottom: 0;
 }
 
+/* Professional template */
+
+.cv-professional {
+  padding-top: 22mm;
+}
+
+/* Header */
 .cv-professional .cv-template-header {
-  padding-bottom: 24px;
-  border-bottom: 2px solid var(--cv-accent);
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+/* Contact */
+.cv-professional .cv-contact {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  justify-items: start;
+
+  column-gap: 16px;
+  row-gap: 12px;
+
+  padding: 14px 0 0;
+  margin-top: 8px;
+
+  border: 0;
+}
+
+.cv-professional .cv-contact > * {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Content spacing */
+.cv-professional .cv-content-professional {
+  margin-top: 32px;
 }
