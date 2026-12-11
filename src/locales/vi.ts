@@ -54,6 +54,23 @@ const vi = {
   expiry: "Hết hạn",
   viewCertificate: "Xem chứng chỉ",
   viewPublication: "Xem bài viết",
+  write: "Viết",
+  previewMd: "Xem trước",
+  markdownBoldText: "văn bản in đậm",
+  markdownItalicText: "văn bản in nghiêng",
+  markdownHeading: "Tiêu đề",
+  markdownContent: "Nội dung",
+  markdownLinkText: "nội dung liên kết",
+  markdownEmptyPreview: "Chưa có nội dung để xem trước.",
+  markdownSupport: "Hỗ trợ định dạng Markdown",
+  characters: "ký tự",
+  markdownBold: "In đậm",
+  markdownItalic: "In nghiêng",
+  markdownBulletList: "Danh sách",
+  markdownOrderedList: "Danh sách đánh số",
+  markdownQuote: "Trích dẫn",
+  markdownInsertLink: "Chèn liên kết",
+  markdownDivider: "Đường kẻ",
 } as const;
 
 export default vi;

@@ -57,6 +57,23 @@ const en: Record<keyof typeof vi, string> = {
   expiry: "Expires",
   viewCertificate: "View Certificate",
   viewPublication: "View Publication",
+  write: "Write",
+  previewMd: "Preview",
+  markdownBoldText: "bold text",
+  markdownItalicText: "italic text",
+  markdownHeading: "Heading",
+  markdownContent: "Content",
+  markdownLinkText: "link text",
+  markdownEmptyPreview: "No content to preview yet.",
+  markdownSupport: "Markdown formatting supported",
+  characters: "characters",
+  markdownBold: "Bold",
+  markdownItalic: "Italic",
+  markdownBulletList: "Bulleted list",
+  markdownOrderedList: "Numbered list",
+  markdownQuote: "Quote",
+  markdownInsertLink: "Insert link",
+  markdownDivider: "Horizontal divider",
 };
 
 export default en;
