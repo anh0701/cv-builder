@@ -1,6 +1,7 @@
 import { Languages } from "lucide-react";
 
 import { useCV } from "../../context/CVContext";
+import { useLanguage } from "../../context/LanguageContext";
 import { createId } from "../../data/initialCV";
 import type { CVLanguage } from "../../types/cv";
 
@@ -17,14 +18,36 @@ interface Props {
 
 export default function LanguagesSection({ title }: Props) {
   const { cv } = useCV();
+  const { t, language } = useLanguage();
   const { openSection, toggleSection, openSectionById } = useCVEditor();
 
   const { addItem, updateItem, removeItem } = useCVSectionActions();
 
+  const labels = {
+    vi: {
+      description: "Các ngôn ngữ bạn có thể sử dụng",
+      empty: 'Chưa có ngôn ngữ. Nhấn "Thêm" để bổ sung.',
+      item: "Ngôn ngữ",
+      name: "Ngôn ngữ",
+      namePlaceholder: "Tiếng Anh",
+      level: "Trình độ",
+      levelPlaceholder: "IELTS 7.0, Giao tiếp tốt...",
+    },
+    en: {
+      description: "Languages you can communicate in",
+      empty: 'No languages added yet. Click "Add" to include one.',
+      item: "Language",
+      name: "Language",
+      namePlaceholder: "English",
+      level: "Proficiency Level",
+      levelPlaceholder: "IELTS 7.0, Fluent...",
+    },
+  }[language];
+
   return (
     <CVAccordion
-      title={title || "Ngôn ngữ"}
-      description="Các ngôn ngữ bạn có thể sử dụng"
+      title={title || t("languages")}
+      description={labels.description}
       icon={<Languages size={18} />}
       count={cv.languages.length}
       isOpen={openSection === "languages"}
@@ -41,19 +64,19 @@ export default function LanguagesSection({ title }: Props) {
     >
       <div className="flex flex-col gap-4">
         {cv.languages.length === 0 ? (
-          <EmptySection>Chưa có ngôn ngữ. Nhấn "Thêm" để bổ sung.</EmptySection>
+          <EmptySection>{labels.empty}</EmptySection>
         ) : (
           cv.languages.map((item, index) => (
             <ItemCard
               key={item.id}
-              title={`Ngôn ngữ ${index + 1}`}
+              title={`${labels.item} ${index + 1}`}
               onRemove={() => removeItem("languages", item.id)}
             >
               <div className="grid grid-cols-1 gap-x-3 gap-y-4 sm:grid-cols-2">
                 <Field
-                  label="Ngôn ngữ"
+                  label={labels.name}
                   value={item.name}
-                  placeholder="Tiếng Anh"
+                  placeholder={labels.namePlaceholder}
                   onChange={(value) =>
                     updateItem<CVLanguage>("languages", item.id, {
                       name: value,
@@ -62,9 +85,9 @@ export default function LanguagesSection({ title }: Props) {
                 />
 
                 <Field
-                  label="Trình độ"
+                  label={labels.level}
                   value={item.level}
-                  placeholder="IELTS 7.0, Giao tiếp tốt..."
+                  placeholder={labels.levelPlaceholder}
                   onChange={(value) =>
                     updateItem<CVLanguage>("languages", item.id, {
                       level: value,

@@ -1,16 +1,21 @@
 import { FileText, Printer, FileEdit, LayoutList } from "lucide-react";
 
 import { useCV } from "./context/CVContext";
+import { useLanguage } from "./context/LanguageContext";
+
 import CVEditor from "./components/CVEditor";
 import CVPreview from "./components/CVPreview";
 import CVSections from "./components/CVSections";
 import CVFileActions from "./components/CVFileActions";
 import CVSectionManager from "./components/CVSectionManager";
+import LanguageSwitcher from "./components/LanguageSwitcher";
+
 import { CV_TEMPLATES } from "./components/templates";
 import CVEditorLayout, { useCVEditor } from "./components/CVEditorLayout";
 
 function EditorPanel() {
   const { activeTab, setActiveTab } = useCVEditor();
+  const { t } = useLanguage();
 
   return (
     <section className="no-print flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white sm:rounded-2xl">
@@ -26,7 +31,7 @@ function EditorPanel() {
           }`}
         >
           <FileEdit size={17} />
-          Nội dung
+          {t("content")}
         </button>
 
         <button
@@ -39,7 +44,7 @@ function EditorPanel() {
           }`}
         >
           <LayoutList size={17} />
-          Bố cục
+          {t("layout")}
         </button>
       </div>
 
@@ -60,6 +65,7 @@ function EditorPanel() {
 
 export default function App() {
   const { cv, updateCV } = useCV();
+  const { t } = useLanguage();
 
   const handleTemplateChange = (templateId: string) => {
     updateCV((current) => ({
@@ -85,14 +91,21 @@ export default function App() {
           </div>
 
           <div className="min-w-0">
-            <h1 className="text-lg font-bold text-slate-800">CV Builder</h1>
-            <p className="text-xs text-slate-500">Tạo CV chuyên nghiệp</p>
+            <h1 className="text-lg font-bold text-slate-800">
+              {t("appTitle")}
+            </h1>
+
+            <p className="text-xs text-slate-500">{t("appDescription")}</p>
           </div>
         </div>
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          {/* LANGUAGE SWITCHER */}
+          <LanguageSwitcher />
+
+          {/* TEMPLATE SELECT */}
           <label className="flex items-center gap-2 text-xs text-slate-500">
-            <span className="hidden sm:inline">Mẫu CV</span>
+            <span className="hidden sm:inline">{t("cvTemplate")}</span>
 
             <select
               value={cv.settings.templateId}
@@ -107,15 +120,18 @@ export default function App() {
             </select>
           </label>
 
+          {/* FILE ACTIONS */}
           <CVFileActions />
 
+          {/* EXPORT PDF */}
           <button
             onClick={handleExportPDF}
             type="button"
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-blue-700 sm:px-4"
           >
             <Printer size={17} />
-            <span className="hidden sm:inline">Xuất PDF</span>
+
+            <span className="hidden sm:inline">{t("exportPDF")}</span>
           </button>
         </div>
       </header>
@@ -132,15 +148,16 @@ export default function App() {
           <div className="preview-heading no-print mb-4 flex shrink-0 items-center justify-between gap-3">
             <div>
               <h2 className="text-base font-bold text-slate-800">
-                Xem trước CV
+                {t("preview")}
               </h2>
+
               <p className="mt-1 text-xs text-slate-500">
-                Bản xem trước được cập nhật tự động
+                {t("previewDescription")}
               </p>
             </div>
 
             <span className="whitespace-nowrap rounded-full bg-green-100 px-3 py-1.5 text-[11px] font-medium text-green-700">
-              Đã bật tự động lưu
+              {t("autoSaved")}
             </span>
           </div>
 

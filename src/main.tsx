@@ -11,11 +11,14 @@ import "./styles/cv-classic.css";
 import "./styles/cv-professional.css";
 import "./styles/cv-modern.css";
 import "./styles/cv-print.css";
+import { LanguageProvider } from "./context/LanguageContext.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <CVProvider>
-      <App />
-    </CVProvider>
+    <LanguageProvider>
+      <CVProvider>
+        <App />
+      </CVProvider>
+    </LanguageProvider>
   </StrictMode>,
 );

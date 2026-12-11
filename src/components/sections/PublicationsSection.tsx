@@ -1,6 +1,7 @@
 import { BookOpen } from "lucide-react";
 
 import { useCV } from "../../context/CVContext";
+import { useLanguage } from "../../context/LanguageContext";
 import { createId } from "../../data/initialCV";
 import type { CVPublication } from "../../types/cv";
 
@@ -18,14 +19,38 @@ interface Props {
 
 export default function PublicationsSection({ title }: Props) {
   const { cv } = useCV();
+  const { t, language } = useLanguage();
   const { openSection, toggleSection, openSectionById } = useCVEditor();
 
   const { addItem, updateItem, removeItem } = useCVSectionActions();
 
+  const labels = {
+    vi: {
+      description: "Bài viết, nghiên cứu và công trình đã công bố",
+      empty: "Chưa có ấn phẩm hoặc công bố.",
+      item: "Ấn phẩm",
+      title: "Tiêu đề",
+      publisher: "Nhà xuất bản",
+      publishDate: "Ngày xuất bản",
+      url: "Đường dẫn",
+      descriptionPlaceholder: "Mô tả nội dung công bố...",
+    },
+    en: {
+      description: "Articles, research and published works",
+      empty: "No publications added yet.",
+      item: "Publication",
+      title: "Title",
+      publisher: "Publisher",
+      publishDate: "Publication Date",
+      url: "URL",
+      descriptionPlaceholder: "Describe your publication...",
+    },
+  }[language];
+
   return (
     <CVAccordion
-      title={title || "Ấn phẩm và công bố"}
-      description="Bài viết, nghiên cứu và công trình đã công bố"
+      title={title || t("publications")}
+      description={labels.description}
       icon={<BookOpen size={18} />}
       count={cv.publications.length}
       isOpen={openSection === "publications"}
@@ -45,17 +70,17 @@ export default function PublicationsSection({ title }: Props) {
     >
       <div className="flex flex-col gap-4">
         {cv.publications.length === 0 ? (
-          <EmptySection>Chưa có ấn phẩm hoặc công bố.</EmptySection>
+          <EmptySection>{labels.empty}</EmptySection>
         ) : (
           cv.publications.map((item, index) => (
             <ItemCard
               key={item.id}
-              title={`Ấn phẩm ${index + 1}`}
+              title={`${labels.item} ${index + 1}`}
               onRemove={() => removeItem("publications", item.id)}
             >
               <div className="grid grid-cols-1 gap-x-3 gap-y-4 sm:grid-cols-2">
                 <Field
-                  label="Tiêu đề"
+                  label={labels.title}
                   value={item.title}
                   onChange={(value) =>
                     updateItem<CVPublication>("publications", item.id, {
@@ -65,7 +90,7 @@ export default function PublicationsSection({ title }: Props) {
                 />
 
                 <Field
-                  label="Nhà xuất bản"
+                  label={labels.publisher}
                   value={item.publisher}
                   onChange={(value) =>
                     updateItem<CVPublication>("publications", item.id, {
@@ -75,7 +100,7 @@ export default function PublicationsSection({ title }: Props) {
                 />
 
                 <Field
-                  label="Ngày xuất bản"
+                  label={labels.publishDate}
                   type="month"
                   value={item.publishDate}
                   onChange={(value) =>
@@ -86,7 +111,7 @@ export default function PublicationsSection({ title }: Props) {
                 />
 
                 <Field
-                  label="Đường dẫn"
+                  label={labels.url}
                   value={item.url}
                   onChange={(value) =>
                     updateItem<CVPublication>("publications", item.id, {
@@ -99,7 +124,7 @@ export default function PublicationsSection({ title }: Props) {
               <MarkdownEditor
                 value={item.description}
                 rows={4}
-                placeholder="Mô tả nội dung công bố..."
+                placeholder={labels.descriptionPlaceholder}
                 onChange={(value) =>
                   updateItem<CVPublication>("publications", item.id, {
                     description: value,

@@ -1,8 +1,9 @@
 import { useRef, useState } from "react";
 import { Eye, Pencil } from "lucide-react";
 
-import MarkdownToolbar, { type MarkdownAction } from "./MarkdownToolbar";
+import { useLanguage } from "../../context/LanguageContext";
 
+import MarkdownToolbar, { type MarkdownAction } from "./MarkdownToolbar";
 import MarkdownRenderer from "./MarkdownRenderer";
 
 interface Props {
@@ -20,8 +21,9 @@ export default function MarkdownEditor({
   placeholder,
   rows = 6,
 }: Props) {
-  const [activeTab, setActiveTab] = useState<Tab>("write");
+  const { t } = useLanguage();
 
+  const [activeTab, setActiveTab] = useState<Tab>("write");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   function insertMarkdown(action: MarkdownAction) {
@@ -42,29 +44,29 @@ export default function MarkdownEditor({
       case "bold":
         before = "**";
         after = "**";
-        replacement = selected || "văn bản in đậm";
+        replacement = selected || t("markdownBoldText");
         break;
 
       case "italic":
         before = "*";
         after = "*";
-        replacement = selected || "văn bản in nghiêng";
+        replacement = selected || t("markdownItalicText");
         break;
 
       case "heading":
         before = "## ";
-        replacement = selected || "Tiêu đề";
+        replacement = selected || t("markdownHeading");
         break;
 
       case "bullet":
-        replacement = (selected || "Nội dung")
+        replacement = (selected || t("markdownContent"))
           .split("\n")
           .map((line) => `- ${line.replace(/^[-*]\s*/, "")}`)
           .join("\n");
         break;
 
       case "ordered":
-        replacement = (selected || "Nội dung")
+        replacement = (selected || t("markdownContent"))
           .split("\n")
           .map((line, index) => {
             return `${index + 1}. ${line.replace(/^\d+\.\s*/, "")}`;
@@ -73,7 +75,7 @@ export default function MarkdownEditor({
         break;
 
       case "quote":
-        replacement = (selected || "Nội dung")
+        replacement = (selected || t("markdownContent"))
           .split("\n")
           .map((line) => `> ${line.replace(/^>\s*/, "")}`)
           .join("\n");
@@ -82,7 +84,7 @@ export default function MarkdownEditor({
       case "link":
         before = "[";
         after = "](https://example.com)";
-        replacement = selected || "nội dung liên kết";
+        replacement = selected || t("markdownLinkText");
         break;
 
       case "code":
@@ -105,7 +107,6 @@ export default function MarkdownEditor({
       textarea.focus();
 
       const cursor = start + before.length + replacement.length;
-
       textarea.setSelectionRange(cursor, cursor);
     });
   }
@@ -125,7 +126,7 @@ export default function MarkdownEditor({
             }`}
           >
             <Pencil size={13} />
-            Viết
+            {t("write")}
           </button>
 
           <button
@@ -138,7 +139,7 @@ export default function MarkdownEditor({
             }`}
           >
             <Eye size={14} />
-            Xem trước
+            {t("previewMd")}
           </button>
         </div>
 
@@ -166,7 +167,7 @@ export default function MarkdownEditor({
           {value.trim() ? (
             <MarkdownRenderer content={value} />
           ) : (
-            <p className="text-slate-400">Chưa có nội dung để xem trước.</p>
+            <p className="text-slate-400">{t("markdownEmptyPreview")}</p>
           )}
         </div>
       )}
@@ -174,11 +175,11 @@ export default function MarkdownEditor({
       {/* FOOTER */}
       <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50 px-3 py-2">
         <span className="text-[10px] text-slate-400">
-          Hỗ trợ định dạng Markdown
+          {t("markdownSupport")}
         </span>
 
         <span className="text-[10px] tabular-nums text-slate-400">
-          {value.length} ký tự
+          {value.length} {t("characters")}
         </span>
       </div>
     </div>
