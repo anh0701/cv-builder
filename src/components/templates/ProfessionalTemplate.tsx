@@ -19,8 +19,6 @@ export default function ProfessionalTemplate({ cv }: Props) {
         } as CSSProperties
       }
     >
-      <div className="professional-top-line" />
-
       <CVHeader info={cv.personalInfo} />
       <CVContact info={cv.personalInfo} />
       <CVContent cv={cv} layout="professional" />
