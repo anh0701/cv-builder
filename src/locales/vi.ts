@@ -86,6 +86,18 @@ const vi = {
   errorOccurred: "Có lỗi xảy ra",
   closeNotification: "Đóng thông báo",
   contact: "liên hệ",
+  headerFullNamePlaceholder: "Họ và tên của bạn",
+  headerJobTitlePlaceholder: "Vị trí công việc",
+  headerAvatarAlt: "Ảnh đại diện",
+  avatarCurrentImage: "Ảnh đại diện của bạn",
+  avatarEmptyImage: "Chưa có ảnh đại diện",
+  avatarSupportedFormats: "JPG, PNG hoặc WEBP · Tối đa 5MB",
+  avatarChange: "Thay ảnh",
+  avatarUpload: "Tải ảnh lên",
+  avatarRemove: "Xóa ảnh",
+  avatarInvalidType: "Chỉ hỗ trợ ảnh JPG, PNG hoặc WEBP.",
+  avatarFileTooLarge: "Dung lượng ảnh tối đa là 5MB.",
+  avatarReadFailed: "Không thể đọc ảnh. Vui lòng thử lại.",
 } as const;
 
 export default vi;

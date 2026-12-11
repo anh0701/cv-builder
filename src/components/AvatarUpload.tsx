@@ -1,5 +1,8 @@
 import { useRef, useState } from "react";
 import { Camera, Trash2, UserRound } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
+import vi from "../locales/vi";
+import en from "../locales/en";
 
 interface AvatarUploadProps {
   value: string;
@@ -12,6 +15,9 @@ export default function AvatarUpload({ value, onChange }: AvatarUploadProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState("");
 
+  const { language } = useLanguage();
+  const t = language === "vi" ? vi : en;
+
   function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
 
@@ -20,13 +26,13 @@ export default function AvatarUpload({ value, onChange }: AvatarUploadProps) {
     setError("");
 
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-      setError("Chỉ hỗ trợ ảnh JPG, PNG hoặc WEBP.");
+      setError(t.avatarInvalidType);
       event.target.value = "";
       return;
     }
 
     if (file.size > MAX_FILE_SIZE) {
-      setError("Dung lượng ảnh tối đa là 5MB.");
+      setError(t.avatarFileTooLarge);
       event.target.value = "";
       return;
     }
@@ -40,7 +46,7 @@ export default function AvatarUpload({ value, onChange }: AvatarUploadProps) {
     };
 
     reader.onerror = () => {
-      setError("Không thể đọc ảnh. Vui lòng thử lại.");
+      setError(t.avatarReadFailed);
     };
 
     reader.readAsDataURL(file);
@@ -54,7 +60,7 @@ export default function AvatarUpload({ value, onChange }: AvatarUploadProps) {
           {value ? (
             <img
               src={value}
-              alt="Ảnh đại diện"
+              alt={t.headerAvatarAlt}
               className="size-full object-cover"
             />
           ) : (
@@ -64,21 +70,21 @@ export default function AvatarUpload({ value, onChange }: AvatarUploadProps) {
 
         <div className="flex min-w-0 flex-col items-start gap-1.5">
           <strong className="text-sm font-medium text-slate-700">
-            {value ? "Ảnh đại diện của bạn" : "Chưa có ảnh đại diện"}
+            {value ? t.avatarCurrentImage : t.avatarEmptyImage}
           </strong>
 
           <span className="text-xs text-slate-400">
-            JPG, PNG hoặc WEBP · Tối đa 5MB
+            {t.avatarSupportedFormats}
           </span>
 
-          <div className="mt-1 flex items-center gap-4">
+          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2">
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-600 transition-colors hover:text-blue-700"
+              className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 text-xs font-medium text-blue-600 transition-colors hover:text-blue-700"
             >
               <Camera size={15} />
-              {value ? "Thay ảnh" : "Tải ảnh lên"}
+              {value ? t.avatarChange : t.avatarUpload}
             </button>
 
             {value && (
@@ -88,10 +94,10 @@ export default function AvatarUpload({ value, onChange }: AvatarUploadProps) {
                   onChange("");
                   setError("");
                 }}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-red-500 transition-colors hover:text-red-600"
+                className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 text-xs font-medium text-red-500 transition-colors hover:text-red-600"
               >
                 <Trash2 size={14} />
-                Xóa ảnh
+                {t.avatarRemove}
               </button>
             )}
           </div>
