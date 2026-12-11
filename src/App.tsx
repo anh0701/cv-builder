@@ -1,4 +1,9 @@
-import { FileText, Printer, FileEdit, LayoutList } from "lucide-react";
+import {
+  FileText,
+  Printer,
+  FileEdit,
+  LayoutList,
+} from "lucide-react";
 
 import { useCV } from "./context/CVContext";
 import { useLanguage } from "./context/LanguageContext";
@@ -12,6 +17,10 @@ import LanguageSwitcher from "./components/LanguageSwitcher";
 
 import { CV_TEMPLATES } from "./components/templates";
 import CVEditorLayout, { useCVEditor } from "./components/CVEditorLayout";
+import {
+  headerPrimaryButtonClass,
+} from "./components/shared/buttonStyles";
+import CustomSelect from "./components/shared/CustomSelect";
 
 function EditorPanel() {
   const { activeTab, setActiveTab } = useCVEditor();
@@ -104,21 +113,23 @@ export default function App() {
           <LanguageSwitcher />
 
           {/* TEMPLATE SELECT */}
-          <label className="flex items-center gap-2 text-xs text-slate-500">
-            <span className="hidden sm:inline">{t("cvTemplate")}</span>
+          <div className="flex h-10 shrink-0 items-center gap-2 whitespace-nowrap">
+            {/* <span className="hidden text-xs font-medium text-slate-600 sm:inline">
+              {t("cvTemplate")}
+            </span> */}
 
-            <select
+            <CustomSelect
               value={cv.settings.templateId}
-              onChange={(event) => handleTemplateChange(event.target.value)}
-              className="max-w-[105px] rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-800 outline-none focus:border-blue-500 sm:max-w-none sm:px-3"
-            >
-              {CV_TEMPLATES.map((template) => (
-                <option key={template.id} value={template.id}>
-                  {template.name}
-                </option>
-              ))}
-            </select>
-          </label>
+              onChange={handleTemplateChange}
+              ariaLabel={t("cvTemplate")}
+              icon={<FileText size={16} className="shrink-0 text-slate-500" />}
+              options={CV_TEMPLATES.map((template) => ({
+                value: template.id,
+                label: template.name,
+              }))}
+              triggerClassName="min-w-[120px]"
+            />
+          </div>
 
           {/* FILE ACTIONS */}
           <CVFileActions />
@@ -127,10 +138,9 @@ export default function App() {
           <button
             onClick={handleExportPDF}
             type="button"
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-blue-700 sm:px-4"
+            className={headerPrimaryButtonClass}
           >
-            <Printer size={17} />
-
+            <Printer size={16} />
             <span className="hidden sm:inline">{t("exportPDF")}</span>
           </button>
         </div>
