@@ -1,9 +1,46 @@
-/* Classic template */
+.cv-classic .cv-template-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 
-.cv-classic {
+  min-height: auto;
+  padding: 5mm 18mm 0;
+
   background: #fff;
+  border: none;
+  text-align: center;
 }
 
-.cv-classic .cv-template-header {
-  border-bottom: 1px solid #334155;
+.cv-classic .cv-heading {
+  width: 100%;
+  text-align: center;
+}
+
+.cv-classic .cv-heading h1 {
+  margin: 0;
+  color: #172033;
+  font-size: 28pt;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+  text-transform: uppercase;
+}
+
+.cv-classic .cv-job-title {
+  margin: 6px 0 0;
+  color: var(--cv-accent);
+  font-size: 12pt;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.cv-classic .cv-contact {
+  margin: 6px 0 32px 0;
+  padding: 0 18mm;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  text-align: center;
 }

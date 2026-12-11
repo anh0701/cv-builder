@@ -3,12 +3,17 @@ import type { CVPersonalInfo } from "../../types/cv";
 interface CVHeaderProps {
   info: CVPersonalInfo;
   layout?: "default" | "modern";
+  showAvatar?: boolean;
 }
 
-export default function CVHeader({ info, layout = "default" }: CVHeaderProps) {
+export default function CVHeader({
+  info,
+  layout = "default",
+  showAvatar = true,
+}: CVHeaderProps) {
   return (
     <header className={`cv-template-header cv-header-${layout}`}>
-      {info.avatar && (
+      {showAvatar && info.avatar && (
         <img
           className="cv-avatar"
           src={info.avatar}

@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { CVData } from "../../types/cv";
+
 import CVHeader from "./CVHeader";
 import CVContact from "./CVContact";
 import CVContent from "./CVContent";
@@ -19,7 +20,7 @@ export default function ClassicTemplate({ cv }: Props) {
         } as CSSProperties
       }
     >
-      <CVHeader info={cv.personalInfo} />
+      <CVHeader info={cv.personalInfo} showAvatar={false} />
       <CVContact info={cv.personalInfo} />
       <CVContent cv={cv} layout="classic" />
     </article>
