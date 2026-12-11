@@ -44,6 +44,16 @@ const vi = {
   nationality: "Quốc tịch",
   summary: "Giới thiệu bản thân",
   deleteItem: "Xóa mục này",
+  current: "Hiện tại",
+  grade: "Điểm",
+  activities: "Hoạt động",
+  teamSize: "Quy mô nhóm",
+  people: "người",
+  technologies: "Công nghệ",
+  credentialId: "Mã chứng chỉ",
+  expiry: "Hết hạn",
+  viewCertificate: "Xem chứng chỉ",
+  viewPublication: "Xem bài viết",
 } as const;
 
 export default vi;

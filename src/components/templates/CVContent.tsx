@@ -1,11 +1,32 @@
 import type { ReactNode } from "react";
 import type { CVData, CVSection } from "../../types/cv";
+
+import { useLanguage } from "../../context/LanguageContext";
+import vi from "../../locales/vi";
+import en from "../../locales/en";
+
 import MarkdownRenderer from "../editor/MarkdownRenderer";
 
 interface CVContentProps {
   cv: CVData;
   layout?: "classic" | "professional" | "modern";
 }
+
+type Translate = ReturnType<typeof useLanguage>["t"];
+
+const SECTION_TRANSLATION_KEYS = {
+  experience: "experience",
+  education: "education",
+  skills: "skills",
+  projects: "projects",
+  languages: "languages",
+  certifications: "certifications",
+  achievements: "achievements",
+  volunteerExperiences: "volunteer",
+  publications: "publications",
+  references: "references",
+  interests: "interests",
+} as const;
 
 function formatDate(value: string) {
   if (!value) return "";
@@ -17,9 +38,14 @@ function formatDate(value: string) {
   return `${month}/${year}`;
 }
 
-function period(start: string, end: string, current = false) {
+function period(
+  start: string,
+  end: string,
+  current = false,
+  currentLabel = "Hiện tại",
+) {
   const from = formatDate(start);
-  const to = current ? "Hiện tại" : formatDate(end);
+  const to = current ? currentLabel : formatDate(end);
 
   if (!from) return to;
   if (!to) return from;
@@ -58,8 +84,28 @@ function renderDescription(description: string) {
   return <MarkdownRenderer content={description} className={paragraphClass} />;
 }
 
-function renderSection(section: CVSection, cv: CVData): ReactNode {
-  const heading = <h2 className={headingClass}>{section.title}</h2>;
+function getSectionTitle(section: CVSection, t: Translate) {
+  const key = SECTION_TRANSLATION_KEYS[section.type];
+
+  const defaultTitleVi = vi[key];
+  const defaultTitleEn = en[key];
+
+  const isDefaultTitle =
+    !section.title ||
+    section.title === defaultTitleVi ||
+    section.title === defaultTitleEn;
+
+  return isDefaultTitle ? t(key) : section.title;
+}
+
+function renderSection(
+  section: CVSection,
+  cv: CVData,
+  t: Translate,
+): ReactNode {
+  const heading = (
+    <h2 className={headingClass}>{getSectionTitle(section, t)}</h2>
+  );
 
   switch (section.type) {
     case "experience": {
@@ -79,7 +125,12 @@ function renderSection(section: CVSection, cv: CVData): ReactNode {
                 <strong className={itemTitleClass}>{item.position}</strong>
 
                 <span className={dateClass}>
-                  {period(item.startDate, item.endDate, item.isCurrent)}
+                  {period(
+                    item.startDate,
+                    item.endDate,
+                    item.isCurrent,
+                    t("current"),
+                  )}
                 </span>
               </div>
 
@@ -134,13 +185,17 @@ function renderSection(section: CVSection, cv: CVData): ReactNode {
               </p>
 
               {item.grade && (
-                <p className={paragraphClass}>Điểm: {item.grade}</p>
+                <p className={paragraphClass}>
+                  {t("grade")}: {item.grade}
+                </p>
               )}
 
               {renderDescription(item.description)}
 
               {item.activities && (
-                <p className={paragraphClass}>Hoạt động: {item.activities}</p>
+                <p className={paragraphClass}>
+                  {t("activities")}: {item.activities}
+                </p>
               )}
             </div>
           ))}
@@ -218,7 +273,7 @@ function renderSection(section: CVSection, cv: CVData): ReactNode {
 
               {item.teamSize !== undefined && (
                 <p className={subtitleClass}>
-                  Quy mô nhóm: {item.teamSize} người
+                  {t("teamSize")}: {item.teamSize} {t("people")}
                 </p>
               )}
 
@@ -235,7 +290,9 @@ function renderSection(section: CVSection, cv: CVData): ReactNode {
 
               {item.technologies && item.technologies.length > 0 && (
                 <p className={paragraphClass}>
-                  <strong className="text-slate-900">Công nghệ:</strong>{" "}
+                  <strong className="text-slate-900">
+                    {t("technologies")}:
+                  </strong>{" "}
                   {item.technologies.join(", ")}
                 </p>
               )}
@@ -289,13 +346,13 @@ function renderSection(section: CVSection, cv: CVData): ReactNode {
 
               {item.credentialId && (
                 <p className={paragraphClass}>
-                  Mã chứng chỉ: {item.credentialId}
+                  {t("credentialId")}: {item.credentialId}
                 </p>
               )}
 
               {item.expiryDate && (
                 <p className={paragraphClass}>
-                  Hết hạn: {formatDate(item.expiryDate)}
+                  {t("expiry")}: {formatDate(item.expiryDate)}
                 </p>
               )}
 
@@ -306,7 +363,7 @@ function renderSection(section: CVSection, cv: CVData): ReactNode {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Xem chứng chỉ
+                  {t("viewCertificate")}
                 </a>
               )}
             </div>
@@ -403,7 +460,7 @@ function renderSection(section: CVSection, cv: CVData): ReactNode {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Xem bài viết
+                  {t("viewPublication")}
                 </a>
               )}
 
@@ -478,6 +535,8 @@ function renderSection(section: CVSection, cv: CVData): ReactNode {
 }
 
 export default function CVContent({ cv, layout = "classic" }: CVContentProps) {
+  const { t } = useLanguage();
+
   const sortedSections = [...cv.sections]
     .filter((section) => section.visible)
     .sort((a, b) => a.order - b.order);
@@ -486,7 +545,7 @@ export default function CVContent({ cv, layout = "classic" }: CVContentProps) {
     <div className={`cv-content-${layout}`}>
       {cv.personalInfo.summary?.trim() && (
         <section className={sectionClass}>
-          <h2 className={headingClass}>GIỚI THIỆU</h2>
+          <h2 className={headingClass}>{t("summary")}</h2>
 
           <MarkdownRenderer
             content={cv.personalInfo.summary}
@@ -495,7 +554,7 @@ export default function CVContent({ cv, layout = "classic" }: CVContentProps) {
         </section>
       )}
 
-      {sortedSections.map((section) => renderSection(section, cv))}
+      {sortedSections.map((section) => renderSection(section, cv, t))}
     </div>
   );
 }

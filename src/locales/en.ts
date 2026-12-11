@@ -47,6 +47,16 @@ const en: Record<keyof typeof vi, string> = {
   nationality: "Nationality",
   summary: "Professional Summary",
   deleteItem: "Delete this item",
+  current: "Present",
+  grade: "Grade",
+  activities: "Activities",
+  teamSize: "Team Size",
+  people: "people",
+  technologies: "Technologies",
+  credentialId: "Credential ID",
+  expiry: "Expires",
+  viewCertificate: "View Certificate",
+  viewPublication: "View Publication",
 };
 
 export default en;

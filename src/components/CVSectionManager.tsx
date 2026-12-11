@@ -4,7 +4,7 @@ import { Eye, EyeOff, GripVertical, LayoutList, ArrowDown } from "lucide-react";
 
 import { useCV } from "../context/CVContext";
 import { useLanguage } from "../context/LanguageContext";
-import type { CVSection, CVSectionType } from "../types/cv";
+import type { CVSection } from "../types/cv";
 
 const SECTION_LABELS = {
   vi: {
