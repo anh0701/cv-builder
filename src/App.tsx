@@ -1,9 +1,4 @@
-import {
-  FileText,
-  Printer,
-  FileEdit,
-  LayoutList,
-} from "lucide-react";
+import { FileText, Printer, FileEdit, LayoutList } from "lucide-react";
 
 import { useCV } from "./context/CVContext";
 import { useLanguage } from "./context/LanguageContext";
@@ -17,9 +12,7 @@ import LanguageSwitcher from "./components/LanguageSwitcher";
 
 import { CV_TEMPLATES } from "./components/templates";
 import CVEditorLayout, { useCVEditor } from "./components/CVEditorLayout";
-import {
-  headerPrimaryButtonClass,
-} from "./components/shared/buttonStyles";
+import { headerPrimaryButtonClass } from "./components/shared/buttonStyles";
 import CustomSelect from "./components/shared/CustomSelect";
 
 function EditorPanel() {

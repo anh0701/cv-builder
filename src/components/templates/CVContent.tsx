@@ -59,9 +59,8 @@ function normalizeUrl(url: string) {
 
 const sectionClass = "mt-6 break-inside-auto first:mt-0";
 
-const headingClass =
-  "mb-3 border-b border-slate-300 pb-1.5 text-[11pt] font-bold tracking-wide text-[var(--cv-accent)]";
-
+export const cvSectionHeadingClass =
+  "uppercase mb-3 border-b border-slate-300 pb-1.5 text-[11pt] font-bold tracking-wide text-[var(--cv-accent)]";
 const itemClass = "mb-4 break-inside-avoid last:mb-0";
 
 const itemHeadingClass = "flex items-baseline justify-between gap-3";
@@ -104,7 +103,7 @@ function renderSection(
   t: Translate,
 ): ReactNode {
   const heading = (
-    <h2 className={headingClass}>{getSectionTitle(section, t)}</h2>
+    <h2 className={cvSectionHeadingClass}>{getSectionTitle(section, t)}</h2>
   );
 
   switch (section.type) {
@@ -545,7 +544,7 @@ export default function CVContent({ cv, layout = "classic" }: CVContentProps) {
     <div className={`cv-content-${layout}`}>
       {cv.personalInfo.summary?.trim() && (
         <section className={sectionClass}>
-          <h2 className={headingClass}>{t("summary")}</h2>
+          <h2 className={cvSectionHeadingClass}>{t("summary")}</h2>
 
           <MarkdownRenderer
             content={cv.personalInfo.summary}

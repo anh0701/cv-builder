@@ -85,6 +85,7 @@ const vi = {
   success: "Thành công",
   errorOccurred: "Có lỗi xảy ra",
   closeNotification: "Đóng thông báo",
+  contact: "liên hệ",
 } as const;
 
 export default vi;
