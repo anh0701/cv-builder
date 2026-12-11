@@ -92,6 +92,15 @@ const en: Record<keyof typeof vi, string> = {
   headerFullNamePlaceholder: "Your Full Name",
   headerJobTitlePlaceholder: "Job Title",
   headerAvatarAlt: "Profile photo",
+  avatarCurrentImage: "Your profile photo",
+  avatarEmptyImage: "No profile photo",
+  avatarSupportedFormats: "JPG, PNG or WEBP · Max 5MB",
+  avatarChange: "Change photo",
+  avatarUpload: "Upload photo",
+  avatarRemove: "Remove photo",
+  avatarInvalidType: "Only JPG, PNG or WEBP images are supported.",
+  avatarFileTooLarge: "Maximum image size is 5MB.",
+  avatarReadFailed: "Unable to read the image. Please try again.",
 };
 
 export default en;
