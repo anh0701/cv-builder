@@ -74,6 +74,20 @@ const en: Record<keyof typeof vi, string> = {
   markdownQuote: "Quote",
   markdownInsertLink: "Insert link",
   markdownDivider: "Horizontal divider",
+  openCV: "Open CV",
+  downloadCV: "Download CV",
+  openCVTooltip: "Open CV from JSON file",
+  downloadCVTooltip: "Download CV as JSON",
+  cvDownloadSuccess: "CV downloaded successfully!",
+  cvDownloadError: "Unable to download CV. Please try again!",
+  cvRestoreSuccess: "CV restored successfully!",
+  cvInvalidJson: "The JSON file is invalid or corrupted!",
+  cvInvalidFileType: "Please select a .json file!",
+  cvInvalidFormat:
+    "The file is not a valid CV Builder file or contains invalid data!",
+  success: "Success",
+  errorOccurred: "An error occurred",
+  closeNotification: "Close notification",
 };
 
 export default en;

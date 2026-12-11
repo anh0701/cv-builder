@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { AlertCircle, CheckCircle2, Download, Upload, X } from "lucide-react";
 
 import { useCV } from "../context/CVContext";
+import { useLanguage } from "../context/LanguageContext";
 import { createCVFileName, isCVData } from "../types/cvFile";
 
 type ToastType = "success" | "error";
@@ -13,11 +14,11 @@ interface ToastState {
 
 export default function CVFileActions() {
   const { cv, replaceCV } = useCV();
+  const { t } = useLanguage();
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [toast, setToast] = useState<ToastState | null>(null);
 
-  // Tự động ẩn thông báo sau 3,5 giây.
   useEffect(() => {
     if (!toast) return;
 
@@ -51,13 +52,12 @@ export default function CVFileActions() {
       link.click();
       document.body.removeChild(link);
 
-      // Tránh thu hồi URL quá sớm khi trình duyệt chưa xử lý tải xuống.
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 
-      showToast("success", "CV đã được tải xuống thành công!");
+      showToast("success", t("cvDownloadSuccess"));
     } catch (error) {
       console.error("Lỗi khi tải CV:", error);
-      showToast("error", "Không thể tải CV. Vui lòng thử lại!");
+      showToast("error", t("cvDownloadError"));
     }
   };
 
@@ -87,22 +87,18 @@ export default function CVFileActions() {
 
       replaceCV(parsed);
 
-      showToast("success", "Đã khôi phục CV thành công!");
+      showToast("success", t("cvRestoreSuccess"));
     } catch (error) {
       console.error("Lỗi khi mở CV:", error);
 
       if (error instanceof SyntaxError) {
-        showToast("error", "File JSON không hợp lệ hoặc đã bị hỏng!");
+        showToast("error", t("cvInvalidJson"));
       } else if (error instanceof Error && error.message === "INVALID_FILE") {
-        showToast("error", "Vui lòng chọn file có định dạng .json!");
+        showToast("error", t("cvInvalidFileType"));
       } else {
-        showToast(
-          "error",
-          "File không đúng định dạng CV Builder hoặc dữ liệu không hợp lệ!",
-        );
+        showToast("error", t("cvInvalidFormat"));
       }
     } finally {
-      // Cho phép chọn lại chính file vừa mở.
       input.value = "";
     }
   };
@@ -121,22 +117,22 @@ export default function CVFileActions() {
       <button
         onClick={handleOpenCV}
         type="button"
-        title="Mở CV từ file JSON"
+        title={t("openCVTooltip")}
         className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600"
       >
         <Upload size={16} />
-        <span className="hidden sm:inline">Mở CV</span>
+        <span className="hidden sm:inline">{t("openCV")}</span>
       </button>
 
       {/* Tải CV */}
       <button
         onClick={handleDownloadCV}
         type="button"
-        title="Tải CV dạng JSON"
+        title={t("downloadCVTooltip")}
         className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600"
       >
         <Download size={16} />
-        <span className="hidden sm:inline">Tải CV</span>
+        <span className="hidden sm:inline">{t("downloadCV")}</span>
       </button>
 
       {/* Toast notification */}
@@ -170,7 +166,7 @@ export default function CVFileActions() {
                   toast.type === "success" ? "text-green-700" : "text-red-700"
                 }`}
               >
-                {toast.type === "success" ? "Thành công" : "Có lỗi xảy ra"}
+                {toast.type === "success" ? t("success") : t("errorOccurred")}
               </p>
 
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
@@ -181,7 +177,7 @@ export default function CVFileActions() {
             <button
               type="button"
               onClick={() => setToast(null)}
-              aria-label="Đóng thông báo"
+              aria-label={t("closeNotification")}
               className="rounded-md p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
             >
               <X size={16} />

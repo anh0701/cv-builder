@@ -71,6 +71,20 @@ const vi = {
   markdownQuote: "Trích dẫn",
   markdownInsertLink: "Chèn liên kết",
   markdownDivider: "Đường kẻ",
+  openCV: "Mở CV",
+  downloadCV: "Tải CV",
+  openCVTooltip: "Mở CV từ file JSON",
+  downloadCVTooltip: "Tải CV dạng JSON",
+  cvDownloadSuccess: "CV đã được tải xuống thành công!",
+  cvDownloadError: "Không thể tải CV. Vui lòng thử lại!",
+  cvRestoreSuccess: "Đã khôi phục CV thành công!",
+  cvInvalidJson: "File JSON không hợp lệ hoặc đã bị hỏng!",
+  cvInvalidFileType: "Vui lòng chọn file có định dạng .json!",
+  cvInvalidFormat:
+    "File không đúng định dạng CV Builder hoặc dữ liệu không hợp lệ!",
+  success: "Thành công",
+  errorOccurred: "Có lỗi xảy ra",
+  closeNotification: "Đóng thông báo",
 } as const;
 
 export default vi;
