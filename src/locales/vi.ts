@@ -86,6 +86,9 @@ const vi = {
   errorOccurred: "Có lỗi xảy ra",
   closeNotification: "Đóng thông báo",
   contact: "liên hệ",
+  headerFullNamePlaceholder: "Họ và tên của bạn",
+  headerJobTitlePlaceholder: "Vị trí công việc",
+  headerAvatarAlt: "Ảnh đại diện",
 } as const;
 
 export default vi;

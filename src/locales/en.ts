@@ -89,6 +89,9 @@ const en: Record<keyof typeof vi, string> = {
   errorOccurred: "An error occurred",
   closeNotification: "Close notification",
   contact: "contact",
+  headerFullNamePlaceholder: "Your Full Name",
+  headerJobTitlePlaceholder: "Job Title",
+  headerAvatarAlt: "Profile photo",
 };
 
 export default en;
