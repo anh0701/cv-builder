@@ -15,28 +15,30 @@ export function createDefaultSections(): CVSection[] {
   const defaultSections: {
     type: CVSection["type"];
     title: string;
+    visible: boolean;
   }[] = [
-    { type: "experience", title: "Work Experience" },
-    { type: "education", title: "Education" },
-    { type: "skills", title: "Skills" },
-    { type: "projects", title: "Projects" },
-    { type: "languages", title: "Languages" },
-    { type: "certifications", title: "Certifications" },
-    { type: "achievements", title: "Achievements" },
+    { type: "experience", title: "Work Experience", visible: true },
+    { type: "education", title: "Education", visible: true },
+    { type: "skills", title: "Skills", visible: true },
+    { type: "projects", title: "Projects", visible: false },
+    { type: "languages", title: "Languages", visible: false },
+    { type: "certifications", title: "Certifications", visible: false },
+    { type: "achievements", title: "Achievements", visible: false },
     {
       type: "volunteerExperiences",
       title: "Volunteer Experience",
+      visible: false,
     },
-    { type: "publications", title: "Publications" },
-    { type: "references", title: "References" },
-    { type: "interests", title: "Interests" },
+    { type: "publications", title: "Publications", visible: false },
+    { type: "references", title: "References", visible: false },
+    { type: "interests", title: "Interests", visible: false },
   ];
 
   return defaultSections.map((section, index) => ({
     id: createId(),
     type: section.type,
     title: section.title,
-    visible: true,
+    visible: section.visible,
     order: index,
   }));
 }
