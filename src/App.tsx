@@ -1,21 +1,31 @@
-import { useState } from "react";
+import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
 
 import EditorPage from "./pages/EditorPage";
 import TemplateGalleryPage from "./pages/TemplateGalleryPage";
 
-type AppPage = "editor" | "templates";
+function EditorRoute() {
+  const navigate = useNavigate();
+
+  return <EditorPage onBrowseTemplates={() => navigate("/templates")} />;
+}
+
+function TemplateGalleryRoute() {
+  const navigate = useNavigate();
+
+  return (
+    <TemplateGalleryPage
+      onBack={() => navigate("/")}
+      onSelectTemplate={() => navigate("/")}
+    />
+  );
+}
 
 export default function App() {
-  const [page, setPage] = useState<AppPage>("editor");
-
-  if (page === "templates") {
-    return (
-      <TemplateGalleryPage
-        onBack={() => setPage("editor")}
-        onSelectTemplate={() => setPage("editor")}
-      />
-    );
-  }
-
-  return <EditorPage onBrowseTemplates={() => setPage("templates")} />;
+  return (
+    <Routes>
+      <Route path="/" element={<EditorRoute />} />
+      <Route path="/templates" element={<TemplateGalleryRoute />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
 }
