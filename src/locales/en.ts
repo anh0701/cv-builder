@@ -101,6 +101,25 @@ const en: Record<keyof typeof vi, string> = {
   avatarInvalidType: "Only JPG, PNG or WEBP images are supported.",
   avatarFileTooLarge: "Maximum image size is 5MB.",
   avatarReadFailed: "Unable to read the image. Please try again.",
+  backToEditor: "Back to editor",
+  templateGalleryTitle: "CV Template Gallery",
+  templateGalleryDescription: "Choose a CV template that matches your style.",
+  previewTemplate: "Preview",
+  useTemplate: "Use template",
+  currentTemplate: "Current",
+  templatePreviewTitle: "CV Template Preview",
+  templatePreviewDescription: "Preview the CV layout before applying it.",
+
+  template_classic: "Classic",
+  template_classic_description: "Traditional, minimal, and easy to read.",
+  template_professional: "Professional",
+  template_professional_description: "Professional, clear, and balanced.",
+  template_modern: "Modern",
+  template_modern_description: "Modern two-column layout.",
+  templateSelected: "Currently using",
+  cvRestoreDescription:
+    "Your CV data and template have been restored from the file.",
+  cvRestoreTemplate: "Restored template",
 };
 
 export default en;

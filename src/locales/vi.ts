@@ -98,6 +98,24 @@ const vi = {
   avatarInvalidType: "Chỉ hỗ trợ ảnh JPG, PNG hoặc WEBP.",
   avatarFileTooLarge: "Dung lượng ảnh tối đa là 5MB.",
   avatarReadFailed: "Không thể đọc ảnh. Vui lòng thử lại.",
+  backToEditor: "Quay lại chỉnh sửa",
+  templateGalleryTitle: "Thư viện mẫu CV",
+  templateGalleryDescription: "Chọn một mẫu CV phù hợp với phong cách của bạn.",
+  previewTemplate: "Xem trước",
+  useTemplate: "Sử dụng mẫu",
+  currentTemplate: "Đang sử dụng",
+  templatePreviewTitle: "Xem trước mẫu CV",
+  templatePreviewDescription: "Xem bố cục mẫu CV trước khi áp dụng.",
+
+  template_classic: "Classic",
+  template_classic_description: "Truyền thống, tối giản và dễ đọc.",
+  template_professional: "Professional",
+  template_professional_description: "Chuyên nghiệp, rõ ràng và cân đối.",
+  template_modern: "Modern",
+  template_modern_description: "Hiện đại với bố cục hai cột.",
+  templateSelected: "Đang sử dụng",
+  cvRestoreDescription: "Dữ liệu CV và mẫu thiết kế đã được khôi phục từ file.",
+  cvRestoreTemplate: "Mẫu thiết kế được khôi phục",
 } as const;
 
 export default vi;
