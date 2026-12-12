@@ -416,8 +416,8 @@ export default function CVSectionManager() {
 
       {/* Hai khu vực xếp dọc, sử dụng toàn bộ chiều rộng */}
       <div className="flex w-full min-w-0 flex-col gap-6">
-        {renderGroup("hidden", hiddenSections)}
         {renderGroup("visible", visibleSections)}
+        {renderGroup("hidden", hiddenSections)}
       </div>
 
       {/* Instructions */}
