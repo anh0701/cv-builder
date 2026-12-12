@@ -8,16 +8,14 @@ type AppPage = "editor" | "templates";
 export default function App() {
   const [page, setPage] = useState<AppPage>("editor");
 
-  return (
-    <>
-      {page === "editor" ? (
-        <EditorPage onBrowseTemplates={() => setPage("templates")} />
-      ) : (
-        <TemplateGalleryPage
-          onBack={() => setPage("editor")}
-          onSelectTemplate={() => setPage("editor")}
-        />
-      )}
-    </>
-  );
+  if (page === "templates") {
+    return (
+      <TemplateGalleryPage
+        onBack={() => setPage("editor")}
+        onSelectTemplate={() => setPage("editor")}
+      />
+    );
+  }
+
+  return <EditorPage onBrowseTemplates={() => setPage("templates")} />;
 }

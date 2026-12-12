@@ -1,9 +1,13 @@
+import { useState } from "react";
 import { ArrowLeft, FileText } from "lucide-react";
 
 import { useCV } from "../context/CVContext";
+import { useLanguage } from "../context/LanguageContext";
 
 import { CV_TEMPLATES } from "../components/templates";
 import TemplateCard from "../components/templates/TemplateCard";
+import TemplatePreviewModal from "../components/templates/TemplatePreviewModal";
+import { createTemplatePreviewCV } from "../data/templatePreviewCV";
 
 interface Props {
   onBack: () => void;
@@ -15,6 +19,18 @@ export default function TemplateGalleryPage({
   onSelectTemplate,
 }: Props) {
   const { cv, updateCV } = useCV();
+  const { t } = useLanguage();
+
+  const getPreviewCV = (templateId: string) =>
+    createTemplatePreviewCV(cv, templateId);
+
+  const [previewTemplateId, setPreviewTemplateId] = useState<string | null>(
+    null,
+  );
+
+  const previewTemplate = CV_TEMPLATES.find(
+    (template) => template.id === previewTemplateId,
+  );
 
   const handleUseTemplate = (templateId: string) => {
     updateCV((current) => ({
@@ -25,6 +41,7 @@ export default function TemplateGalleryPage({
       },
     }));
 
+    setPreviewTemplateId(null);
     onSelectTemplate();
   };
 
@@ -38,7 +55,7 @@ export default function TemplateGalleryPage({
               <FileText size={21} />
             </div>
 
-            <span className="font-bold text-slate-800">CV Builder</span>
+            <span className="font-bold text-slate-800">{t("appTitle")}</span>
           </div>
 
           <button
@@ -47,7 +64,7 @@ export default function TemplateGalleryPage({
             className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100"
           >
             <ArrowLeft size={16} />
-            Back to editor
+            {t("backToEditor")}
           </button>
         </div>
       </header>
@@ -56,12 +73,11 @@ export default function TemplateGalleryPage({
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-8 sm:py-14">
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-slate-800 sm:text-3xl">
-            Choose your CV template
+            {t("templateGalleryTitle")}
           </h1>
 
           <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">
-            Choose a design that matches your professional style. You can change
-            your template anytime without losing your CV data.
+            {t("templateGalleryDescription")}
           </p>
         </div>
 
@@ -70,17 +86,24 @@ export default function TemplateGalleryPage({
             <TemplateCard
               key={template.id}
               template={template}
-              cv={cv}
+              cv={getPreviewCV(template.id)}
               selected={cv.settings.templateId === template.id}
-              onPreview={() => {
-                // Sẽ mở preview chi tiết ở bước tiếp theo.
-                handleUseTemplate(template.id);
-              }}
+              onPreview={() => setPreviewTemplateId(template.id)}
               onUse={() => handleUseTemplate(template.id)}
             />
           ))}
         </div>
       </div>
+
+      {/* PREVIEW MODAL */}
+      {previewTemplate && (
+        <TemplatePreviewModal
+          template={previewTemplate}
+          cv={getPreviewCV(previewTemplate.id)}
+          onClose={() => setPreviewTemplateId(null)}
+          onUse={() => handleUseTemplate(previewTemplate.id)}
+        />
+      )}
     </main>
   );
 }

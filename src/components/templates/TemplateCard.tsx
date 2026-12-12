@@ -21,19 +21,19 @@ export default function TemplateCard({
   return (
     <article className="overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:border-blue-300 hover:shadow-lg">
       {/* TEMPLATE THUMBNAIL */}
-      <div className="relative aspect-[210/297] overflow-hidden bg-slate-100">
+      <div className="relative flex aspect-[210/297] justify-center overflow-hidden bg-slate-100">
         <div
-          className="pointer-events-none absolute left-0 top-0 origin-top-left"
+          className="pointer-events-none absolute left-1/2 top-0 origin-top"
           style={{
             width: "794px",
-            transform: "scale(0.34)",
+            transform: "translateX(-50%) scale(0.34)",
           }}
         >
           <TemplateComponent cv={cv} />
         </div>
 
         {selected && (
-          <span className="absolute right-3 top-3 rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white">
+          <span className="absolute right-3 top-3 z-10 rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white">
             Đang sử dụng
           </span>
         )}
