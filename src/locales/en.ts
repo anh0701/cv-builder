@@ -117,6 +117,9 @@ const en: Record<keyof typeof vi, string> = {
   template_modern: "Modern",
   template_modern_description: "Modern two-column layout.",
   templateSelected: "Currently using",
+  cvRestoreDescription:
+    "Your CV data and template have been restored from the file.",
+  cvRestoreTemplate: "Restored template",
 };
 
 export default en;

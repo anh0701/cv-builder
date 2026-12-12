@@ -4,6 +4,7 @@ import { AlertCircle, CheckCircle2, Download, Upload, X } from "lucide-react";
 import { useCV } from "../context/CVContext";
 import { useLanguage } from "../context/LanguageContext";
 import { createCVFileName, isCVData } from "../types/cvFile";
+import { CV_TEMPLATES } from "./templates";
 import { headerButtonClass } from "./shared/buttonStyles";
 
 type ToastType = "success" | "error";
@@ -11,6 +12,8 @@ type ToastType = "success" | "error";
 interface ToastState {
   type: ToastType;
   message: string;
+  description?: string;
+  templateName?: string;
 }
 
 export default function CVFileActions() {
@@ -25,13 +28,23 @@ export default function CVFileActions() {
 
     const timeout = window.setTimeout(() => {
       setToast(null);
-    }, 3500);
+    }, 4500);
 
     return () => window.clearTimeout(timeout);
   }, [toast]);
 
-  const showToast = (type: ToastType, message: string) => {
-    setToast({ type, message });
+  const showToast = (
+    type: ToastType,
+    message: string,
+    description?: string,
+    templateName?: string,
+  ) => {
+    setToast({
+      type,
+      message,
+      description,
+      templateName,
+    });
   };
 
   // Tải CV dưới dạng JSON.
@@ -86,9 +99,20 @@ export default function CVFileActions() {
         throw new Error("INVALID_CV");
       }
 
+      const templateId = parsed.settings.templateId;
+
+      const selectedTemplate = CV_TEMPLATES.find(
+        (template) => template.id === templateId,
+      );
+
       replaceCV(parsed);
 
-      showToast("success", t("cvRestoreSuccess"));
+      showToast(
+        "success",
+        t("cvRestoreSuccess"),
+        t("cvRestoreDescription"),
+        selectedTemplate?.name ?? templateId,
+      );
     } catch (error) {
       console.error("Lỗi khi mở CV:", error);
 
@@ -167,12 +191,26 @@ export default function CVFileActions() {
                   toast.type === "success" ? "text-green-700" : "text-red-700"
                 }`}
               >
-                {toast.type === "success" ? t("success") : t("errorOccurred")}
-              </p>
-
-              <p className="mt-1 text-xs leading-relaxed text-slate-600">
                 {toast.message}
               </p>
+
+              {toast.description && (
+                <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                  {toast.description}
+                </p>
+              )}
+
+              {toast.templateName && (
+                <div className="mt-2 flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-2">
+                  <span className="text-xs text-slate-500">
+                    {t("cvRestoreTemplate")}:
+                  </span>
+
+                  <span className="text-xs font-semibold text-slate-700">
+                    {toast.templateName}
+                  </span>
+                </div>
+              )}
             </div>
 
             <button

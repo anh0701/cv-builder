@@ -114,6 +114,8 @@ const vi = {
   template_modern: "Modern",
   template_modern_description: "Hiện đại với bố cục hai cột.",
   templateSelected: "Đang sử dụng",
+  cvRestoreDescription: "Dữ liệu CV và mẫu thiết kế đã được khôi phục từ file.",
+  cvRestoreTemplate: "Mẫu thiết kế được khôi phục",
 } as const;
 
 export default vi;
