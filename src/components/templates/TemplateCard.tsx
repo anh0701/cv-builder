@@ -1,6 +1,10 @@
 import type { CVData } from "../../types/cv";
 import type { CVTemplate } from "./index";
 
+import { useLanguage } from "../../context/LanguageContext";
+import vi from "../../locales/vi";
+import en from "../../locales/en";
+
 interface Props {
   template: CVTemplate;
   cv: CVData;
@@ -18,6 +22,9 @@ export default function TemplateCard({
 }: Props) {
   const TemplateComponent = template.component;
 
+  const { language } = useLanguage();
+  const t = language === "vi" ? vi : en;
+
   return (
     <article className="overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:border-blue-300 hover:shadow-lg">
       {/* TEMPLATE THUMBNAIL */}
@@ -34,7 +41,7 @@ export default function TemplateCard({
 
         {selected && (
           <span className="absolute right-3 top-3 z-10 rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white">
-            Đang sử dụng
+            {t.templateSelected}
           </span>
         )}
       </div>
@@ -51,7 +58,7 @@ export default function TemplateCard({
             onClick={onPreview}
             className="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
           >
-            Preview
+            {t.preview}
           </button>
 
           <button
@@ -59,7 +66,7 @@ export default function TemplateCard({
             onClick={onUse}
             className="flex-1 rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
           >
-            Use template
+            {t.useTemplate}
           </button>
         </div>
       </div>

@@ -116,6 +116,7 @@ const en: Record<keyof typeof vi, string> = {
   template_professional_description: "Professional, clear, and balanced.",
   template_modern: "Modern",
   template_modern_description: "Modern two-column layout.",
+  templateSelected: "Currently using",
 };
 
 export default en;

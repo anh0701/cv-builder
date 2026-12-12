@@ -113,6 +113,7 @@ const vi = {
   template_professional_description: "Chuyên nghiệp, rõ ràng và cân đối.",
   template_modern: "Modern",
   template_modern_description: "Hiện đại với bố cục hai cột.",
+  templateSelected: "Đang sử dụng",
 } as const;
 
 export default vi;

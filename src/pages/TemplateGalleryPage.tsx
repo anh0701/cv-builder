@@ -4,7 +4,7 @@ import { ArrowLeft, FileText } from "lucide-react";
 import { useCV } from "../context/CVContext";
 import { useLanguage } from "../context/LanguageContext";
 
-import { CV_TEMPLATES } from "../components/templates";
+import { getCVTemplates } from "../components/templates";
 import TemplateCard from "../components/templates/TemplateCard";
 import TemplatePreviewModal from "../components/templates/TemplatePreviewModal";
 import { createTemplatePreviewCV } from "../data/templatePreviewCV";
@@ -19,7 +19,9 @@ export default function TemplateGalleryPage({
   onSelectTemplate,
 }: Props) {
   const { cv, updateCV } = useCV();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+
+  const templates = getCVTemplates(language);
 
   const getPreviewCV = (templateId: string) =>
     createTemplatePreviewCV(cv, templateId);
@@ -28,7 +30,7 @@ export default function TemplateGalleryPage({
     null,
   );
 
-  const previewTemplate = CV_TEMPLATES.find(
+  const previewTemplate = templates.find(
     (template) => template.id === previewTemplateId,
   );
 
@@ -82,7 +84,7 @@ export default function TemplateGalleryPage({
         </div>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {CV_TEMPLATES.map((template) => (
+          {templates.map((template) => (
             <TemplateCard
               key={template.id}
               template={template}
