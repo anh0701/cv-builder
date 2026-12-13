@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 
 import { useCV } from "../context/CVContext";
 import { getTemplate } from "./templates";
-import { getDefaultPalette } from "./templates/paletteRegistry";
+import { getDefaultPalette } from "../data/palettes";
 
 export default function CVPreview() {
   const { cv } = useCV();

@@ -7,11 +7,10 @@ import type { CVTemplate } from "./index";
 import { useLanguage } from "../../context/LanguageContext";
 import vi from "../../locales/vi";
 import en from "../../locales/en";
-
 import {
   createThemeFromPalette,
   getPalettesByTemplate,
-} from "./paletteRegistry";
+} from "../../data/palettes";
 
 type CVPalette = ReturnType<typeof getPalettesByTemplate>[number];
 

@@ -10,11 +10,10 @@ import TemplateCard from "../components/templates/TemplateCard";
 import TemplatePreviewModal from "../components/templates/TemplatePreviewModal";
 
 import { createTemplatePreviewCV } from "../data/templatePreviewCV";
-
 import {
   createThemeFromPalette,
-  getPalettesByTemplate,
-} from "../components/templates/paletteRegistry";
+  type getPalettesByTemplate,
+} from "../data/palettes";
 
 type CVPalette = ReturnType<typeof getPalettesByTemplate>[number];
 

@@ -8,7 +8,7 @@ import type {
 } from "../types/cv";
 
 import { createDefaultSections, createEmptyCV } from "../data/initialCV";
-import { getDefaultPalette } from "../components/templates/paletteRegistry";
+import { getDefaultPalette } from "../data/palettes";
 
 export const STORAGE_KEY = "cv-builder-data";
 export const STORAGE_VERSION = 3;

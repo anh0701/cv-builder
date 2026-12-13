@@ -22,7 +22,7 @@ import {
   createThemeFromPalette,
   getDefaultPalette,
   getPaletteById,
-} from "../components/templates/paletteRegistry";
+} from "../data/palettes";
 
 // ============================================
 // Actions

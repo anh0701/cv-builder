@@ -3,11 +3,10 @@ import { Check, Palette, Pipette, X } from "lucide-react";
 
 import { useCV } from "../../context/CVContext";
 import { useLanguage } from "../../context/LanguageContext";
-
 import {
   createThemeFromPalette,
   getPalettesByTemplate,
-} from "../templates/paletteRegistry";
+} from "../../data/palettes";
 
 const COLOR_FIELDS = [
   { key: "accent", label: "themeAccent" },
