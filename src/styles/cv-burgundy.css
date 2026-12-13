@@ -1,0 +1,201 @@
+/* =========================================
+   BURGUNDY TEMPLATE
+========================================= */
+
+.cv-burgundy {
+  --cv-accent: #a00046;
+  background: #fff;
+  color: #171717;
+}
+
+/* =========================================
+   LAYOUT
+========================================= */
+
+.cv-burgundy .burgundy-layout {
+  display: grid;
+  grid-template-columns: 62mm minmax(0, 1fr);
+  align-items: stretch;
+  min-height: 297mm;
+}
+
+/* =========================================
+   SIDEBAR BACKGROUND
+========================================= */
+
+.cv-burgundy .burgundy-sidebar {
+  position: relative;
+  isolation: isolate;
+  min-height: 297mm;
+  background: transparent;
+}
+
+/*
+  Mảng Burgundy:
+  - Bắt đầu từ góc trên bên trái.
+  - Đường chéo đi xuống bên phải.
+  - Burgundy nằm phía dưới đường chéo.
+  - Kéo dài đến chân trang.
+*/
+
+.cv-burgundy .burgundy-sidebar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #a00046;
+
+  clip-path: polygon(0 12mm, 100% 55mm, 100% 100%, 0 100%);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.cv-burgundy .cv-header-modern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  min-height: 78mm;
+  height: auto;
+  padding: 19.1mm 5mm 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
+  background: transparent;
+  border: 0;
+  z-index: 2;
+}
+
+.cv-burgundy .cv-avatar {
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+  object-fit: cover;
+
+  border: 3px solid #fff;
+  border-radius: 50%;
+}
+
+/* =========================================
+   NAME & JOB TITLE
+========================================= */
+
+.cv-burgundy .cv-heading {
+  width: 100%;
+  margin-top: 7mm;
+  text-align: center;
+}
+
+.cv-burgundy .cv-heading h1 {
+  color: #fff;
+  font-size: 16pt;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.cv-burgundy .cv-job-title {
+  margin-top: 3mm;
+  color: #fff;
+  font-size: 9.5pt;
+  opacity: 0.9;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   SIDEBAR CONTENT
+========================================= */
+
+.cv-burgundy .burgundy-sidebar-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Toàn bộ chữ trong sidebar màu trắng */
+
+.cv-burgundy .burgundy-sidebar-content,
+.cv-burgundy .burgundy-sidebar-content * {
+  color: #fff !important;
+}
+
+/* Tiêu đề section trong sidebar */
+
+.cv-burgundy .burgundy-sidebar-content h2 {
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Thông tin liên hệ */
+
+.cv-burgundy .burgundy-sidebar .cv-contact {
+  color: #fff;
+}
+
+.cv-burgundy .burgundy-sidebar .cv-contact a {
+  color: #fff !important;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.cv-burgundy .burgundy-main {
+  min-width: 0;
+  background: #fff;
+  color: #171717;
+  padding-top: 35mm;
+}
+
+/* Tiêu đề section bên phải màu Burgundy */
+
+.cv-burgundy .burgundy-main h2 {
+  color: #a00046;
+  border-color: #a00046;
+}
+
+/* Nội dung bên phải màu đen */
+
+.cv-burgundy .burgundy-main p,
+.cv-burgundy .burgundy-main li,
+.cv-burgundy .burgundy-main span {
+  color: #333;
+}
+
+/* Tên công ty, trường học, vị trí */
+
+.cv-burgundy .burgundy-main strong {
+  color: #171717;
+}
+
+/* Link */
+
+.cv-burgundy .burgundy-main a {
+  color: #a00046;
+}
+
+.cv-burgundy .cv-contact .cv-contact-dob,
+.cv-burgundy .cv-contact .cv-contact-nationality {
+  flex-basis: 100%;
+}
+
+@media (max-width: 600px) {
+  .cv-burgundy .burgundy-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-burgundy .burgundy-sidebar {
+    min-height: 297mm;
+  }
+
+  .cv-burgundy .cv-header-modern {
+    width: 100%;
+  }
+}

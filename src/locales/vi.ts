@@ -116,6 +116,8 @@ const vi = {
   templateSelected: "Đang sử dụng",
   cvRestoreDescription: "Dữ liệu CV và mẫu thiết kế đã được khôi phục từ file.",
   cvRestoreTemplate: "Mẫu thiết kế được khôi phục",
+  template_burgundy: "Burgundy",
+  template_burgundy_description: "Thanh lịch, đỏ rượu vang",
 } as const;
 
 export default vi;

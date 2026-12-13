@@ -120,6 +120,8 @@ const en: Record<keyof typeof vi, string> = {
   cvRestoreDescription:
     "Your CV data and template have been restored from the file.",
   cvRestoreTemplate: "Restored template",
+  template_burgundy: "Burgundy",
+  template_burgundy_description: "Elegant burgundy two-column layout",
 };
 
 export default en;
