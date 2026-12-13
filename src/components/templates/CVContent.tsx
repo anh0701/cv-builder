@@ -10,11 +10,13 @@ import MarkdownRenderer from "../editor/MarkdownRenderer";
 interface CVContentProps {
   cv: CVData;
   layout?: "classic" | "professional" | "modern";
+  excludeSectionTypes?: CVSection["type"][];
 }
 
 type Translate = ReturnType<typeof useLanguage>["t"];
 
 const SECTION_TRANSLATION_KEYS = {
+  summary: "summary",
   experience: "experience",
   education: "education",
   skills: "skills",
@@ -107,6 +109,21 @@ function renderSection(
   );
 
   switch (section.type) {
+    case "summary": {
+      if (!cv.personalInfo.summary?.trim()) return null;
+
+      return (
+        <section key={section.id} className={sectionClass}>
+          {heading}
+
+          <MarkdownRenderer
+            content={cv.personalInfo.summary}
+            className={paragraphClass}
+          />
+        </section>
+      );
+    }
+
     case "experience": {
       const items = cv.experiences.filter(
         (item) => item.company || item.position,
@@ -533,26 +550,22 @@ function renderSection(
   }
 }
 
-export default function CVContent({ cv, layout = "classic" }: CVContentProps) {
+export default function CVContent({
+  cv,
+  layout = "classic",
+  excludeSectionTypes = [],
+}: CVContentProps) {
   const { t } = useLanguage();
 
   const sortedSections = [...cv.sections]
-    .filter((section) => section.visible)
+    .filter(
+      (section) =>
+        section.visible && !excludeSectionTypes.includes(section.type),
+    )
     .sort((a, b) => a.order - b.order);
 
   return (
     <div className={`cv-content-${layout}`}>
-      {cv.personalInfo.summary?.trim() && (
-        <section className={sectionClass}>
-          <h2 className={cvSectionHeadingClass}>{t("summary")}</h2>
-
-          <MarkdownRenderer
-            content={cv.personalInfo.summary}
-            className={paragraphClass}
-          />
-        </section>
-      )}
-
       {sortedSections.map((section) => renderSection(section, cv, t))}
     </div>
   );

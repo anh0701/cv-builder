@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import type { CVData } from "../../types/cv";
+import type { CVData, CVSection } from "../../types/cv";
 
 import vi from "../../locales/vi";
 import en from "../../locales/en";
@@ -17,6 +17,10 @@ export interface CVTemplate {
   name: string;
   description: string;
   component: ComponentType<TemplateProps>;
+
+  layout?: {
+    sidebar?: CVSection["type"][];
+  };
 }
 
 export const CV_TEMPLATES: CVTemplate[] = [
@@ -37,6 +41,9 @@ export const CV_TEMPLATES: CVTemplate[] = [
     name: "Modern",
     description: "Hiện đại, bố cục hai cột",
     component: ModernTemplate,
+    layout: {
+      sidebar: ["education", "skills"],
+    },
   },
 ];
 
