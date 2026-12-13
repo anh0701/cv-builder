@@ -7,6 +7,7 @@ import en from "../../locales/en";
 import ClassicTemplate from "./ClassicTemplate";
 import ProfessionalTemplate from "./ProfessionalTemplate";
 import ModernTemplate from "./ModernTemplate";
+import BurgundyTemplate from "./BurgundyTemplate";
 
 interface TemplateProps {
   cv: CVData;
@@ -43,6 +44,15 @@ export const CV_TEMPLATES: CVTemplate[] = [
     component: ModernTemplate,
     layout: {
       sidebar: ["education", "skills"],
+    },
+  },
+  {
+    id: "burgundy",
+    name: "Burgundy",
+    description: "Thanh lịch, tông đỏ rượu vang",
+    component: BurgundyTemplate,
+    layout: {
+      sidebar: ["languages", "skills"],
     },
   },
 ];

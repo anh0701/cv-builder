@@ -16,6 +16,7 @@ import "./styles/cv-classic.css";
 import "./styles/cv-professional.css";
 import "./styles/cv-modern.css";
 import "./styles/cv-print.css";
+import "./styles/cv-burgundy.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
