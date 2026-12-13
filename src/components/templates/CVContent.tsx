@@ -63,21 +63,33 @@ const sectionClass = "mt-6 break-inside-auto first:mt-0";
 
 export const cvSectionHeadingClass =
   "uppercase mb-3 border-b border-slate-300 pb-1.5 text-[11pt] font-bold tracking-wide text-[var(--cv-accent)]";
+
 const itemClass = "mb-4 break-inside-avoid last:mb-0";
 
 const itemHeadingClass = "flex items-baseline justify-between gap-3";
 
-const itemTitleClass = "text-[10pt] font-bold text-slate-900";
+// Tên vị trí, trường học, dự án, chứng chỉ...
+const itemTitleClass = "text-[10pt] font-bold text-[var(--cv-heading)]";
 
-const dateClass = "shrink-0 text-[8.5pt] text-slate-500";
+// Ngày tháng
+const dateClass = "shrink-0 text-[8.5pt] text-[var(--cv-muted)]";
 
-const subtitleClass = "my-1 text-[9pt] text-slate-500";
+// Công ty, chuyên ngành, tổ chức...
+const subtitleClass = "my-1 text-[9pt] text-[var(--cv-muted)]";
 
+// Nội dung mô tả
 const paragraphClass =
-  "mt-1 whitespace-pre-line text-[10pt] leading-relaxed text-slate-700";
+  "mt-1 whitespace-pre-line text-[10pt] leading-relaxed text-[var(--cv-text)]";
 
+// Đường dẫn
 const linkClass =
   "mt-1 inline-block break-all text-[8.5pt] text-[var(--cv-accent)] no-underline hover:underline";
+
+// Màu chữ nội dung
+const bodyTextClass = "text-[var(--cv-text)]";
+
+// Màu chữ tiêu đề nhỏ
+const headingTextClass = "text-[var(--cv-heading)]";
 
 function renderDescription(description: string) {
   if (!description?.trim()) return null;
@@ -159,7 +171,9 @@ function renderSection(
               {renderDescription(item.description)}
 
               {item.achievements && item.achievements.length > 0 && (
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-[10pt] leading-relaxed text-slate-700">
+                <ul
+                  className={`mt-2 list-disc space-y-1 pl-5 text-[10pt] leading-relaxed ${bodyTextClass}`}
+                >
                   {item.achievements
                     .filter(Boolean)
                     .map((achievement, index) => (
@@ -239,16 +253,16 @@ function renderSection(
                 <div key={item.id} className="break-inside-avoid">
                   {item.category.trim() ? (
                     <div className="flex flex-wrap gap-x-2 text-[10pt] leading-relaxed">
-                      <strong className="font-bold text-slate-900">
+                      <strong className={`font-bold ${headingTextClass}`}>
                         {item.category}:
                       </strong>
 
-                      <span className="text-slate-700">
-                        {skills.join(", ")}
-                      </span>
+                      <span className={bodyTextClass}>{skills.join(", ")}</span>
                     </div>
                   ) : (
-                    <ul className="list-disc space-y-1 pl-5 text-[10pt] leading-relaxed text-slate-700">
+                    <ul
+                      className={`list-disc space-y-1 pl-5 text-[10pt] leading-relaxed ${bodyTextClass}`}
+                    >
                       {skills.map((skill, index) => (
                         <li key={`${item.id}-${index}`}>{skill}</li>
                       ))}
@@ -256,7 +270,9 @@ function renderSection(
                   )}
 
                   {item.level && (
-                    <p className="text-[8.5pt] text-slate-500">{item.level}</p>
+                    <p className="text-[8.5pt] text-[var(--cv-muted)]">
+                      {item.level}
+                    </p>
                   )}
                 </div>
               );
@@ -306,7 +322,7 @@ function renderSection(
 
               {item.technologies && item.technologies.length > 0 && (
                 <p className={paragraphClass}>
-                  <strong className="text-slate-900">
+                  <strong className={headingTextClass}>
                     {t("technologies")}:
                   </strong>{" "}
                   {item.technologies.join(", ")}
@@ -331,9 +347,10 @@ function renderSection(
 
           {items.map((item) => (
             <p className={paragraphClass} key={item.id}>
-              <strong className="font-semibold text-slate-900">
+              <strong className={`font-semibold ${headingTextClass}`}>
                 {item.name}
               </strong>
+
               {item.level ? ` — ${item.level}` : ""}
             </p>
           ))}
@@ -504,7 +521,9 @@ function renderSection(
                 {[item.position, item.company].filter(Boolean).join(" · ")}
               </p>
 
-              <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[9pt] text-slate-700">
+              <div
+                className={`mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[9pt] ${bodyTextClass}`}
+              >
                 {item.email && (
                   <a
                     href={`mailto:${item.email}`}

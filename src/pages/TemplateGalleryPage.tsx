@@ -45,6 +45,10 @@ export default function TemplateGalleryPage({
   const getPreviewCV = (templateId: string, palette?: CVPalette | null) => {
     const previewCV = createTemplatePreviewCV(cv, templateId);
 
+    console.log("TEMPLATE:", templateId);
+    console.log("THEME:", previewCV.settings.theme);
+    console.log("PALETTE:", palette?.colors);
+
     if (!palette) return previewCV;
 
     const theme = createThemeFromPalette(palette);

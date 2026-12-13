@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
 import { Check, Palette } from "lucide-react";
 
 import type { CVData, CVTheme } from "../../types/cv";
@@ -7,6 +8,7 @@ import type { CVTemplate } from "./index";
 import { useLanguage } from "../../context/LanguageContext";
 import vi from "../../locales/vi";
 import en from "../../locales/en";
+
 import {
   createThemeFromPalette,
   getPalettesByTemplate,
@@ -73,6 +75,17 @@ export default function TemplateCard({
     },
   };
 
+  // CSS variables cho thumbnail.
+  // Đồng bộ với CVPreview để tất cả template sử dụng cùng hệ màu.
+  const themeStyles = {
+    "--cv-accent": previewTheme.colors.accent,
+    "--cv-sidebar": previewTheme.colors.sidebar,
+    "--cv-background": previewTheme.colors.background,
+    "--cv-text": previewTheme.colors.text,
+    "--cv-heading": previewTheme.colors.heading,
+    "--cv-muted": previewTheme.colors.muted,
+  } as CSSProperties;
+
   // Chọn palette để xem trước.
   const handleSelectPalette = (palette: CVPalette) => {
     setSelectedPaletteId(palette.id);
@@ -91,7 +104,9 @@ export default function TemplateCard({
             transform: "translateX(-50%) scale(0.34)",
           }}
         >
-          <TemplateComponent cv={previewCV} />
+          <div className="cv-theme-preview" style={themeStyles}>
+            <TemplateComponent cv={previewCV} />
+          </div>
         </div>
 
         {/* SELECTED BADGE */}
@@ -113,7 +128,6 @@ export default function TemplateCard({
             aria-expanded={showPalettes}
             className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-white bg-white/95 shadow-lg ring-1 ring-slate-200 transition hover:scale-110 hover:bg-white hover:shadow-xl"
           >
-            {/* CONCENTRIC COLOR CIRCLES */}
             <span className="relative flex h-7 w-7 items-center justify-center overflow-hidden rounded-full">
               <span
                 className="absolute inset-0 rounded-full"
@@ -150,7 +164,6 @@ export default function TemplateCard({
           ========================================= */}
           {showPalettes && (
             <div className="absolute bottom-14 right-0 z-30 w-64 rounded-xl border border-slate-200 bg-white p-3 shadow-xl">
-              {/* POPOVER HEADER */}
               <div className="mb-3 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Palette size={15} className="text-slate-500" />

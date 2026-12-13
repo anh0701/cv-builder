@@ -198,24 +198,17 @@ export function CVProvider({ children }: CVProviderProps) {
   const setTheme = useCallback((theme: CVTheme) => {
     dispatch({
       type: "UPDATE",
-      updater: (current) => {
-        const palette = getPaletteById(
-          current.settings.templateId,
-          theme.paletteId,
-        );
-
-        return {
-          ...current,
-          settings: {
-            ...current.settings,
-            theme: {
-              paletteId: palette ? theme.paletteId : "custom",
-              colors: { ...theme.colors },
-            },
-            accentColor: theme.colors.accent,
+      updater: (current) => ({
+        ...current,
+        settings: {
+          ...current.settings,
+          theme: {
+            paletteId: theme.paletteId,
+            colors: { ...theme.colors },
           },
-        };
-      },
+          accentColor: theme.colors.accent,
+        },
+      }),
     });
   }, []);
 

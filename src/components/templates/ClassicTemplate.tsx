@@ -10,12 +10,19 @@ interface Props {
 }
 
 export default function ClassicTemplate({ cv }: Props) {
+  const colors = cv.settings.theme?.colors;
+
   return (
     <article
       className="cv-paper cv-template cv-classic"
       style={
         {
-          "--cv-accent": cv.settings.accentColor,
+          "--cv-accent": colors?.accent ?? cv.settings.accentColor,
+          "--cv-sidebar": colors?.sidebar ?? cv.settings.accentColor,
+          "--cv-background": colors?.background ?? "#ffffff",
+          "--cv-text": colors?.text ?? "#333333",
+          "--cv-heading": colors?.heading ?? "#263445",
+          "--cv-muted": colors?.muted ?? "#778392",
           fontFamily: cv.settings.fontFamily,
         } as CSSProperties
       }

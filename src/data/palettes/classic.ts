@@ -2,17 +2,31 @@ import { createPalette } from "./helpers";
 
 export const CLASSIC_PALETTES = [
   createPalette("classic", {
-    id: "black-white",
-    name: "Black & White",
+    id: "classic-navy",
+    name: "Classic Navy",
     colors: {
-      accent: "#222222",
-      sidebar: "#222222",
+      accent: "#315F85",
+      sidebar: "#FFFFFF",
       background: "#FFFFFF",
-      text: "#333333",
-      heading: "#111111",
-      muted: "#777777",
+      text: "#34495E",
+      heading: "#193B5A",
+      muted: "#8495A5",
     },
   }),
+
+  createPalette("classic", {
+    id: "black-white",
+    name: "Elegant Monochrome",
+    colors: {
+      accent: "#444444",
+      sidebar: "#FFFFFF",
+      background: "#FFFFFF",
+      text: "#333333",
+      heading: "#171717",
+      muted: "#888888",
+    },
+  }),
+
   createPalette("classic", {
     id: "burgundy",
     name: "Burgundy",
@@ -62,6 +76,58 @@ export const CLASSIC_PALETTES = [
       text: "#333333",
       heading: "#172033",
       muted: "#777777",
+    },
+  }),
+
+  createPalette("classic", {
+    id: "navy-blue",
+    name: "Navy Blue",
+    colors: {
+      accent: "#24527A",
+      sidebar: "#FFFFFF",
+      background: "#FFFFFF",
+      text: "#34495E",
+      heading: "#193B5A",
+      muted: "#8495A5",
+    },
+  }),
+
+  createPalette("classic", {
+    id: "steel-blue",
+    name: "Steel Blue",
+    colors: {
+      accent: "#397A9E",
+      sidebar: "#FFFFFF",
+      background: "#FFFFFF",
+      text: "#34495E",
+      heading: "#24527A",
+      muted: "#8495A5",
+    },
+  }),
+
+  createPalette("classic", {
+    id: "deep-blue",
+    name: "Deep Blue",
+    colors: {
+      accent: "#193B5A",
+      sidebar: "#FFFFFF",
+      background: "#FFFFFF",
+      text: "#34495E",
+      heading: "#122B42",
+      muted: "#8495A5",
+    },
+  }),
+
+  createPalette("classic", {
+    id: "midnight-navy",
+    name: "Midnight Navy",
+    colors: {
+      accent: "#1D4E89",
+      sidebar: "#FFFFFF",
+      background: "#FFFFFF",
+      text: "#263746",
+      heading: "#102A43",
+      muted: "#718096",
     },
   }),
 ];
