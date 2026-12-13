@@ -1,4 +1,16 @@
-import type { CVData, CVSection } from "../types/cv";
+import type { CVData, CVSection, CVTheme } from "../types/cv";
+
+export const DEFAULT_CV_THEME: CVTheme = {
+  paletteId: "default",
+  colors: {
+    accent: "#A00046",
+    sidebar: "#A00046",
+    background: "#FFFFFF",
+    text: "#171717",
+    heading: "#A00046",
+    muted: "#777777",
+  },
+};
 
 export function createId(): string {
   if (
@@ -47,7 +59,7 @@ export function createDefaultSections(): CVSection[] {
 export function createEmptyCV(): CVData {
   return {
     id: createId(),
-    schemaVersion: 2,
+    schemaVersion: 3,
     updatedAt: new Date().toISOString(),
 
     personalInfo: {
@@ -82,9 +94,13 @@ export function createEmptyCV(): CVData {
 
     settings: {
       templateId: "classic",
-      accentColor: "#2563eb",
+      accentColor: DEFAULT_CV_THEME.colors.accent,
       fontFamily: "Arial",
       language: "vi",
+      theme: {
+        ...DEFAULT_CV_THEME,
+        colors: { ...DEFAULT_CV_THEME.colors },
+      },
     },
   };
 }

@@ -1,9 +1,23 @@
+.cv-modern {
+  background: var(--cv-background, #fff);
+  color: var(--cv-text, #333333);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
 .cv-modern > .cv-template-header {
   min-height: 180px;
   padding: 24mm 18mm 18mm;
-  background: var(--cv-accent);
+
+  background: var(--cv-accent, #245b78);
   border: 0;
 }
+
+/* =========================================
+   HEADING
+========================================= */
 
 .cv-modern .cv-heading h1,
 .cv-modern .cv-job-title {
@@ -14,14 +28,45 @@
   opacity: 0.9;
 }
 
+/* =========================================
+   AVATAR
+========================================= */
+
 .cv-modern .cv-avatar {
   width: 100px;
   height: 115px;
+
   border: 3px solid #fff;
   border-radius: 10px;
+}
+
+/* =========================================
+   CONTACT
+========================================= */
+
+.cv-modern .cv-contact {
+  color: var(--cv-muted, #778b98);
 }
 
 .cv-modern .cv-contact .cv-contact-dob,
 .cv-modern .cv-contact .cv-contact-nationality {
   flex-basis: 100%;
+}
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.cv-modern .cv-content {
+  background: var(--cv-background, #fff);
+  color: var(--cv-text, #333333);
+}
+
+.cv-modern .cv-content h2 {
+  color: var(--cv-heading, #20394a);
+  border-color: var(--cv-accent, #245b78);
+}
+
+.cv-modern .cv-content a {
+  color: var(--cv-accent, #245b78);
 }

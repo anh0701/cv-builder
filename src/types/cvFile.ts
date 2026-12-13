@@ -53,8 +53,36 @@ function isArrayOfItems(
   );
 }
 
+function isValidTheme(value: unknown): boolean {
+  if (value === undefined) return true;
+
+  if (!isObject(value)) return false;
+
+  if (typeof value.paletteId !== "string") {
+    return false;
+  }
+
+  if (!isObject(value.colors)) {
+    return false;
+  }
+
+  const colors = value.colors;
+
+  const colorFields = [
+    "accent",
+    "sidebar",
+    "background",
+    "text",
+    "heading",
+    "muted",
+  ];
+
+  return colorFields.every((field) => typeof colors[field] === "string");
+}
+
 function isValidSections(value: unknown): boolean {
   const validTypes: CVSectionType[] = [
+    "summary",
     "experience",
     "education",
     "skills",
@@ -79,15 +107,11 @@ function isValidSections(value: unknown): boolean {
     return false;
   }
 
+  if (!Array.isArray(value)) return false;
+
   const usedTypes = new Set<string>();
 
-  const sections = value;
-
-  if (!Array.isArray(sections)) {
-    return false;
-  }
-
-  return sections.every((section: unknown) => {
+  return value.every((section: unknown) => {
     if (!isObject(section)) return false;
 
     const valid =
@@ -102,18 +126,28 @@ function isValidSections(value: unknown): boolean {
     }
 
     usedTypes.add(section.type as string);
+
     return true;
   });
 }
+
+// =========================================
+// SETTINGS VALIDATION
+// =========================================
 
 function isValidSettings(value: unknown): boolean {
   if (!isObject(value)) return false;
 
   return (
     hasStringFields(value, CV_FIELDS.settings.required) &&
-    (value.language === "vi" || value.language === "en")
+    (value.language === "vi" || value.language === "en") &&
+    isValidTheme(value.theme)
   );
 }
+
+// =========================================
+// EXPERIENCE VALIDATION
+// =========================================
 
 function isValidExperiences(value: unknown): boolean {
   if (!Array.isArray(value)) return false;
@@ -138,6 +172,10 @@ function isValidExperiences(value: unknown): boolean {
   });
 }
 
+// =========================================
+// PROJECT VALIDATION
+// =========================================
+
 function isValidProjects(value: unknown): boolean {
   if (!Array.isArray(value)) return false;
 
@@ -153,6 +191,10 @@ function isValidProjects(value: unknown): boolean {
     );
   });
 }
+
+// =========================================
+// OTHER DATA VALIDATION
+// =========================================
 
 function isValidEducations(value: unknown): boolean {
   return isArrayOfItems(
@@ -192,6 +234,10 @@ function isValidSimpleArray(
   return isArrayOfItems(value, fields.required, fields.optional);
 }
 
+// =========================================
+// MAIN CV VALIDATION
+// =========================================
+
 export function isCVData(value: unknown): value is CVData {
   if (!isObject(value)) {
     console.error("CV JSON không hợp lệ: dữ liệu không phải object.");
@@ -200,7 +246,7 @@ export function isCVData(value: unknown): value is CVData {
 
   const version = value.schemaVersion;
 
-  if (version !== 1 && version !== 2) {
+  if (version !== 1 && version !== 2 && version !== 3) {
     console.error("CV JSON không hợp lệ: schemaVersion không hỗ trợ.");
     return false;
   }
@@ -226,6 +272,10 @@ export function isCVData(value: unknown): value is CVData {
     certifications: isValidCertifications(value.certifications),
   };
 
+  // =========================================
+  // VERSION 1
+  // =========================================
+
   if (version === 1) {
     const isValid = Object.values(commonChecks).every(Boolean);
 
@@ -236,21 +286,30 @@ export function isCVData(value: unknown): value is CVData {
     return isValid;
   }
 
+  // =========================================
+  // VERSION 2 & 3
+  // =========================================
+
   const newSectionChecks = {
     achievements: isValidSimpleArray(
       value.achievements,
       CV_FIELDS.achievements,
     ),
+
     volunteerExperiences: isValidSimpleArray(
       value.volunteerExperiences,
       CV_FIELDS.volunteerExperiences,
     ),
+
     publications: isValidSimpleArray(
       value.publications,
       CV_FIELDS.publications,
     ),
+
     references: isValidSimpleArray(value.references, CV_FIELDS.references),
+
     interests: isValidSimpleArray(value.interests, CV_FIELDS.interests),
+
     sections: isValidSections(value.sections),
   };
 
@@ -262,7 +321,7 @@ export function isCVData(value: unknown): value is CVData {
   const isValid = Object.values(checks).every(Boolean);
 
   if (!isValid) {
-    console.error("CV JSON phiên bản 2 không hợp lệ:", checks);
+    console.error(`CV JSON phiên bản ${version} không hợp lệ:`, checks);
   }
 
   return isValid;
