@@ -121,6 +121,7 @@ export interface CVInterest {
 }
 
 export type CVSectionType =
+  | "summary"
   | "experience"
   | "education"
   | "skills"

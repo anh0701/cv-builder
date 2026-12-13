@@ -17,6 +17,7 @@ export function createDefaultSections(): CVSection[] {
     title: string;
     visible: boolean;
   }[] = [
+    { type: "summary", title: "Giới thiệu bản thân", visible: true },
     { type: "experience", title: "Work Experience", visible: true },
     { type: "education", title: "Education", visible: true },
     { type: "skills", title: "Skills", visible: true },

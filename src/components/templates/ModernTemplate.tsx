@@ -3,6 +3,8 @@ import type { CSSProperties } from "react";
 import type { CVData } from "../../types/cv";
 import { useLanguage } from "../../context/LanguageContext";
 
+import { getTemplate } from "./index";
+
 import CVHeader from "./CVHeader";
 import CVContact from "./CVContact";
 import CVContent, { cvSectionHeadingClass } from "./CVContent";
@@ -13,6 +15,8 @@ interface Props {
 
 export default function ModernTemplate({ cv }: Props) {
   const { t } = useLanguage();
+
+  const sidebarSections = getTemplate("modern").layout?.sidebar ?? [];
 
   return (
     <article
@@ -31,10 +35,22 @@ export default function ModernTemplate({ cv }: Props) {
           <h2 className={cvSectionHeadingClass}>{t("contact")}</h2>
 
           <CVContact info={cv.personalInfo} layout="modern" />
+
+          <CVContent
+            cv={cv}
+            layout="modern"
+            excludeSectionTypes={cv.sections
+              .filter((section) => !sidebarSections.includes(section.type))
+              .map((section) => section.type)}
+          />
         </aside>
 
         <main className="modern-main min-w-0 px-[12mm] pt-[12mm] pb-[18mm] max-[600px]:p-5">
-          <CVContent cv={cv} layout="modern" />
+          <CVContent
+            cv={cv}
+            layout="modern"
+            excludeSectionTypes={sidebarSections}
+          />
         </main>
       </div>
     </article>

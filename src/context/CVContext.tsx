@@ -13,6 +13,16 @@ import { createDefaultSections, createEmptyCV } from "../data/initialCV";
 
 const STORAGE_KEY = "cv-builder-data";
 
+// Tăng version mỗi khi thay đổi cấu trúc dữ liệu lưu trữ.
+// - STORAGE_VERSION: chỉ tăng khi thay đổi định dạng lưu trữ hoặc cần migration dữ liệu.
+// - schemaVersion: tăng khi thay đổi cấu trúc dữ liệu CV.
+const STORAGE_VERSION = 2;
+
+type StoredCV = {
+  version: number;
+  data: unknown;
+};
+
 type CVAction =
   | {
       type: "UPDATE";
@@ -25,6 +35,16 @@ type CVAction =
   | {
       type: "RESET";
     };
+
+interface CVState {
+  cv: CVData;
+  canPersist: boolean;
+}
+
+interface CVLoadResult {
+  cv: CVData;
+  canPersist: boolean;
+}
 
 interface CVContextValue {
   cv: CVData;
@@ -61,69 +81,95 @@ function isCVSectionType(value: unknown): value is CVSectionType {
 }
 
 /**
- * Kiểm tra dữ liệu CV cơ bản.
- * Chấp nhận cả schemaVersion 1 và 2.
- */
-function isCVData(value: unknown): value is Record<string, unknown> {
-  if (!isObject(value)) {
-    return false;
-  }
-
-  return (
-    (value.schemaVersion === 1 || value.schemaVersion === 2) &&
-    typeof value.id === "string" &&
-    typeof value.updatedAt === "string" &&
-    isObject(value.personalInfo) &&
-    isObject(value.settings)
-  );
-}
-
-/**
- * Cấu trúc cũ:
+ * V1 -> V2
+ *
+ * Chuyển đổi cấu trúc Skills cũ:
  * { id, name, level }
  *
- * Cấu trúc mới:
+ * Thành:
  * { id, category, items, level? }
  */
-function migrateSkills(skills: unknown): CVSkill[] {
-  if (!Array.isArray(skills)) {
-    return [];
+function migrateV1ToV2(data: unknown): unknown {
+  if (!isObject(data)) {
+    return data;
   }
 
-  return skills.map((skill, index) => {
-    if (!isObject(skill)) {
-      return {
-        id: `skill-${index}`,
-        category: "",
-        items: "",
-      };
-    }
+  const skills = Array.isArray(data.skills)
+    ? data.skills.map((skill, index) => {
+        if (!isObject(skill)) {
+          return {
+            id: `skill-${index}`,
+            category: "",
+            items: "",
+          };
+        }
 
-    return {
-      id: typeof skill.id === "string" ? skill.id : `skill-${index}`,
+        return {
+          id: typeof skill.id === "string" ? skill.id : `skill-${index}`,
 
-      category: typeof skill.category === "string" ? skill.category : "",
+          category: typeof skill.category === "string" ? skill.category : "",
 
-      items:
-        typeof skill.items === "string"
-          ? skill.items
-          : typeof skill.name === "string"
-            ? skill.name
-            : "",
+          items:
+            typeof skill.items === "string"
+              ? skill.items
+              : typeof skill.name === "string"
+                ? skill.name
+                : "",
 
-      ...(typeof skill.level === "string" ? { level: skill.level } : {}),
-    };
-  });
+          ...(typeof skill.level === "string" ? { level: skill.level } : {}),
+        };
+      })
+    : [];
+
+  return {
+    ...data,
+    schemaVersion: 2,
+    skills,
+  };
 }
 
 /**
- * Chuẩn hóa danh sách section.
+ * Khi có V3, thêm:
  *
- * - Giữ nguyên section đã tồn tại.
- * - Giữ trạng thái visible và order.
- * - Bổ sung section mới nếu chưa có.
- * - Tạo mặc định nếu chưa có sections.
+ * function migrateV2ToV3(data: unknown): unknown {
+ *   ...
+ *
+ *  return {
+ *   ...data,
+ *    schemaVersion: 3,
+ *  };
+ *
+ * }
+ *
  */
+
+function migrateStoredData(data: unknown, version: number): unknown {
+  let currentData = data;
+  let currentVersion = version;
+
+  while (currentVersion < STORAGE_VERSION) {
+    switch (currentVersion) {
+      case 1:
+        currentData = migrateV1ToV2(currentData);
+        break;
+
+      // Khi có V3:
+      // case 2:
+      //   currentData = migrateV2ToV3(currentData);
+      //   break;
+
+      default:
+        throw new Error(
+          `Không tìm thấy migration cho version ${currentVersion}`,
+        );
+    }
+
+    currentVersion++;
+  }
+
+  return currentData;
+}
+
 function normalizeSections(value: unknown): CVSection[] {
   const defaults = createDefaultSections();
 
@@ -171,7 +217,6 @@ function normalizeSections(value: unknown): CVSection[] {
     });
   });
 
-  // Bổ sung những section chưa tồn tại.
   defaults.forEach((section) => {
     if (!usedTypes.has(section.type)) {
       sections.push({
@@ -184,11 +229,12 @@ function normalizeSections(value: unknown): CVSection[] {
   return sections;
 }
 
-/**
- * Chuyển đổi CV từ version 1 hoặc chuẩn hóa version 2.
- */
-function normalizeCVData(data: Record<string, unknown>): CVData {
+function normalizeCVData(data: unknown): CVData {
   const emptyCV = createEmptyCV();
+
+  if (!isObject(data)) {
+    return emptyCV;
+  }
 
   const personalInfo = isObject(data.personalInfo) ? data.personalInfo : {};
 
@@ -217,7 +263,27 @@ function normalizeCVData(data: Record<string, unknown>): CVData {
       ? (data.educations as CVData["educations"])
       : [],
 
-    skills: migrateSkills(data.skills),
+    skills: Array.isArray(data.skills)
+      ? (data.skills.map((skill, index) => {
+          if (!isObject(skill)) {
+            return {
+              id: `skill-${index}`,
+              category: "",
+              items: "",
+            };
+          }
+
+          return {
+            id: typeof skill.id === "string" ? skill.id : `skill-${index}`,
+
+            category: typeof skill.category === "string" ? skill.category : "",
+
+            items: typeof skill.items === "string" ? skill.items : "",
+
+            ...(typeof skill.level === "string" ? { level: skill.level } : {}),
+          };
+        }) as CVSkill[])
+      : [],
 
     projects: Array.isArray(data.projects)
       ? (data.projects as CVData["projects"])
@@ -260,46 +326,131 @@ function normalizeCVData(data: Record<string, unknown>): CVData {
   };
 }
 
-function loadInitialCV(): CVData {
+function loadInitialCV(): CVLoadResult {
+  const fallback = createEmptyCV();
+
   if (typeof window === "undefined") {
-    return createEmptyCV();
+    return {
+      cv: fallback,
+      canPersist: false,
+    };
+  }
+
+  let savedData: string | null;
+
+  try {
+    savedData = localStorage.getItem(STORAGE_KEY);
+  } catch (error) {
+    console.error("Không thể truy cập localStorage:", error);
+
+    return {
+      cv: fallback,
+      canPersist: false,
+    };
+  }
+
+  // Người dùng chưa có dữ liệu.
+  if (!savedData) {
+    return {
+      cv: fallback,
+      canPersist: true,
+    };
   }
 
   try {
-    const savedData = localStorage.getItem(STORAGE_KEY);
+    const parsed: unknown = JSON.parse(savedData);
 
-    if (!savedData) {
-      return createEmptyCV();
+    let version: number;
+    let data: unknown;
+
+    // Định dạng mới: { version, data }
+    if (
+      isObject(parsed) &&
+      typeof parsed.version === "number" &&
+      Number.isInteger(parsed.version) &&
+      "data" in parsed
+    ) {
+      version = parsed.version;
+      data = parsed.data;
+    } else {
+      // Định dạng cũ: CVData được lưu trực tiếp.
+      if (!isObject(parsed)) {
+        throw new Error("Dữ liệu CV không hợp lệ.");
+      }
+
+      data = parsed;
+
+      // Nhận diện version từ schemaVersion cũ.
+      version = parsed.schemaVersion === 2 ? 2 : 1;
     }
 
-    const parsedData: unknown = JSON.parse(savedData);
+    // Không hỗ trợ dữ liệu từ version tương lai.
+    if (version > STORAGE_VERSION) {
+      console.warn(
+        `CV đang ở storage version ${version}, ` +
+          `ứng dụng hiện tại chỉ hỗ trợ version ${STORAGE_VERSION}.`,
+      );
 
-    if (isCVData(parsedData)) {
-      return normalizeCVData(parsedData);
+      return {
+        cv: fallback,
+        canPersist: false,
+      };
     }
+
+    if (version < 1) {
+      throw new Error("Storage version không hợp lệ.");
+    }
+
+    if (!isObject(data)) {
+      throw new Error("Dữ liệu CV không hợp lệ.");
+    }
+
+    // Migration tuần tự.
+    const migratedData = migrateStoredData(data, version);
+
+    // Chuẩn hóa dữ liệu.
+    const cv = normalizeCVData(migratedData);
+
+    return {
+      cv,
+      canPersist: true,
+    };
   } catch (error) {
-    console.error("Không thể đọc dữ liệu CV đã lưu:", error);
-  }
+    console.error("Không thể đọc hoặc migration dữ liệu CV:", error);
 
-  return createEmptyCV();
+    // Không cho phép useEffect ghi đè dữ liệu gốc.
+    return {
+      cv: fallback,
+      canPersist: false,
+    };
+  }
 }
 
-function cvReducer(state: CVData, action: CVAction): CVData {
+function cvReducer(state: CVState, action: CVAction): CVState {
   switch (action.type) {
     case "UPDATE":
       return {
-        ...action.updater(state),
-        updatedAt: new Date().toISOString(),
+        ...state,
+        cv: {
+          ...action.updater(state.cv),
+          updatedAt: new Date().toISOString(),
+        },
       };
 
     case "REPLACE":
-      return normalizeCVData({
-        ...action.cv,
-        updatedAt: new Date().toISOString(),
-      });
+      return {
+        cv: normalizeCVData({
+          ...action.cv,
+          updatedAt: new Date().toISOString(),
+        }),
+        canPersist: true,
+      };
 
     case "RESET":
-      return createEmptyCV();
+      return {
+        cv: createEmptyCV(),
+        canPersist: true,
+      };
 
     default:
       return state;
@@ -315,18 +466,34 @@ interface CVProviderProps {
 }
 
 export function CVProvider({ children }: CVProviderProps) {
-  const [cv, dispatch] = useReducer(cvReducer, undefined, loadInitialCV);
+  const [state, dispatch] = useReducer(cvReducer, undefined, (): CVState =>
+    loadInitialCV(),
+  );
+
+  const { cv, canPersist } = state;
 
   useEffect(() => {
+    if (!canPersist) {
+      return;
+    }
+
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(cv));
+      const storedData: StoredCV = {
+        version: STORAGE_VERSION,
+        data: cv,
+      };
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(storedData));
     } catch (error) {
       console.error("Không thể lưu dữ liệu CV:", error);
     }
-  }, [cv]);
+  }, [cv, canPersist]);
 
   const updateCV = useCallback((updater: (current: CVData) => CVData) => {
-    dispatch({ type: "UPDATE", updater });
+    dispatch({
+      type: "UPDATE",
+      updater,
+    });
   }, []);
 
   const replaceCV = useCallback((newCV: CVData) => {
@@ -337,7 +504,9 @@ export function CVProvider({ children }: CVProviderProps) {
   }, []);
 
   const resetCV = useCallback(() => {
-    dispatch({ type: "RESET" });
+    dispatch({
+      type: "RESET",
+    });
   }, []);
 
   return (
