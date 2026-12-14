@@ -93,3 +93,8 @@
 .cv-content {
   min-width: 0;
 }
+
+.cv-contact .cv-contact-icon {
+  color: var(--cv-accent);
+  flex-shrink: 0;
+}

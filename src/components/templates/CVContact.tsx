@@ -37,21 +37,21 @@ export default function CVContact({
     <div className={`cv-contact cv-contact-${layout}`}>
       {info.email && (
         <a href={`mailto:${info.email}`}>
-          <Mail size={13} />
+          <Mail className="cv-contact-icon" size={13} />
           <span>{info.email}</span>
         </a>
       )}
 
       {info.phone && (
         <a href={`tel:${info.phone}`}>
-          <Phone size={13} />
+          <Phone className="cv-contact-icon" size={13} />
           <span>{info.phone}</span>
         </a>
       )}
 
       {info.address && (
         <span>
-          <MapPin size={13} />
+          <MapPin className="cv-contact-icon" size={13} />
           <span>{info.address}</span>
         </span>
       )}
@@ -62,7 +62,7 @@ export default function CVContact({
           target="_blank"
           rel="noopener noreferrer"
         >
-          <Globe size={13} />
+          <Globe className="cv-contact-icon" size={13} />
           <span>{info.website}</span>
         </a>
       )}
@@ -73,21 +73,21 @@ export default function CVContact({
           target="_blank"
           rel="noopener noreferrer"
         >
-          <Link size={13} />
+          <Link className="cv-contact-icon" size={13} />
           <span>{info.linkedIn}</span>
         </a>
       )}
 
       {info.dateOfBirth && (
         <span className="cv-contact-dob">
-          <CalendarDays size={13} />
+          <CalendarDays className="cv-contact-icon" size={13} />
           <span>{formatDate(info.dateOfBirth)}</span>
         </span>
       )}
 
       {info.nationality && (
         <span className="cv-contact-nationality">
-          <Globe2 size={13} />
+          <Globe2 className="cv-contact-icon" size={13} />
           <span>{info.nationality}</span>
         </span>
       )}
