@@ -4,10 +4,18 @@ import { ArrowLeft, FileText } from "lucide-react";
 import { useCV } from "../context/CVContext";
 import { useLanguage } from "../context/LanguageContext";
 
-import { getCVTemplates } from "../components/templates";
+import { getCVTemplates, type CVTemplate } from "../components/templates";
+
 import TemplateCard from "../components/templates/TemplateCard";
 import TemplatePreviewModal from "../components/templates/TemplatePreviewModal";
+
 import { createTemplatePreviewCV } from "../data/templatePreviewCV";
+import {
+  createThemeFromPalette,
+  type getPalettesByTemplate,
+} from "../data/palettes";
+
+type CVPalette = ReturnType<typeof getPalettesByTemplate>[number];
 
 interface Props {
   onBack: () => void;
@@ -23,28 +31,67 @@ export default function TemplateGalleryPage({
 
   const templates = getCVTemplates(language);
 
-  const getPreviewCV = (templateId: string) =>
-    createTemplatePreviewCV(cv, templateId);
-
   const [previewTemplateId, setPreviewTemplateId] = useState<string | null>(
     null,
   );
+
+  const [previewPalette, setPreviewPalette] = useState<CVPalette | null>(null);
 
   const previewTemplate = templates.find(
     (template) => template.id === previewTemplateId,
   );
 
-  const handleUseTemplate = (templateId: string) => {
+  // Tạo CV xem trước theo template và palette được chọn.
+  const getPreviewCV = (templateId: string, palette?: CVPalette | null) => {
+    const previewCV = createTemplatePreviewCV(cv, templateId);
+
+    console.log("TEMPLATE:", templateId);
+    console.log("THEME:", previewCV.settings.theme);
+    console.log("PALETTE:", palette?.colors);
+
+    if (!palette) return previewCV;
+
+    const theme = createThemeFromPalette(palette);
+
+    return {
+      ...previewCV,
+      settings: {
+        ...previewCV.settings,
+        templateId,
+        theme,
+        accentColor: theme.colors.accent,
+      },
+    };
+  };
+
+  // Áp dụng template và palette vào CV thật.
+  const handleUseTemplate = (templateId: string, palette: CVPalette) => {
+    const theme = createThemeFromPalette(palette);
+
     updateCV((current) => ({
       ...current,
       settings: {
         ...current.settings,
         templateId,
+        theme,
+        accentColor: theme.colors.accent,
       },
     }));
 
     setPreviewTemplateId(null);
+    setPreviewPalette(null);
+
     onSelectTemplate();
+  };
+
+  const handlePreview = (template: CVTemplate, palette: CVPalette) => {
+    setPreviewPalette(palette);
+    setPreviewTemplateId(template.id);
+  };
+
+  const handleClosePreview = () => {
+    setPreviewTemplateId(null);
+    setPreviewPalette(null);
   };
 
   return (
@@ -90,20 +137,20 @@ export default function TemplateGalleryPage({
               template={template}
               cv={getPreviewCV(template.id)}
               selected={cv.settings.templateId === template.id}
-              onPreview={() => setPreviewTemplateId(template.id)}
-              onUse={() => handleUseTemplate(template.id)}
+              onPreview={(palette) => handlePreview(template, palette)}
+              onUse={(palette) => handleUseTemplate(template.id, palette)}
             />
           ))}
         </div>
       </div>
 
       {/* PREVIEW MODAL */}
-      {previewTemplate && (
+      {previewTemplate && previewPalette && (
         <TemplatePreviewModal
           template={previewTemplate}
-          cv={getPreviewCV(previewTemplate.id)}
-          onClose={() => setPreviewTemplateId(null)}
-          onUse={() => handleUseTemplate(previewTemplate.id)}
+          cv={getPreviewCV(previewTemplate.id, previewPalette)}
+          onClose={handleClosePreview}
+          onUse={() => handleUseTemplate(previewTemplate.id, previewPalette)}
         />
       )}
     </main>

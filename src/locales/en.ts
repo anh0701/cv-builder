@@ -122,6 +122,24 @@ const en: Record<keyof typeof vi, string> = {
   cvRestoreTemplate: "Restored template",
   template_burgundy: "Burgundy",
   template_burgundy_description: "Elegant burgundy two-column layout",
+  themePickerButton: "Colors",
+  themePickerTitle: "Customize CV Colors",
+  themePickerDescription: "Change the colors of your current CV template",
+  themePalettes: "Palettes",
+  themeColors: "Custom Colors",
+  themeAccent: "Accent color",
+  themeSidebar: "Sidebar color",
+  themeBackground: "Background color",
+  themeText: "Body text color",
+  themeHeading: "Heading color",
+  themeMuted: "Muted color",
+  themeCustomHint:
+    "Editing an individual color switches the palette to custom mode. Your selected colors will remain saved in your CV.",
+  themeClose: "Close color picker",
+
+  cvRestoreTemplateChanged: "Your CV was restored with a different template.",
+  cvRestorePreviousTemplate: "Previous template",
+  cvRestoreNewTemplate: "Restored template",
 };
 
 export default en;

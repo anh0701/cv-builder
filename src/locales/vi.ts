@@ -118,6 +118,24 @@ const vi = {
   cvRestoreTemplate: "Mẫu thiết kế được khôi phục",
   template_burgundy: "Burgundy",
   template_burgundy_description: "Thanh lịch, đỏ rượu vang",
+  themePickerButton: "Màu sắc",
+  themePickerTitle: "Tùy chỉnh màu CV",
+  themePickerDescription: "Thay đổi màu sắc mẫu CV hiện tại",
+  themePalettes: "Bảng màu",
+  themeColors: "Tùy chỉnh màu",
+  themeAccent: "Màu chủ đạo",
+  themeSidebar: "Màu sidebar",
+  themeBackground: "Màu nền",
+  themeText: "Màu nội dung",
+  themeHeading: "Màu tiêu đề",
+  themeMuted: "Màu phụ",
+  themeCustomHint:
+    "Khi chỉnh từng màu, bảng màu sẽ chuyển sang chế độ tùy chỉnh. Các màu bạn chọn vẫn được lưu trong CV.",
+  themeClose: "Đóng bảng chọn màu",
+
+  cvRestoreTemplateChanged: "CV đã được khôi phục với mẫu thiết kế khác.",
+  cvRestorePreviousTemplate: "Mẫu trước đó",
+  cvRestoreNewTemplate: "Mẫu được khôi phục",
 } as const;
 
 export default vi;

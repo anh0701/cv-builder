@@ -1,13 +1,17 @@
 .cv-paper {
   --cv-accent: #2563eb;
+  --cv-background: #ffffff;
+  --cv-text: #1e293b;
+  --cv-heading: #0f172a;
+  --cv-muted: #64748b;
 
   width: 210mm;
   min-height: 297mm;
   margin: 0 auto;
   padding: 18mm 17mm;
   overflow-wrap: anywhere;
-  background: #fff;
-  color: #1e293b;
+  background: var(--cv-background);
+  color: var(--cv-text);
   font-size: 10pt;
   line-height: 1.55;
   box-shadow: 0 4px 20px rgb(15 23 42 / 10%);
@@ -47,7 +51,7 @@
 
 .cv-heading h1 {
   margin: 0;
-  color: #0f172a;
+  color: var(--cv-heading);
   font-size: 25pt;
   font-weight: 700;
   line-height: 1.2;
@@ -65,7 +69,6 @@
   flex-wrap: wrap;
   gap: 9px 18px;
   padding: 14px 0;
-  /* border-bottom: 1px solid #e2e8f0; */
 }
 
 .cv-contact a,
@@ -73,7 +76,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #475569;
+  color: var(--cv-muted);
   font-size: 8.5pt;
   text-decoration: none;
 }

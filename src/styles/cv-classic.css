@@ -1,3 +1,8 @@
+.cv-classic {
+  background: var(--cv-background, #fff);
+  color: var(--cv-text, #333333);
+}
+
 .cv-classic .cv-template-header {
   display: flex;
   flex-direction: column;
@@ -7,7 +12,7 @@
   min-height: auto;
   padding: 5mm 18mm 0;
 
-  background: #fff;
+  background: var(--cv-background, #fff);
   border: none;
   text-align: center;
 }
@@ -19,7 +24,7 @@
 
 .cv-classic .cv-heading h1 {
   margin: 0;
-  color: #172033;
+  color: var(--cv-heading, #172033);
   font-size: 28pt;
   font-weight: 750;
   line-height: 1.2;
@@ -29,7 +34,7 @@
 
 .cv-classic .cv-job-title {
   margin: 6px 0 0;
-  color: var(--cv-accent);
+  color: var(--cv-accent, #a00046);
   font-size: 12pt;
   font-weight: 600;
   letter-spacing: 0.5px;
@@ -38,9 +43,34 @@
 .cv-classic .cv-contact {
   margin: 6px 0 32px 0;
   padding: 0 18mm;
+
   display: flex;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
+
   text-align: center;
+  color: var(--cv-muted, #777777);
+}
+
+.cv-theme-preview .cv-classic {
+  background: var(--cv-background, #fff);
+  color: var(--cv-text, #34495e);
+}
+
+.cv-theme-preview .cv-classic .cv-section-heading,
+.cv-theme-preview .cv-classic h2 {
+  color: var(--cv-accent, #315f85);
+}
+
+.cv-theme-preview .cv-classic strong {
+  color: var(--cv-heading, #193b5a);
+}
+
+.cv-theme-preview .cv-classic p {
+  color: var(--cv-text, #34495e);
+}
+
+.cv-theme-preview .cv-classic .cv-date {
+  color: var(--cv-muted, #8495a5);
 }

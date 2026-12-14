@@ -147,11 +147,12 @@ export interface CVSettings {
   accentColor: string;
   fontFamily: string;
   language: "vi" | "en";
+  theme?: CVTheme;
 }
 
 export interface CVData {
   id: string;
-  schemaVersion: 2;
+  schemaVersion: 3;
   updatedAt: string;
 
   personalInfo: CVPersonalInfo;
@@ -174,4 +175,18 @@ export interface CVData {
   sections: CVSection[];
 
   settings: CVSettings;
+}
+
+export interface CVThemeColors {
+  accent: string;
+  sidebar: string;
+  background: string;
+  text: string;
+  heading: string;
+  muted: string;
+}
+
+export interface CVTheme {
+  paletteId: string;
+  colors: CVThemeColors;
 }

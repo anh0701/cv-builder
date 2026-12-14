@@ -1,5 +1,6 @@
 import { useLanguage } from "../../context/LanguageContext";
 import CVPreview from "../CVPreview";
+import ThemePicker from "../editor/ThemePicker";
 
 export default function PreviewPanel() {
   const { t } = useLanguage();
@@ -15,9 +16,13 @@ export default function PreviewPanel() {
           </p>
         </div>
 
-        <span className="whitespace-nowrap rounded-full bg-green-100 px-3 py-1.5 text-[11px] font-medium text-green-700">
-          {t("autoSaved")}
-        </span>
+        <div className="flex shrink-0 items-center gap-2">
+          <ThemePicker />
+
+          <span className="whitespace-nowrap rounded-full bg-green-100 px-3 py-1.5 text-[11px] font-medium text-green-700">
+            {t("autoSaved")}
+          </span>
+        </div>
       </div>
 
       <div className="preview-stage min-h-[500px] min-w-0 flex-1 overflow-auto rounded-xl bg-slate-200 p-2 sm:p-6 min-[1001px]:min-h-0">

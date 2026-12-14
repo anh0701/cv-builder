@@ -1,28 +1,36 @@
-/* Professional template */
+/* =========================================
+   PROFESSIONAL TEMPLATE
+========================================= */
 
 .cv-professional {
   padding-top: 22mm;
+
+  background: var(--cv-background, #fff);
+  color: var(--cv-text, #333333);
 }
 
-/* Header */
-.cv-professional .cv-template-header {
-  padding-bottom: 10px;
-  border-bottom: 0;
-}
+/* =========================================
+   HEADER
+========================================= */
 
-/* Professional template */
-
-.cv-professional {
-  padding-top: 22mm;
-}
-
-/* Header */
 .cv-professional .cv-template-header {
   padding-bottom: 0;
   border-bottom: 0;
+  background: var(--cv-background, #fff);
 }
 
-/* Contact */
+.cv-professional .cv-heading h1 {
+  color: var(--cv-heading, #263445);
+}
+
+.cv-professional .cv-job-title {
+  color: var(--cv-accent, #24476b);
+}
+
+/* =========================================
+   CONTACT
+========================================= */
+
 .cv-professional .cv-contact {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -36,6 +44,7 @@
   margin-top: 8px;
 
   border: 0;
+  color: var(--cv-muted, #778392);
 }
 
 .cv-professional .cv-contact > * {
@@ -44,7 +53,43 @@
   overflow-wrap: anywhere;
 }
 
-/* Content spacing */
+/* =========================================
+   CONTENT
+========================================= */
+
 .cv-professional .cv-content-professional {
   margin-top: 32px;
+  color: var(--cv-text, #333333);
+}
+
+/* Section headings */
+
+.cv-professional .cv-content-professional h2 {
+  color: var(--cv-accent, #24476b);
+  border-color: var(--cv-accent, #24476b);
+}
+
+/* Section content */
+
+.cv-professional .cv-content-professional p,
+.cv-professional .cv-content-professional li {
+  color: var(--cv-text, #333333);
+}
+
+/* Links */
+
+.cv-professional .cv-content-professional a {
+  color: var(--cv-accent, #24476b);
+}
+
+/* Muted information */
+
+.cv-professional .cv-content-professional small {
+  color: var(--cv-muted, #778392);
+}
+
+/* Sidebar */
+
+.cv-professional .cv-sidebar {
+  background: var(--cv-sidebar, var(--cv-accent, #24476b));
 }
