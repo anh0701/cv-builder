@@ -7,7 +7,8 @@ import { getTemplate } from "./index";
 
 import CVHeader from "./CVHeader";
 import CVContact from "./CVContact";
-import CVContent, { cvSectionHeadingClass } from "./CVContent";
+import { cvSectionHeadingClass } from "./CVContent/styles";
+import CVContent from "./CVContent";
 
 interface Props {
   cv: CVData;

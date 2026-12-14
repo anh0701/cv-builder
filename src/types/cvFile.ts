@@ -327,12 +327,21 @@ export function isCVData(value: unknown): value is CVData {
   return isValid;
 }
 
-export function createCVFileName(name: string): string {
-  const safeName = name
+function sanitizeText(text: string): string {
+  return text
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-zA-Z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
+}
 
-  return `${safeName || "My-CV"}.json`;
+export function createCVFileName(name: string, role?: string): string {
+  const safeName = sanitizeText(name);
+  const safeRole = role ? sanitizeText(role) : "";
+
+  const fileName = [safeName, safeRole].filter(Boolean).join("-");
+
+  return `${fileName || "My-CV"}.json`;
 }
