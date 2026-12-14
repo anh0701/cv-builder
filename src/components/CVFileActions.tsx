@@ -60,7 +60,10 @@ export default function CVFileActions() {
       const link = document.createElement("a");
 
       link.href = url;
-      link.download = createCVFileName(cv.personalInfo.fullName);
+      link.download = createCVFileName(
+        cv.personalInfo.fullName,
+        cv.personalInfo.jobTitle,
+      );
 
       document.body.appendChild(link);
       link.click();
