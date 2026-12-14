@@ -65,7 +65,7 @@
 /* Section headings */
 
 .cv-professional .cv-content-professional h2 {
-  color: var(--cv-heading, #263445);
+  color: var(--cv-accent, #24476b);
   border-color: var(--cv-accent, #24476b);
 }
 
