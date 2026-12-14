@@ -74,3 +74,34 @@
 .cv-theme-preview .cv-classic .cv-date {
   color: var(--cv-muted, #8495a5);
 }
+
+/* Body text */
+.cv-classic .cv-content {
+  color: var(--cv-text, #333333);
+}
+
+.cv-classic .cv-content p,
+.cv-classic .cv-content li,
+.cv-classic .cv-content blockquote,
+.cv-classic .cv-content td {
+  color: var(--cv-text, #333333);
+}
+
+/* Heading */
+.cv-classic .cv-content h1,
+.cv-classic .cv-content h2,
+.cv-classic .cv-content h3,
+.cv-classic .cv-content h4 {
+  color: var(--cv-accent, #a00046);
+}
+
+/* Strong text */
+.cv-classic .cv-content strong,
+.cv-classic .cv-content b {
+  color: inherit;
+}
+
+/* Date */
+.cv-classic .cv-content .cv-date {
+  color: var(--cv-muted, #778392);
+}

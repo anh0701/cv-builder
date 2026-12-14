@@ -18,10 +18,7 @@ import {
   STORAGE_VERSION,
   type StoredCV,
 } from "./cvStorage";
-import {
-  createThemeFromPalette,
-  getDefaultPalette,
-} from "../data/palettes";
+import { createThemeFromPalette, getDefaultPalette } from "../data/palettes";
 
 // ============================================
 // Actions

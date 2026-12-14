@@ -98,3 +98,53 @@
   color: var(--cv-accent);
   flex-shrink: 0;
 }
+
+/* ============================================
+   CV MARKDOWN THEME COLORS
+============================================ */
+
+/* Body text */
+.cv-paper .markdown-content,
+.cv-paper .markdown-content .cv-markdown-body {
+  color: var(--cv-text);
+}
+
+/* Paragraph */
+.cv-paper .markdown-content p {
+  color: var(--cv-text);
+}
+
+/* Lists */
+.cv-paper .markdown-content ul,
+.cv-paper .markdown-content ol,
+.cv-paper .markdown-content li {
+  color: var(--cv-text);
+}
+
+/* Bold and Markdown headings */
+.cv-paper .markdown-content .cv-markdown-heading {
+  color: var(--cv-heading);
+}
+
+/* Blockquote */
+.cv-paper .markdown-content .cv-markdown-muted {
+  color: var(--cv-muted);
+  border-color: var(--cv-accent);
+}
+
+/* Links */
+.cv-paper .markdown-content .cv-markdown-link {
+  color: var(--cv-accent);
+}
+
+/* Inline code */
+.cv-paper .markdown-content .cv-markdown-code {
+  color: var(--cv-heading);
+  background: var(--cv-background);
+  border: 1px solid var(--cv-muted);
+}
+
+/* Divider */
+.cv-paper .markdown-content .cv-markdown-divider {
+  border-color: var(--cv-muted);
+}
