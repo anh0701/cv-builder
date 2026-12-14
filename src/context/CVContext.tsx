@@ -21,7 +21,6 @@ import {
 import {
   createThemeFromPalette,
   getDefaultPalette,
-  getPaletteById,
 } from "../data/palettes";
 
 // ============================================
