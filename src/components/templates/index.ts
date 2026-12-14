@@ -43,7 +43,7 @@ export const CV_TEMPLATES: CVTemplate[] = [
     description: "Hiện đại, bố cục hai cột",
     component: ModernTemplate,
     layout: {
-      sidebar: ["education", "skills"],
+      sidebar: ["languages", "skills", "interests", "references"],
     },
   },
   {
@@ -52,7 +52,7 @@ export const CV_TEMPLATES: CVTemplate[] = [
     description: "Thanh lịch, tông đỏ rượu vang",
     component: BurgundyTemplate,
     layout: {
-      sidebar: ["languages", "skills"],
+      sidebar: ["languages", "skills", "interests", "references"],
     },
   },
 ];
