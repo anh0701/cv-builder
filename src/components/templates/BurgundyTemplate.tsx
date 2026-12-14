@@ -35,7 +35,11 @@ export default function BurgundyTemplate({ cv }: Props) {
     >
       <div className="burgundy-layout grid min-h-[250mm] grid-cols-[62mm_minmax(0,1fr)] items-stretch max-[600px]:grid-cols-1">
         <aside className="burgundy-sidebar relative min-w-0 px-[10mm] pt-[92mm] pb-[18mm] max-[600px]:px-5">
-          <CVHeader info={cv.personalInfo} layout="modern" />
+          <CVHeader
+            info={cv.personalInfo}
+            layout="modern"
+            templateId="burgundy"
+          />
 
           <div className="burgundy-sidebar-content relative z-10">
             <h2 className={cvSectionHeadingClass}>{t("contact")}</h2>

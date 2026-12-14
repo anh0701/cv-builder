@@ -206,3 +206,18 @@
     width: 100%;
   }
 }
+
+.cv-avatar-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3e8e8;
+  color: var(--cv-accent, #800020);
+  border-radius: 50%;
+}
+
+.cv-avatar-placeholder svg {
+  width: 55%;
+  height: 55%;
+  stroke-width: 1.5;
+}
