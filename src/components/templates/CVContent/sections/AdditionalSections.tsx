@@ -100,7 +100,7 @@ export default function AdditionalSections({
                 {item.email && (
                   <a
                     href={`mailto:${item.email}`}
-                    className="break-all text-[var(--cv-accent)] no-underline hover:underline"
+                    className="break-all text-[var(--cv-text)] hover:text-[var(--cv-accent)] no-underline hover:underline"
                   >
                     {item.email}
                   </a>

@@ -11,6 +11,7 @@ export const MODERN_PALETTES = [
       text: "#333333",
       heading: "#20394A",
       muted: "#778B98",
+      subtitle: "#527487",
     },
   }),
 
@@ -24,6 +25,7 @@ export const MODERN_PALETTES = [
       text: "#333333",
       heading: "#472333",
       muted: "#947B84",
+      subtitle: "#865366",
     },
   }),
 
@@ -37,6 +39,7 @@ export const MODERN_PALETTES = [
       text: "#333333",
       heading: "#203D32",
       muted: "#7C9085",
+      subtitle: "#55796A",
     },
   }),
 
@@ -50,6 +53,7 @@ export const MODERN_PALETTES = [
       text: "#333333",
       heading: "#242D42",
       muted: "#81899B",
+      subtitle: "#626F89",
     },
   }),
 ];

@@ -15,6 +15,7 @@ const COLOR_FIELDS = [
   { key: "text", label: "themeText" },
   { key: "heading", label: "themeHeading" },
   { key: "muted", label: "themeMuted" },
+  { key: "subtitle", label: "themeSubtitle" },
 ] as const;
 
 type Tab = "palettes" | "colors";
@@ -151,6 +152,7 @@ export default function ThemePicker() {
                               palette.colors.heading,
                               palette.colors.text,
                               palette.colors.muted,
+                              palette.colors.subtitle,
                             ].map((color, index) => (
                               <span
                                 key={`${color}-${index}`}

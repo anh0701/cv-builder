@@ -11,6 +11,7 @@ export const BURGUNDY_PALETTES = [
       text: "#333333",
       heading: "#A00046",
       muted: "#888888",
+      subtitle: "#87516A",
     },
   }),
 
@@ -24,6 +25,7 @@ export const BURGUNDY_PALETTES = [
       text: "#333333",
       heading: "#245B78",
       muted: "#888888",
+      subtitle: "#527487",
     },
   }),
 
@@ -37,6 +39,7 @@ export const BURGUNDY_PALETTES = [
       text: "#333333",
       heading: "#28634F",
       muted: "#888888",
+      subtitle: "#557A6D",
     },
   }),
 
@@ -50,6 +53,7 @@ export const BURGUNDY_PALETTES = [
       text: "#333333",
       heading: "#454078",
       muted: "#888888",
+      subtitle: "#68638B",
     },
   }),
 ];

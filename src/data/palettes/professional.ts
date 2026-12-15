@@ -11,6 +11,7 @@ export const PROFESSIONAL_PALETTES = [
       text: "#333333",
       heading: "#263445",
       muted: "#778392",
+      subtitle: "#526579",
     },
   }),
 
@@ -24,6 +25,7 @@ export const PROFESSIONAL_PALETTES = [
       text: "#333333",
       heading: "#263445",
       muted: "#89939E",
+      subtitle: "#647B91",
     },
   }),
 
@@ -37,6 +39,7 @@ export const PROFESSIONAL_PALETTES = [
       text: "#333333",
       heading: "#263445",
       muted: "#778A80",
+      subtitle: "#477B68",
     },
   }),
 
@@ -50,6 +53,7 @@ export const PROFESSIONAL_PALETTES = [
       text: "#333333",
       heading: "#352A38",
       muted: "#8D7E8B",
+      subtitle: "#795F76",
     },
   }),
 ];

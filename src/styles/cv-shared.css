@@ -148,3 +148,8 @@
 .cv-paper .markdown-content .cv-markdown-divider {
   border-color: var(--cv-muted);
 }
+
+/* Subtitle - thông tin phụ */
+.cv-content .cv-subtitle {
+  color: var(--cv-muted, #778392);
+}

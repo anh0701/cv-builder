@@ -1,7 +1,15 @@
+/* =========================================
+   CLASSIC TEMPLATE
+========================================= */
+
 .cv-classic {
-  background: var(--cv-background, #fff);
+  background: var(--cv-background, #ffffff);
   color: var(--cv-text, #333333);
 }
+
+/* =========================================
+   HEADER
+========================================= */
 
 .cv-classic .cv-template-header {
   display: flex;
@@ -12,7 +20,7 @@
   min-height: auto;
   padding: 5mm 18mm 0;
 
-  background: var(--cv-background, #fff);
+  background: var(--cv-background, #ffffff);
   border: none;
   text-align: center;
 }
@@ -40,6 +48,10 @@
   letter-spacing: 0.5px;
 }
 
+/* =========================================
+   CONTACT
+========================================= */
+
 .cv-classic .cv-contact {
   margin: 6px 0 32px 0;
   padding: 0 18mm;
@@ -50,11 +62,72 @@
   flex-wrap: wrap;
 
   text-align: center;
-  color: var(--cv-muted, #777777);
+  color: var(--cv-muted, #778392);
 }
 
+/* =========================================
+   BODY
+========================================= */
+
+.cv-classic .cv-content {
+  color: var(--cv-text, #333333);
+}
+
+/* Body text */
+.cv-classic .cv-content p:not(.cv-subtitle):not(.cv-date),
+.cv-classic .cv-content li,
+.cv-classic .cv-content blockquote,
+.cv-classic .cv-content td {
+  color: var(--cv-text, #333333);
+}
+
+/* Subtitle */
+.cv-classic .cv-content .cv-subtitle {
+  color: var(--cv-subtitle, var(--cv-muted, #778392));
+}
+
+/* =========================================
+   DATE
+========================================= */
+
+.cv-classic .cv-content .cv-date {
+  color: var(--cv-muted, #778392);
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.cv-classic .cv-content h1,
+.cv-classic .cv-content h2,
+.cv-classic .cv-content h3,
+.cv-classic .cv-content h4 {
+  color: var(--cv-accent, #a00046);
+}
+
+/* =========================================
+   ITEM HEADING
+========================================= */
+
+.cv-classic .cv-content strong,
+.cv-classic .cv-content b {
+  color: inherit;
+}
+
+/* =========================================
+   LINKS
+========================================= */
+
+.cv-classic .cv-content a {
+  color: var(--cv-accent, #a00046);
+}
+
+/* =========================================
+   THEME PREVIEW
+========================================= */
+
 .cv-theme-preview .cv-classic {
-  background: var(--cv-background, #fff);
+  background: var(--cv-background, #ffffff);
   color: var(--cv-text, #34495e);
 }
 
@@ -67,41 +140,14 @@
   color: var(--cv-heading, #193b5a);
 }
 
-.cv-theme-preview .cv-classic p {
+.cv-theme-preview .cv-classic p:not(.cv-subtitle):not(.cv-date) {
   color: var(--cv-text, #34495e);
+}
+
+.cv-theme-preview .cv-classic .cv-subtitle {
+  color: var(--cv-subtitle, var(--cv-muted, #778392));
 }
 
 .cv-theme-preview .cv-classic .cv-date {
   color: var(--cv-muted, #8495a5);
-}
-
-/* Body text */
-.cv-classic .cv-content {
-  color: var(--cv-text, #333333);
-}
-
-.cv-classic .cv-content p,
-.cv-classic .cv-content li,
-.cv-classic .cv-content blockquote,
-.cv-classic .cv-content td {
-  color: var(--cv-text, #333333);
-}
-
-/* Heading */
-.cv-classic .cv-content h1,
-.cv-classic .cv-content h2,
-.cv-classic .cv-content h3,
-.cv-classic .cv-content h4 {
-  color: var(--cv-accent, #a00046);
-}
-
-/* Strong text */
-.cv-classic .cv-content strong,
-.cv-classic .cv-content b {
-  color: inherit;
-}
-
-/* Date */
-.cv-classic .cv-content .cv-date {
-  color: var(--cv-muted, #778392);
 }
