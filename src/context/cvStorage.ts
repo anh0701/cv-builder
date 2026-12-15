@@ -101,6 +101,11 @@ function normalizeTheme(
 
     muted:
       typeof rawColors.muted === "string" ? rawColors.muted : defaults.muted,
+
+    subtitle:
+      typeof rawColors.subtitle === "string"
+        ? rawColors.subtitle
+        : (defaults.subtitle ?? defaults.muted),
   };
 
   return {

@@ -12,6 +12,9 @@ export const createPalette = (
 export function createThemeFromPalette(palette: CVPalette): CVTheme {
   return {
     paletteId: palette.id,
-    colors: { ...palette.colors },
+    colors: {
+      ...palette.colors,
+      subtitle: palette.colors.subtitle ?? palette.colors.muted,
+    },
   };
 }

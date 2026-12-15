@@ -30,6 +30,7 @@ export default function BurgundyTemplate({ cv }: Props) {
           "--cv-text": colors?.text ?? "#333333",
           "--cv-heading": colors?.heading ?? "#a00046",
           "--cv-muted": colors?.muted ?? "#888888",
+          "--cv-subtitle": colors?.subtitle ?? "#778392",
           fontFamily: cv.settings.fontFamily,
         } as CSSProperties
       }

@@ -184,6 +184,7 @@ export interface CVThemeColors {
   text: string;
   heading: string;
   muted: string;
+  subtitle: string;
 }
 
 export interface CVTheme {

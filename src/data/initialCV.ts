@@ -9,6 +9,7 @@ export const DEFAULT_CV_THEME: CVTheme = {
     text: "#171717",
     heading: "#A00046",
     muted: "#777777",
+    subtitle: "#87516A",
   },
 };
 

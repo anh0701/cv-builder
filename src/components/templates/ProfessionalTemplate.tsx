@@ -18,18 +18,13 @@ export default function ProfessionalTemplate({ cv }: Props) {
       style={
         {
           "--cv-accent": colors?.accent ?? cv.settings.accentColor,
-
           "--cv-sidebar":
             colors?.sidebar ?? colors?.accent ?? cv.settings.accentColor,
-
           "--cv-background": colors?.background ?? "#FFFFFF",
-
           "--cv-text": colors?.text ?? "#333333",
-
           "--cv-heading": colors?.heading ?? "#263445",
-
           "--cv-muted": colors?.muted ?? "#778392",
-
+          "--cv-subtitle": colors?.subtitle ?? "#778392",
           fontFamily: cv.settings.fontFamily,
         } as CSSProperties
       }

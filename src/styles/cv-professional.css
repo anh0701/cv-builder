@@ -4,7 +4,6 @@
 
 .cv-professional {
   padding-top: 22mm;
-
   background: var(--cv-background, #fff);
   color: var(--cv-text, #333333);
 }
@@ -62,33 +61,74 @@
   color: var(--cv-text, #333333);
 }
 
-/* Section headings */
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.cv-professional .cv-content-professional h1,
+.cv-professional .cv-content-professional h2,
+.cv-professional .cv-content-professional h3,
+.cv-professional .cv-content-professional h4 {
+  color: var(--cv-accent, #24476b);
+}
 
 .cv-professional .cv-content-professional h2 {
-  color: var(--cv-accent, #24476b);
   border-color: var(--cv-accent, #24476b);
 }
 
-/* Section content */
+/* =========================================
+   BODY TEXT
+========================================= */
 
-.cv-professional .cv-content-professional p,
-.cv-professional .cv-content-professional li {
+.cv-professional .cv-content-professional p:not(.cv-subtitle):not(.cv-date),
+.cv-professional .cv-content-professional li,
+.cv-professional .cv-content-professional blockquote,
+.cv-professional .cv-content-professional td {
   color: var(--cv-text, #333333);
 }
 
-/* Links */
+/* =========================================
+   SUBTITLE
+========================================= */
 
-.cv-professional .cv-content-professional a {
-  color: var(--cv-accent, #24476b);
+.cv-professional .cv-content-professional .cv-subtitle {
+  color: var(--cv-subtitle, #778392);
 }
 
-/* Muted information */
+/* =========================================
+   DATE
+========================================= */
 
-.cv-professional .cv-content-professional small {
+.cv-professional .cv-content-professional .cv-date {
   color: var(--cv-muted, #778392);
 }
 
-/* Sidebar */
+/* =========================================
+   LINKS
+========================================= */
+
+.cv-professional .cv-content-professional a {
+  color: var(--cv-text, #333333);
+  text-decoration: none;
+}
+
+.cv-professional .cv-content-professional a:hover {
+  color: var(--cv-accent, #24476b);
+  text-decoration: underline;
+}
+
+/* =========================================
+   STRONG TEXT
+========================================= */
+
+.cv-professional .cv-content-professional strong,
+.cv-professional .cv-content-professional b {
+  color: inherit;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
 
 .cv-professional .cv-sidebar {
   background: var(--cv-sidebar, var(--cv-accent, #24476b));

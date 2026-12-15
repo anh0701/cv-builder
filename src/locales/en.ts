@@ -140,6 +140,7 @@ const en: Record<keyof typeof vi, string> = {
   cvRestoreTemplateChanged: "Your CV was restored with a different template.",
   cvRestorePreviousTemplate: "Previous template",
   cvRestoreNewTemplate: "Restored template",
+  themeSubtitle: "Subtitle Color",
 };
 
 export default en;

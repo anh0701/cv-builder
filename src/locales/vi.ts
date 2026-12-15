@@ -136,6 +136,7 @@ const vi = {
   cvRestoreTemplateChanged: "CV đã được khôi phục với mẫu thiết kế khác.",
   cvRestorePreviousTemplate: "Mẫu trước đó",
   cvRestoreNewTemplate: "Mẫu được khôi phục",
+  themeSubtitle: "Màu thông tin phụ",
 } as const;
 
 export default vi;

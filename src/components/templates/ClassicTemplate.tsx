@@ -23,6 +23,7 @@ export default function ClassicTemplate({ cv }: Props) {
           "--cv-text": colors?.text ?? "#333333",
           "--cv-heading": colors?.heading ?? "#263445",
           "--cv-muted": colors?.muted ?? "#778392",
+          "--cv-subtitle": colors?.subtitle ?? "#778392",
           fontFamily: cv.settings.fontFamily,
         } as CSSProperties
       }

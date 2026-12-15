@@ -11,6 +11,7 @@ export const CLASSIC_PALETTES = [
       text: "#34495E",
       heading: "#193B5A",
       muted: "#8495A5",
+      subtitle: "#526F87",
     },
   }),
 
@@ -24,6 +25,7 @@ export const CLASSIC_PALETTES = [
       text: "#333333",
       heading: "#171717",
       muted: "#888888",
+      subtitle: "#666666",
     },
   }),
 
@@ -37,6 +39,7 @@ export const CLASSIC_PALETTES = [
       text: "#333333",
       heading: "#172033",
       muted: "#777777",
+      subtitle: "#87516A",
     },
   }),
 
@@ -50,6 +53,7 @@ export const CLASSIC_PALETTES = [
       text: "#333333",
       heading: "#172033",
       muted: "#777777",
+      subtitle: "#526B83",
     },
   }),
 
@@ -63,6 +67,7 @@ export const CLASSIC_PALETTES = [
       text: "#333333",
       heading: "#172033",
       muted: "#777777",
+      subtitle: "#527B69",
     },
   }),
 
@@ -76,6 +81,7 @@ export const CLASSIC_PALETTES = [
       text: "#333333",
       heading: "#172033",
       muted: "#777777",
+      subtitle: "#936456",
     },
   }),
 
@@ -89,6 +95,7 @@ export const CLASSIC_PALETTES = [
       text: "#34495E",
       heading: "#193B5A",
       muted: "#8495A5",
+      subtitle: "#526F87",
     },
   }),
 
@@ -102,6 +109,7 @@ export const CLASSIC_PALETTES = [
       text: "#34495E",
       heading: "#24527A",
       muted: "#8495A5",
+      subtitle: "#587D94",
     },
   }),
 
@@ -115,6 +123,7 @@ export const CLASSIC_PALETTES = [
       text: "#34495E",
       heading: "#122B42",
       muted: "#8495A5",
+      subtitle: "#526B80",
     },
   }),
 
@@ -128,6 +137,7 @@ export const CLASSIC_PALETTES = [
       text: "#263746",
       heading: "#102A43",
       muted: "#718096",
+      subtitle: "#506B86",
     },
   }),
 ];

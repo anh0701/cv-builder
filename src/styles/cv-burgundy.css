@@ -168,6 +168,11 @@
   color: var(--cv-text, #333);
 }
 
+/* Subtitle: công ty, trường học, chức vụ phụ */
+.cv-burgundy .burgundy-main .cv-subtitle {
+  color: var(--cv-subtitle, #87516a);
+}
+
 /* Company, school and position names */
 
 .cv-burgundy .burgundy-main strong {
