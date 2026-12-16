@@ -45,19 +45,19 @@ export default function MarkdownRenderer({ content, className = "" }: Props) {
           ),
 
           ul: ({ children }) => (
-            <ul className="cv-markdown-body mb-2 list-disc space-y-1 pl-5 last:mb-0">
+            <ul className="cv-markdown-list mb-2 list-disc pl-5 last:mb-0">
               {children}
             </ul>
           ),
 
           ol: ({ children }) => (
-            <ol className="cv-markdown-body mb-2 list-decimal space-y-1 pl-5 last:mb-0">
+            <ol className="cv-markdown-list mb-2 list-decimal pl-5 last:mb-0">
               {children}
             </ol>
           ),
 
           li: ({ children }) => (
-            <li className="cv-markdown-body pl-0.5">{children}</li>
+            <li className="cv-markdown-item pl-0.5">{children}</li>
           ),
 
           blockquote: ({ children }) => (

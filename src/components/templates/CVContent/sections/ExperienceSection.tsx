@@ -82,7 +82,7 @@ export default function ExperienceSection({
             item.achievements &&
             item.achievements.length > 0 && (
               <ul
-                className={`mt-2 list-disc space-y-1 pl-5 text-[10pt] leading-relaxed ${bodyTextClass}`}
+                className={`mt-1 list-disc space-y-0.5 pl-5 text-[10pt] leading-[1.55] ${bodyTextClass}`}
               >
                 {item.achievements.filter(Boolean).map((achievement, index) => (
                   <li key={`${item.id}-achievement-${index}`}>{achievement}</li>
