@@ -78,11 +78,34 @@
     page-break-inside: auto;
   }
 
-  /* Keep individual items together */
+  /* =======================================
+   PAGE BREAK RULES
+======================================= */
 
+  /* Allow sections to split naturally */
+  .cv-paper section {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  /* Allow content blocks to split naturally */
   .cv-paper section > div {
-    break-inside: avoid;
-    page-break-inside: avoid;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  /* Keep headings with following content */
+  .cv-paper h1,
+  .cv-paper h2,
+  .cv-paper h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* Prevent orphaned text lines */
+  .cv-paper p {
+    orphans: 2;
+    widows: 2;
   }
 
   /* Keep headings with following content */

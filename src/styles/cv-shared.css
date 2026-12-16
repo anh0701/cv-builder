@@ -100,7 +100,7 @@
 }
 
 /* ============================================
-   CV MARKDOWN THEME COLORS
+   CV MARKDOWN THEME COLORS & SPACING
 ============================================ */
 
 /* Body text */
@@ -114,11 +114,42 @@
   color: var(--cv-text);
 }
 
-/* Lists */
+/* Lists: triệt tiêu whitespace-pre-line từ wrapper cha & chuẩn hóa khoảng cách */
 .cv-paper .markdown-content ul,
-.cv-paper .markdown-content ol,
+.cv-paper .markdown-content ol {
+  color: var(--cv-text);
+  white-space: normal !important;
+  margin-top: 0;
+  margin-bottom: 4px;
+  padding-left: 1.25rem;
+  line-height: 1.55;
+}
+
+.cv-paper .markdown-content ul:last-child,
+.cv-paper .markdown-content ol:last-child {
+  margin-bottom: 0;
+}
+
 .cv-paper .markdown-content li {
   color: var(--cv-text);
+  white-space: normal !important;
+  margin: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  line-height: 1.55;
+}
+
+.cv-paper .markdown-content li + li {
+  margin-top: 2px;
+}
+
+/* Triệt tiêu margin của <p> khi react-markdown render loose list */
+.cv-paper .markdown-content li > p {
+  display: inline;
+  white-space: normal !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: inherit;
 }
 
 /* Bold and Markdown headings */

@@ -18,7 +18,7 @@ export const subtitleClass =
   "cv-subtitle my-1 text-[9pt] text-[var(--cv-subtitle)]";
 // Nội dung mô tả chính
 export const paragraphClass =
-  "mt-1 whitespace-pre-line text-[10pt] leading-relaxed text-[var(--cv-text)]";
+  "mt-1 text-[10pt] leading-relaxed text-[var(--cv-text)]";
 
 // Đường dẫn
 export const linkClass =
